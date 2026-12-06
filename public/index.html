@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>오늘의 특가 - 컬리·쿠팡 실시간 특가 모음</title>
-  <meta name="description" content="컬리의 특가·타임딜·마감세일을 3분마다 확인해 지금 살 수 있는 특가만 골라 보여 주고, 쿠팡 추천 특가는 파트너스 배너로 모아 두었습니다." />
+  <title>오늘의 특가 - 컬리·PC부품 실시간 특가 모음</title>
+  <meta name="description" content="컬리의 특가·타임딜과 컴퓨존 PC·IT 부품 할인을 3분마다 확인해 지금 살 수 있는 특가만 골라 보여 주고, 쿠팡 추천 특가는 파트너스 배너로 모아 두었습니다." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="오늘의 특가 - 컬리·쿠팡 실시간 특가 모음" />
-  <meta property="og:description" content="컬리 공식 특가를 3분마다 새로 확인하고, 쿠팡 추천 특가도 함께 모아 봅니다." />
+  <meta property="og:title" content="오늘의 특가 - 컬리·PC부품 실시간 특가 모음" />
+  <meta property="og:description" content="컬리 특가와 PC·IT 부품 할인을 3분마다 새로 확인하고, 쿠팡 추천 특가도 함께 모아 봅니다." />
   <meta name="theme-color" content="#FAF8F5" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23E63E21'/%3E%3Cpath d='M18.6 11.9l-6.7 6.7a1.6 1.6 0 0 1-2.3 0L4 13V4h9l5.6 5.6a1.6 1.6 0 0 1 0 2.3z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
@@ -312,7 +312,7 @@
         </div>
         <div>
           <h1 class="brand-title">오늘의 특가</h1>
-          <div class="brand-sub">컬리·쿠팡 실시간 특가 모음</div>
+          <div class="brand-sub">컬리·쿠팡·PC부품 실시간 특가 모음</div>
         </div>
       </div>
       <div class="top-actions">
@@ -331,13 +331,14 @@
       <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
-      <input id="searchInput" class="search-input" type="search" placeholder="상품명 검색 (예: 생수, 패딩, 커피)" />
+      <input id="searchInput" class="search-input" type="search" placeholder="상품명 검색 (예: 사과, 키보드, SSD)" />
       <button id="clearSearch" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
     </div>
 
     <div id="tabs" class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="all" type="button">전체</button>
       <button class="tab-btn" data-tab="kurly" type="button">컬리 특가</button>
+      <button class="tab-btn" data-tab="pc" type="button">PC·IT 특가</button>
       <button class="tab-btn" data-tab="saved" type="button">찜한 특가</button>
     </div>
 
@@ -469,10 +470,29 @@
       return allDeals.filter((d) => d.mall === mallId).length;
     }
 
+    // PC·IT 탭은 몰 상태의 group(예: 컴퓨존)으로 묶는다.
+    function pcMallIds() {
+      return malls.filter((m) => m.group === "pc").map((m) => m.id);
+    }
+
+    function countByGroup(group) {
+      if (group !== "pc") return 0;
+      const ids = pcMallIds();
+      return allDeals.filter((d) => ids.includes(d.mall)).length;
+    }
+
+    function inTab(d) {
+      if (currentTab === "saved") return isFav(d.id);
+      if (currentTab === "kurly") return d.mall === "kurly";
+      if (currentTab === "pc") return pcMallIds().includes(d.mall);
+      return true;
+    }
+
     function renderTabs() {
       const tabs = [
         ["all", "전체", allDeals.length],
         ["kurly", "컬리 특가", countByMall("kurly")],
+        ["pc", "PC·IT 특가", countByGroup("pc")],
         ["saved", "찜한 특가", 0],
       ];
       tabsEl.innerHTML = tabs.map(([key, label, n]) => {
@@ -485,8 +505,7 @@
     function getFilteredDeals() {
       const q = searchQuery.trim().toLowerCase();
       return allDeals.filter((d) => {
-        if (currentTab === "saved") { if (!isFav(d.id)) return false; }
-        else if (currentTab === "kurly" && d.mall !== "kurly") return false;
+        if (!inTab(d)) return false;
         if (currentStore !== "전체" && d.mallName !== currentStore) return false;
         if (q) {
           const hay = `${d.title} ${mallName(d.mall)}`.toLowerCase();
@@ -497,11 +516,7 @@
     }
 
     function renderStores() {
-      const base = allDeals.filter((d) => {
-        if (currentTab === "saved") return isFav(d.id);
-        if (currentTab === "kurly") return d.mall === "kurly";
-        return true;
-      });
+      const base = allDeals.filter(inTab);
       const counts = {};
       for (const d of base) counts[d.mallName] = (counts[d.mallName] || 0) + 1;
       const order = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
@@ -588,7 +603,9 @@
           ? "아직 찜한 특가가 없어요. 마음에 드는 딜의 책갈피를 눌러 보세요."
           : currentTab === "kurly"
             ? "지금은 컬리 특가가 없어요. 3분마다 다시 확인합니다."
-            : "조건에 맞는 특가가 없어요.";
+            : currentTab === "pc"
+              ? "지금은 PC·IT 특가가 없어요. 3분마다 다시 확인합니다."
+              : "조건에 맞는 특가가 없어요.";
         dealsListEl.innerHTML = `<div class="empty-state">${msg}</div>`;
         return;
       }
@@ -616,7 +633,7 @@
         ttlSec = data.ttlSec || 180;
         lastFetchAt = Date.now();
 
-        if (!["all", "kurly", "saved"].includes(currentTab)) currentTab = "all";
+        if (!["all", "kurly", "pc", "saved"].includes(currentTab)) currentTab = "all";
         render();
       } catch (e) {
         if (allDeals.length === 0) renderError();

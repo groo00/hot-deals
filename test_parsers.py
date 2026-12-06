@@ -187,12 +187,18 @@ class MallRegistryTest(unittest.TestCase):
 
     def test_kr_only_malls_stay_out_without_proxy(self):
         with mock.patch.object(index, "KR_PROXY_URL", ""):
-            self.assertEqual([m["id"] for m in index._active_malls()], ["kurly"])
+            self.assertEqual([m["id"] for m in index._active_malls()], ["kurly", "compuzone"])
         with mock.patch.object(index, "KR_PROXY_URL", "https://proxy.example/fetch"):
             self.assertEqual(
                 [m["id"] for m in index._active_malls()],
-                ["11st", "gmarket", "auction", "kurly"],
+                ["11st", "gmarket", "auction", "kurly", "compuzone"],
             )
+
+    def test_pc_it_mall_is_free_and_grouped(self):
+        mall = index.MALL_BY_ID["compuzone"]
+        self.assertFalse(mall["needs_kr"])          # 해외 IP에서도 수집
+        self.assertEqual(mall["group"], "pc")      # 화면의 PC·IT 탭
+        self.assertNotIn("quasarzone", [m["id"] for m in index.MALLS])   # 차단되어 넣지 않음
 
 
 KURLY_SECTION = {
@@ -245,7 +251,9 @@ class KurlyParserTest(unittest.TestCase):
         self.assertIn("타임딜", deal["badges"])
         self.assertFalse(deal["soldOut"])
         self.assertTrue(deals[1]["soldOut"])                    # 품절은 표시만, 목록 점검은 _apply_snapshot
-        self.assertEqual([d["id"] for d in index._apply_snapshot({}, deals)], ["kurly_5061259"])
+        with mock.patch.object(index, "_now", return_value=nowts):
+            kept = index._apply_snapshot({}, deals)
+        self.assertEqual([d["id"] for d in kept], ["kurly_5061259"])
 
     def test_closing_sale_products_shape(self):
         payload = {
@@ -260,6 +268,98 @@ class KurlyParserTest(unittest.TestCase):
         deals = index._parse_kurly_body(payload, nowts)
         self.assertEqual([d["id"] for d in deals], ["kurly_777"])
         self.assertEqual(deals[0]["endsAt"], index._iso_to_ts("2026-12-08T00:00:00+09:00"))
+
+
+COMPUZONE_PAYLOAD = {
+    "Result": "Success",
+    "Data": [
+        {
+            "EventSalePrice": "169,000",
+            "CardPrice": "218,000",
+            "EventSalePer": 22,
+            "ProductName": "로지텍G PRO X SUPERLIGHT 2",
+            "ProductNo": "111",
+            "ImgSrc": "https://image3.compuzone.co.kr/img/product_img/2023/0922/107/107_350.jpg",
+            "ExpireTime": "361일 22시간",
+            "StoreEa": "1,500",
+            "BuyState": "N",
+        },
+        {
+            "EventSalePrice": "6,600",
+            "CardPrice": "6,600",      # 정상가 없음 → list_price 표시 안 함
+            "EventSalePer": 0,         # 할인율 없음, 정상가도 없음 → None
+            "ProductName": "[7nc]NCH-701 USB3.0 허브 4포트 (USB허브/4포트)",
+            "ProductNo": "222",
+            "ImgSrc": "//image3.compuzone.co.kr/x.jpg",
+            "ExpireTime": "16일 22시간",
+            "StoreEa": "0",            # 품절
+        },
+        {
+            "EventSalePrice": "0",     # 가격 없는 상품
+            "CardPrice": "10,000",
+            "ProductName": "가격 미정",
+            "ProductNo": "333",
+            "ExpireTime": "3일 1시간",
+        },
+        {
+            "EventSalePrice": "9,900",
+            "CardPrice": "10,000",
+            "ProductName": "끝난 상품",
+            "ProductNo": "444",
+            "ExpireTime": "",          # 남은 시간 없음 → 남기고 스냅샷이 판단
+            "StoreEa": "10",
+        },
+    ],
+}
+
+
+class CompuzoneParserTest(unittest.TestCase):
+    def test_expire_text_to_timestamp(self):
+        now = 1796570000
+        self.assertEqual(index._compuzone_expire_at("10일 22시간", now), now + 10 * 86400 + 22 * 3600)
+        self.assertEqual(index._compuzone_expire_at("4시간", now), now + 4 * 3600)
+        self.assertIsNone(index._compuzone_expire_at("", now))
+        self.assertIsNone(index._compuzone_expire_at(None, now))
+
+    def test_items_have_price_discount_and_direct_link(self):
+        now = index._now()
+        deals = index._parse_compuzone_items(COMPUZONE_PAYLOAD, "키보드/저장", now)
+        ids = [d["id"] for d in deals]
+        self.assertEqual(ids, ["compuzone_111", "compuzone_444", "compuzone_222"])  # 가격 없는 상품 제외, 할인율 순
+
+        best = deals[0]
+        self.assertEqual(best["mall"], "compuzone")
+        self.assertEqual(best["mallName"], "컴퓨존")
+        self.assertEqual(best["price"], 169000)
+        self.assertEqual(best["listPrice"], 218000)
+        self.assertEqual(best["discount"], 22)
+        self.assertEqual(best["badges"], ["키보드/저장"])
+        self.assertEqual(best["link"], "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=111")
+        self.assertTrue(best["image"].startswith("https://image3.compuzone.co.kr"))
+        self.assertGreater(best["endsAt"], now)
+
+        hub = deals[2]
+        self.assertTrue(hub["soldOut"])                       # StoreEa 0
+        self.assertTrue(hub["image"].startswith("https://"))  # // 스킴 보정
+        self.assertIsNone(hub["listPrice"])                   # 카드가 == 판매가
+
+    def test_category_cap_keeps_biggest_discounts(self):
+        payload = {
+            "Data": [
+                {
+                    "EventSalePrice": str(10000 + i),
+                    "CardPrice": "20000",
+                    "EventSalePer": i + 1,
+                    "ProductName": f"상품 {i}",
+                    "ProductNo": str(900 + i),
+                    "StoreEa": "5",
+                }
+                for i in range(20)
+            ]
+        }
+        deals = index._parse_compuzone_items(payload, "모니터", index._now(), limit=5)
+        self.assertEqual(len(deals), 5)
+        self.assertEqual([d["discount"] for d in deals], [20, 19, 18, 17, 16])
 
 
 class SnapshotTest(unittest.TestCase):

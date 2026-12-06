@@ -1,8 +1,11 @@
 """오늘의 특가 - Vercel Python 서버리스 백엔드.
 
-컬리 공식 특가(상품 직링크)만 모아 보여 주고, 쿠팡 추천 딜은
-프론트엔드의 파트너스 배너와 골드박스 버튼이 맡습니다.
+컬리 공식 특가(상품 직링크)와 컴퓨존 PC·IT 특가(파격할인)를 모아 보여 주고,
+쿠팡 추천 딜은 프론트엔드의 파트너스 배너와 골드박스 버튼이 맡습니다.
 커뮤니티 피드(뽐뿌)는 넣지 않습니다 - 카드가 몰이 아닌 원문 게시글로 새던 문제로 제거했습니다.
+
+퀘이사존 핫딜(qb_saleinfo)은 Cloudflare 가 해외/클라우드 IP 를 보안 확인으로 막아
+(Vercel 서버리스에서 403 challenge) 수집하지 않습니다. 한국 IP 브라우저에서는 정상 열립니다.
 
 설계 요약
 - 몰 레지스트리(MALLS)에 수집기만 추가하면 화면·필터·뱃지가 자동으로 따라옵니다.
@@ -48,6 +51,18 @@ DESKTOP_UA = (
 KR_PROXY_URL = (os.environ.get("KR_PROXY_URL") or "").strip()
 KR_PROXY_TOKEN = (os.environ.get("KR_PROXY_TOKEN") or "").strip()
 
+# 컴퓨존 파격할인(hotsale)에서 가져올 PC·IT 카테고리: (DivNo, 카드 배지, 카테고리 이름)
+COMPUZONE_CATEGORIES = [
+    ("1", "PC", "데스크탑·조립PC"),
+    ("2", "노트북", "노트북·태블릿"),
+    ("5", "모니터", "모니터·주변기기"),
+    ("8", "키보드/저장", "키보드·마우스·저장장치"),
+    ("11", "프린터", "프린터·전산소모품"),
+    ("12", "네트워크", "네트워크·케이블·CCTV"),
+    ("88", "모바일", "스마트폰·액세서리"),
+]
+COMPUZONE_MAX_PER_CATEGORY = 8   # 같은 계열 상품(모니터받침대 등)이 목록을 덮지 않게 상한
+
 
 # --------------------------------------------------------------------------
 # HTTP
@@ -66,12 +81,15 @@ def _via_proxy(url):
     return f"{KR_PROXY_URL}{sep}url={urllib.parse.quote(url, safe='')}"
 
 
-def _get(url, mobile=True, use_proxy=False, timeout=HTTP_TIMEOUT, accept=None):
+def _get(url, mobile=True, use_proxy=False, timeout=HTTP_TIMEOUT, accept=None, params=None, referer=None):
     target = _via_proxy(url) if (use_proxy and KR_PROXY_URL) else url
     headers = _headers(mobile, accept)
+    if referer:
+        headers["Referer"] = referer
+        headers["X-Requested-With"] = "XMLHttpRequest"
     if use_proxy and KR_PROXY_TOKEN:
         headers["X-Proxy-Token"] = KR_PROXY_TOKEN
-    resp = requests.get(target, headers=headers, timeout=timeout)
+    resp = requests.get(target, headers=headers, params=params, timeout=timeout)
     resp.raise_for_status()
     return resp
 
@@ -218,6 +236,104 @@ def _parse_kurly_body(payload, nowts):
                 sold_out=sold_out,
             )
         )
+    return deals
+
+
+def _compuzone_expire_at(text, nowts):
+    """'10일 22시간' / '4시간' 같은 남은 시간 표기를 종료 시각으로 바꿉니다."""
+    if not text:
+        return None
+    m = re.search(r"(\d+)\s*일\s*(\d+)\s*시간", str(text))
+    if m:
+        return nowts + int(m.group(1)) * 86400 + int(m.group(2)) * 3600
+    m = re.search(r"(\d+)\s*시간", str(text))
+    if m:
+        return nowts + int(m.group(1)) * 3600
+    return None
+
+
+def _parse_compuzone_items(payload, badge, nowts, limit=COMPUZONE_MAX_PER_CATEGORY):
+    """파격할인 한 카테고리 JSON → 딜 목록(상품 직링크, 카드가=정상가)."""
+    deals = []
+    seen = set()
+    for item in payload.get("Data") or []:
+        if not isinstance(item, dict):
+            continue
+        no = str(item.get("ProductNo") or "").strip()
+        title = (item.get("ProductName") or "").strip()
+        price = _won(item.get("EventSalePrice"))
+        if not no or not title or not price or no in seen:
+            continue
+        seen.add(no)
+
+        ends = _compuzone_expire_at(item.get("ExpireTime"), nowts)
+        if ends and ends < nowts:
+            continue
+
+        list_price = _won(item.get("CardPrice"))
+        if list_price is not None and list_price <= price:
+            list_price = None
+
+        discount = _won(item.get("EventSalePer"))
+        if not discount and list_price:
+            discount = round((1 - price / list_price) * 100)
+
+        stock = _won(item.get("StoreEa"))
+        sold_out = stock == 0
+
+        image = item.get("ImgSrc") or ""
+        if image.startswith("//"):
+            image = "https:" + image
+
+        deals.append(
+            _deal(
+                "compuzone",
+                "컴퓨존",
+                no,
+                title,
+                price,
+                f"https://www.compuzone.co.kr/product/product_detail.htm?ProductNo={no}",
+                list_price=list_price,
+                discount=discount,
+                image=image,
+                badges=[badge],
+                ends_at=ends,
+                sold_out=sold_out,
+            )
+        )
+
+    deals.sort(key=lambda d: (d.get("discount") or 0), reverse=True)
+    return deals[:limit]
+
+
+def collect_compuzone(deadline):
+    """컴퓨존 파격할인 - PC·IT 카테고리 특가. 해외 IP(Vercel)에서도 수집됩니다."""
+    nowts = _now()
+    url = "https://www.compuzone.co.kr/hotsale/hotsale_function.php"
+    referer = "https://www.compuzone.co.kr/hotsale/hotsale.htm"
+
+    def one(category):
+        div_no, badge, _ = category
+        params = {
+            "actype": "getProductHotSaleInfo",
+            "DivType": "Big",
+            "DivNo": div_no,
+            "OrderType": "1",
+        }
+        resp = _get(
+            url,
+            mobile=False,
+            accept="application/json, text/javascript, */*; q=0.01",
+            params=params,
+            referer=referer,
+        )
+        payload = json.loads(resp.content.decode("euc-kr", "replace"))
+        return _parse_compuzone_items(payload, badge, nowts)
+
+    deals = []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for chunk in pool.map(one, COMPUZONE_CATEGORIES):
+            deals.extend(chunk)
     return deals
 
 
@@ -482,6 +598,15 @@ MALLS = [
         "needs_kr": False,
         "home": "https://www.kurly.com/main",
     },
+    {
+        "id": "compuzone",
+        "name": "컴퓨존",
+        "collector": collect_compuzone,
+        "then": "PC·IT 특가",
+        "needs_kr": False,
+        "home": "https://www.compuzone.co.kr/hotsale/hotsale.htm",
+        "group": "pc",
+    },
 ]
 MALL_BY_ID = {m["id"]: m for m in MALLS}
 
@@ -644,6 +769,7 @@ def _fetch_all():
                 "name": mall.get("name", res["id"]),
                 "then": mall.get("then", ""),
                 "home": mall.get("home", ""),
+                "group": mall.get("group", ""),
                 "status": res["status"],
                 "count": len(kept),
                 "rawCount": res.get("count", 0),
