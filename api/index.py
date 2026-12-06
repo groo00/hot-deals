@@ -1,6 +1,8 @@
 """오늘의 특가 - Vercel Python 서버리스 백엔드.
 
-쇼핑몰 공식 특가 페이지를 직접 조회해서 "지금 살 수 있는 특가"만 보여 줍니다.
+컬리 공식 특가(상품 직링크)만 모아 보여 주고, 쿠팡 추천 딜은
+프론트엔드의 파트너스 배너와 골드박스 버튼이 맡습니다.
+커뮤니티 피드(뽐뿌)는 넣지 않습니다 - 카드가 몰이 아닌 원문 게시글로 새던 문제로 제거했습니다.
 
 설계 요약
 - 몰 레지스트리(MALLS)에 수집기만 추가하면 화면·필터·뱃지가 자동으로 따라옵니다.
@@ -9,9 +11,9 @@
     * 목록에서 사라진 상품(종료·품절·행사 종료)
     * 가격이 올라간 상품
     * 종료 시각이 지난 상품
-- 11번가·G마켓·옥션은 해외/클라우드 IP 를 차단합니다.
-  KR_PROXY_URL(한국 리전 프록시)이 설정되면 그 경로로 수집하고,
-  미설정이면 해당 몰은 조용히 빠지고 나머지 몰로 정상 동작합니다.
+- 선택 수집기인 11번가·G마켓·옥션은 해외/클라우드 IP 를 차단합니다.
+  KR_PROXY_URL(한국 리전 프록시)이 설정될 때만 수집·응답 대상에 넣고,
+  미설정이면 목록과 몰 상태에서 아예 빠집니다.
 """
 
 from concurrent.futures import ThreadPoolExecutor
@@ -109,146 +111,14 @@ def _iso_to_ts(value):
         return None
 
 
-# --------------------------------------------------------------------------
-# 커뮤니티 핫딜 피드 (뽐뿌 RSS)
-# --------------------------------------------------------------------------
-FEEDS = [
-    ("국내", "https://www.ppomppu.co.kr/rss.php?id=ppomppu"),
-    ("해외", "https://www.ppomppu.co.kr/rss.php?id=ppomppu4"),
-]
-
-FEED_MAX_AGE_SEC = 48 * 3600   # 커뮤니티 피드는 최근 48시간만
-
-STORE_MAP = {
-    "g마켓": "G마켓", "지마켓": "G마켓", "gmarket": "G마켓",
-    "옥션": "옥션", "auction": "옥션",
-    "11번가": "11번가", "11st": "11번가",
-    "쿠팡": "쿠팡", "coupang": "쿠팡",
-    "네이버": "네이버", "카카오": "카카오", "톡딜": "카카오",
-    "ssg": "SSG", "쓱": "SSG", "롯데온": "롯데온", "롯데마트": "롯데마트",
-    "티몬": "티몬", "위메프": "위메프", "오늘의집": "오늘의집", "무신사": "무신사",
-    "컬리": "컬리", "마켓컬리": "컬리",
-    "알리": "알리", "알리익스프레스": "알리", "aliexpress": "알리",
-    "아마존": "Amazon", "amazon": "Amazon", "아마존재팬": "Amazon JP",
-    "amazon.com": "Amazon", "아마존닷컴": "Amazon", "amazon.jp": "Amazon JP",
-    "bestbuy": "BestBuy", "bestbuy.com": "BestBuy", "베스트바이": "BestBuy",
-    "lenovo": "Lenovo", "lenovo.com": "Lenovo", "bundlehunt": "Bundlehunt",
-    "shop simon": "Shop Simon", "홈앤쇼핑": "홈앤쇼핑", "ns홈쇼핑": "NS홈쇼핑",
-    "지마켓": "G마켓", "g마켓": "G마켓", "11번가": "11번가",
-}
-
-
-def _normalize_store(raw):
-    key = (raw or "").strip().lower()
-    return STORE_MAP.get(key, (raw or "").strip())
-
-
-def _parse_feed_title(raw_title):
-    """'[11번가] 상품명 (29,900원/무배)' → (몰, 상품명, 가격문자열, 배송문구)"""
-    text = (raw_title or "").strip()
-    store = "기타"
-    m = re.match(r"^\s*\[([^\]]{1,20})\]\s*(.+)$", text)
-    if m:
-        store = _normalize_store(m.group(1))
-        text = m.group(2).strip()
-
-    price_text = ""
-    shipping = ""
-    mp = re.search(r"\(([^()]{1,60})\)\s*$", text)
-    if mp:
-        inner = mp.group(1).strip()
-        if any(k in inner for k in ("원", "$", "엔", "유로", "무료", "무배", "배송", "직배", "할인", "%")):
-            text = text[: mp.start()].strip()
-            parts = [x.strip() for x in inner.split("/") if x.strip()]
-            if parts:
-                price_text = parts[0]
-            if len(parts) > 1:
-                shipping = " · ".join(parts[1:])
-    return store, text, price_text, shipping
-
-
-def collect_ppomppu(deadline):
-    """뽐뿌 국내/해외 핫딜 RSS. 몰 이름은 제목의 [몰] 표기에서 뗀다."""
-    import xml.etree.ElementTree as ET
-    from email.utils import parsedate_to_datetime
-
-    deals = []
-    for label, url in FEEDS:
-        if time.monotonic() > deadline:
-            break
-        try:
-            resp = _get(url, mobile=False)
-            root = ET.fromstring(resp.content)
-        except Exception:
-            continue
-        for item in root.findall(".//item"):
-            raw_title = item.findtext("title") or ""
-            link = (item.findtext("link") or "").strip()
-            if link.startswith("http://"):
-                link = "https://" + link[len("http://"):]
-            if not link:
-                continue
-            store, title, price_text, shipping = _parse_feed_title(raw_title)
-            if not title:
-                continue
-
-            pub = item.findtext("pubDate") or ""
-            ts = 0
-            time_label = ""
-            if pub:
-                try:
-                    dt = parsedate_to_datetime(pub)
-                    if dt.tzinfo is None:
-                        dt = dt.replace(tzinfo=timezone.utc)
-                    dt = dt.astimezone(KST)
-                    ts = int(dt.timestamp())
-                    time_label = dt.strftime("%m.%d %H:%M")
-                except Exception:
-                    pass
-
-            if ts and (_now() - ts) > FEED_MAX_AGE_SEC:
-                continue                      # 오래된 글은 실시간 피드에서 제외
-
-            mid = re.search(r"no=(\d+)", link)
-            native = mid.group(1) if mid else str(abs(hash(link)))
-            badges = [label]
-            if shipping:
-                badges.append(shipping)
-
-            won_amount = None
-            m_won = re.match(r"^(\d[\d,]*)\s*원?(?:\s|$)", (price_text or "").strip())
-            if m_won:
-                won_amount = int(m_won.group(1).replace(",", ""))
-
-            deals.append(
-                _deal(
-                    "ppomppu",
-                    store,
-                    native,
-                    title,
-                    won_amount,
-                    link,
-                    badges=badges,
-                    mall=store,
-                    kind="feed",
-                    price_text=price_text,
-                    time_label=time_label,
-                    ts=ts,
-                )
-            )
-    return deals
-
-
-
 def _deal(mall_id, mall_name, native_id, title, price, link, **extra):
     return {
         "id": f"{mall_id}_{native_id}",
-        "mall": extra.get("mall") or mall_id,
-        "source": extra.get("kind") or "mall",
+        "mall": mall_id,
+        "source": "mall",
         "mallName": mall_name,
         "title": (title or "").strip(),
         "price": price,
-        "priceText": extra.get("price_text") or "",
         "listPrice": extra.get("list_price"),
         "discount": extra.get("discount"),
         "image": extra.get("image") or "",
@@ -256,9 +126,6 @@ def _deal(mall_id, mall_name, native_id, title, price, link, **extra):
         "badges": extra.get("badges") or [],
         "endsAt": extra.get("ends_at"),
         "soldOut": bool(extra.get("sold_out")),
-        "kind": extra.get("kind") or "mall",
-        "timeLabel": extra.get("time_label") or "",
-        "ts": extra.get("ts") or 0,
     }
 
 
@@ -295,55 +162,62 @@ def collect_kurly(deadline):
         except Exception:
             continue
 
-        body = (payload.get("data") or {}).get("data")
-        # (상품, 메타) 쌍으로 정규화: special_deal 은 래퍼 목록, closing_sale 은 products 목록
-        pairs = []
-        if isinstance(body, list):
-            for it in body:
-                if isinstance(it, dict) and isinstance(it.get("product"), dict):
-                    pairs.append((it["product"], it))
-        elif isinstance(body, dict):
-            for it in body.get("products") or []:
-                if isinstance(it, dict):
-                    pairs.append((it, {"promotion_end_time": body.get("end_datetime")}))
+        deals.extend(_parse_kurly_body(payload, nowts))
+    return deals
 
-        for prod, meta in pairs:
-            no = prod.get("no")
-            if not no:
-                continue
-            starts = _iso_to_ts(meta.get("promotion_start_time"))
-            ends = _iso_to_ts(meta.get("promotion_end_time"))
-            if starts and starts > nowts:
-                continue                      # 아직 시작 안 한 딜
-            if ends and ends < nowts:
-                continue                      # 이미 끝난 딜
-            price = prod.get("discounted_price") or prod.get("sales_price")
-            if not price:
-                continue
-            sold_out = bool(meta.get("is_sold_out") or prod.get("is_sold_out")) or (
-                prod.get("product_view_status") not in (None, "BUY_POSSIBLE")
+
+def _parse_kurly_body(payload, nowts):
+    """특가 섹션 JSON 한 건을 딜 목록으로 바꿉니다(상품 직링크)."""
+    deals = []
+    body = (payload.get("data") or {}).get("data")
+    # (상품, 메타) 쌍으로 정규화: special_deal 은 래퍼 목록, closing_sale 은 products 목록
+    pairs = []
+    if isinstance(body, list):
+        for it in body:
+            if isinstance(it, dict) and isinstance(it.get("product"), dict):
+                pairs.append((it["product"], it))
+    elif isinstance(body, dict):
+        for it in body.get("products") or []:
+            if isinstance(it, dict):
+                pairs.append((it, {"promotion_end_time": body.get("end_datetime")}))
+
+    for prod, meta in pairs:
+        no = prod.get("no")
+        if not no:
+            continue
+        starts = _iso_to_ts(meta.get("promotion_start_time"))
+        ends = _iso_to_ts(meta.get("promotion_end_time"))
+        if starts and starts > nowts:
+            continue                          # 아직 시작 안 한 딜
+        if ends and ends < nowts:
+            continue                          # 이미 끝난 딜
+        price = prod.get("discounted_price") or prod.get("sales_price")
+        if not price:
+            continue
+        sold_out = bool(meta.get("is_sold_out") or prod.get("is_sold_out")) or (
+            prod.get("product_view_status") not in (None, "BUY_POSSIBLE")
+        )
+        badges = []
+        if (meta.get("deal_type") or "") == "time_deal":
+            badges.append("타임딜")
+        for name in (prod.get("delivery_type_names") or [])[:1]:
+            badges.append(name)
+        deals.append(
+            _deal(
+                "kurly",
+                "컬리",
+                no,
+                prod.get("name"),
+                _won(price),
+                f"https://www.kurly.com/goods/{no}",
+                list_price=_won(prod.get("sales_price")),
+                discount=prod.get("discount_rate"),
+                image=prod.get("list_image_url") or meta.get("thumbnail_image_url"),
+                badges=badges,
+                ends_at=ends,
+                sold_out=sold_out,
             )
-            badges = []
-            if (meta.get("deal_type") or "") == "time_deal":
-                badges.append("타임딜")
-            for name in (prod.get("delivery_type_names") or [])[:1]:
-                badges.append(name)
-            deals.append(
-                _deal(
-                    "kurly",
-                    "컬리",
-                    no,
-                    prod.get("name"),
-                    _won(price),
-                    f"https://www.kurly.com/goods/{no}",
-                    list_price=_won(prod.get("sales_price")),
-                    discount=prod.get("discount_rate"),
-                    image=prod.get("list_image_url") or meta.get("thumbnail_image_url"),
-                    badges=badges,
-                    ends_at=ends,
-                    sold_out=sold_out,
-                )
-            )
+        )
     return deals
 
 
@@ -608,17 +482,13 @@ MALLS = [
         "needs_kr": False,
         "home": "https://www.kurly.com/main",
     },
-    {
-        "id": "ppomppu",
-        "name": "실시간 핫딜",
-        "collector": collect_ppomppu,
-        "then": "커뮤니티 피드",
-        "needs_kr": False,
-        "home": "https://www.ppomppu.co.kr/",
-        "is_feed": True,
-    },
 ]
 MALL_BY_ID = {m["id"]: m for m in MALLS}
+
+
+def _active_malls():
+    """지금 수집할 몰. 한국 경유 서버가 없으면 KR 전용 몰은 응답에서 빼고 나머지만."""
+    return [m for m in MALLS if not (m["needs_kr"] and not KR_PROXY_URL)]
 
 
 # --------------------------------------------------------------------------
@@ -738,21 +608,7 @@ def _apply_snapshot(prev_map, deals):
 def _fetch_all():
     deadline = time.monotonic() + FETCH_BUDGET_SEC
     results = []
-    tasks = [m for m in MALLS if not (m["needs_kr"] and not KR_PROXY_URL)]
-
-    skipped = []
-    for m in MALLS:
-        if m["needs_kr"] and not KR_PROXY_URL:
-            skipped.append(
-                {
-                    "id": m["id"],
-                    "status": "no_proxy",
-                    "count": 0,
-                    "checked_at": None,
-                    "message": "한국 경유 서버 미설정",
-                    "items": [],
-                }
-            )
+    tasks = _active_malls()
 
     if tasks:
         with ThreadPoolExecutor(max_workers=len(tasks)) as pool:
@@ -775,7 +631,7 @@ def _fetch_all():
             prev_all = {}
 
     new_snapshot = {}
-    for res in results + skipped:
+    for res in results:
         mall = MALL_BY_ID.get(res["id"], {})
         prev_map = prev_all.get(res["id"], {})
         kept = _apply_snapshot(prev_map, res.get("items") or [])
@@ -789,7 +645,6 @@ def _fetch_all():
                 "then": mall.get("then", ""),
                 "home": mall.get("home", ""),
                 "status": res["status"],
-                "kind": "feed" if mall.get("is_feed") else "mall",
                 "count": len(kept),
                 "rawCount": res.get("count", 0),
                 "checkedAt": res.get("checked_at"),
@@ -797,14 +652,7 @@ def _fetch_all():
             }
         )
 
-    deals.sort(
-        key=lambda d: (
-            1 if d.get("source") == "feed" else 0,
-            d.get("ts") or 0,
-            d.get("discount") or 0,
-        ),
-        reverse=True,
-    )
+    deals.sort(key=lambda d: (d.get("discount") or 0), reverse=True)
 
     payload = {
         "deals": deals,
@@ -896,7 +744,7 @@ def index():
         return malls()
     return jsonify(
         name="오늘의 특가 API",
-        malls=[m["id"] for m in MALLS],
+        malls=[m["id"] for m in _active_malls()],
         endpoints={
             "GET /api/deals": "특가 목록 (3분 캐시)",
             "GET /api/deals?refresh=1": "강제 새로고침",

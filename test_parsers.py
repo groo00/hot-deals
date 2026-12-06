@@ -7,6 +7,7 @@
 import sys
 import os
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "api"))
 
@@ -175,6 +176,90 @@ class AuctionParserTest(unittest.TestCase):
             )
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0], (16440, 29900, 45))
+
+
+class MallRegistryTest(unittest.TestCase):
+    def test_no_community_feed_is_registered(self):
+        ids = [m["id"] for m in index.MALLS]
+        self.assertNotIn("ppomppu", ids)                 # 뽐뿌 피드 제거
+        self.assertIn("kurly", ids)
+        self.assertFalse(hasattr(index, "collect_ppomppu"))
+
+    def test_kr_only_malls_stay_out_without_proxy(self):
+        with mock.patch.object(index, "KR_PROXY_URL", ""):
+            self.assertEqual([m["id"] for m in index._active_malls()], ["kurly"])
+        with mock.patch.object(index, "KR_PROXY_URL", "https://proxy.example/fetch"):
+            self.assertEqual(
+                [m["id"] for m in index._active_malls()],
+                ["11st", "gmarket", "auction", "kurly"],
+            )
+
+
+KURLY_SECTION = {
+    "data": {
+        "data": [
+            {
+                "deal_type": "time_deal",
+                "promotion_start_time": "2026-12-06T00:00:00+09:00",
+                "promotion_end_time": "2026-12-07T00:00:00+09:00",
+                "product": {
+                    "no": 5061259,
+                    "name": "고랭지 햇사과 1.3kg (4~6입)",
+                    "discounted_price": 9900,
+                    "sales_price": 14900,
+                    "discount_rate": 33,
+                    "list_image_url": "https://product-image.kurly.com/x.jpg",
+                    "delivery_type_names": ["샛별배송"],
+                    "product_view_status": "BUY_POSSIBLE",
+                },
+            },
+            {   # 끝난 딜
+                "promotion_end_time": "2026-12-01T00:00:00+09:00",
+                "product": {"no": 111, "name": "끝난 상품", "discounted_price": 100},
+            },
+            {   # 품절
+                "product": {
+                    "no": 222,
+                    "name": "품절 상품",
+                    "discounted_price": 100,
+                    "product_view_status": "SOLD_OUT",
+                },
+            },
+        ]
+    }
+}
+
+
+class KurlyParserTest(unittest.TestCase):
+    def test_direct_product_link_and_discount(self):
+        nowts = index._iso_to_ts("2026-12-06T21:00:00+09:00")
+        deals = index._parse_kurly_body(KURLY_SECTION, nowts)
+        ids = [d["id"] for d in deals]
+        self.assertEqual(ids, ["kurly_5061259", "kurly_222"])   # 끝난 딜은 빠짐
+        deal = deals[0]
+        self.assertEqual(deal["link"], "https://www.kurly.com/goods/5061259")
+        self.assertEqual(deal["mallName"], "컬리")
+        self.assertEqual(deal["price"], 9900)
+        self.assertEqual(deal["listPrice"], 14900)
+        self.assertEqual(deal["discount"], 33)
+        self.assertIn("타임딜", deal["badges"])
+        self.assertFalse(deal["soldOut"])
+        self.assertTrue(deals[1]["soldOut"])                    # 품절은 표시만, 목록 점검은 _apply_snapshot
+        self.assertEqual([d["id"] for d in index._apply_snapshot({}, deals)], ["kurly_5061259"])
+
+    def test_closing_sale_products_shape(self):
+        payload = {
+            "data": {
+                "data": {
+                    "end_datetime": "2026-12-08T00:00:00+09:00",
+                    "products": [{"no": 777, "name": "마감세일 상품", "discounted_price": 5000}],
+                }
+            }
+        }
+        nowts = index._iso_to_ts("2026-12-06T21:00:00+09:00")
+        deals = index._parse_kurly_body(payload, nowts)
+        self.assertEqual([d["id"] for d in deals], ["kurly_777"])
+        self.assertEqual(deals[0]["endsAt"], index._iso_to_ts("2026-12-08T00:00:00+09:00"))
 
 
 class SnapshotTest(unittest.TestCase):

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>오늘의 특가 - 실시간 특가 · 쿠팡 추천 딜 모음</title>
-  <meta name="description" content="11번가·G마켓·옥션 등 쇼핑몰 공식 특가 페이지를 3분마다 확인해 지금 살 수 있는 특가만 모아 보여 줍니다. 몰별 필터, 검색, 찜하기를 제공합니다." />
+  <title>오늘의 특가 - 컬리·쿠팡 실시간 특가 모음</title>
+  <meta name="description" content="컬리의 특가·타임딜·마감세일을 3분마다 확인해 지금 살 수 있는 특가만 골라 보여 주고, 쿠팡 추천 특가는 파트너스 배너로 모아 두었습니다." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="오늘의 특가 - 실시간 특가 · 쿠팡 추천 딜 모음" />
-  <meta property="og:description" content="쇼핑몰 공식 특가 페이지를 3분마다 확인해 실시간 특가만 모아 보여 줍니다." />
+  <meta property="og:title" content="오늘의 특가 - 컬리·쿠팡 실시간 특가 모음" />
+  <meta property="og:description" content="컬리 공식 특가를 3분마다 새로 확인하고, 쿠팡 추천 특가도 함께 모아 봅니다." />
   <meta name="theme-color" content="#FAF8F5" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23E63E21'/%3E%3Cpath d='M18.6 11.9l-6.7 6.7a1.6 1.6 0 0 1-2.3 0L4 13V4h9l5.6 5.6a1.6 1.6 0 0 1 0 2.3z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
@@ -312,7 +312,7 @@
         </div>
         <div>
           <h1 class="brand-title">오늘의 특가</h1>
-          <div class="brand-sub">실시간 특가 · 쿠팡 추천 딜 모음</div>
+          <div class="brand-sub">컬리·쿠팡 실시간 특가 모음</div>
         </div>
       </div>
       <div class="top-actions">
@@ -337,6 +337,7 @@
 
     <div id="tabs" class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="all" type="button">전체</button>
+      <button class="tab-btn" data-tab="kurly" type="button">컬리 특가</button>
       <button class="tab-btn" data-tab="saved" type="button">찜한 특가</button>
     </div>
 
@@ -464,15 +465,14 @@
       if (retry) retry.addEventListener("click", () => fetchDeals(true));
     }
 
-    function countBySource(kind) {
-      return allDeals.filter((d) => d.source === kind).length;
+    function countByMall(mallId) {
+      return allDeals.filter((d) => d.mall === mallId).length;
     }
 
     function renderTabs() {
       const tabs = [
         ["all", "전체", allDeals.length],
-        ["mall", "몰 특가", countBySource("mall")],
-        ["feed", "실시간 피드", countBySource("feed")],
+        ["kurly", "컬리 특가", countByMall("kurly")],
         ["saved", "찜한 특가", 0],
       ];
       tabsEl.innerHTML = tabs.map(([key, label, n]) => {
@@ -486,8 +486,7 @@
       const q = searchQuery.trim().toLowerCase();
       return allDeals.filter((d) => {
         if (currentTab === "saved") { if (!isFav(d.id)) return false; }
-        else if (currentTab === "mall" && d.source !== "mall") return false;
-        else if (currentTab === "feed" && d.source !== "feed") return false;
+        else if (currentTab === "kurly" && d.mall !== "kurly") return false;
         if (currentStore !== "전체" && d.mallName !== currentStore) return false;
         if (q) {
           const hay = `${d.title} ${mallName(d.mall)}`.toLowerCase();
@@ -500,8 +499,7 @@
     function renderStores() {
       const base = allDeals.filter((d) => {
         if (currentTab === "saved") return isFav(d.id);
-        if (currentTab === "mall") return d.source === "mall";
-        if (currentTab === "feed") return d.source === "feed";
+        if (currentTab === "kurly") return d.mall === "kurly";
         return true;
       });
       const counts = {};
@@ -510,6 +508,13 @@
       const items = ["전체", ...order];
       if (!items.includes(currentStore)) currentStore = "전체";
 
+      // 몰이 하나뿐이면 몰 칩 줄은 숨겨 화면을 비운다.
+      if (order.length < 2) {
+        storesStripEl.innerHTML = "";
+        storesStripEl.style.display = "none";
+        return;
+      }
+      storesStripEl.style.display = "";
       storesStripEl.innerHTML = items.map((st) => {
         const active = st === currentStore ? "active" : "";
         const label = st === "전체" ? "전체 보기" : `${escapeHtml(st)} ${counts[st]}`;
@@ -522,7 +527,6 @@
       const link = safeUrl(d.link);
       const badges = [];
       badges.push(`<span class="badge mall">${escapeHtml(d.mallName)}</span>`);
-      if (d.source === "feed") badges.push('<span class="badge">핫딜 피드</span>');
       for (const b of (d.badges || []).slice(0, 3)) {
         let cls = "";
         if (b === "NEW") cls = "new";
@@ -530,9 +534,9 @@
         else if (/배송|타임딜|무료/.test(b)) cls = "free";
         badges.push(`<span class="badge ${cls}">${escapeHtml(b)}</span>`);
       }
-      const checked = d.source === "feed" ? (d.timeLabel || "") : mallChecked(d.mall);
-      const priceLabel = (typeof d.price === "number") ? won(d.price) : (d.priceText || "가격 확인");
-      const checkedLabel = checked ? (d.source === "feed" ? checked : checked + " 확인") : "";
+      const checked = mallChecked(d.mall);
+      const priceLabel = (typeof d.price === "number") ? won(d.price) : "가격 확인";
+      const checkedLabel = checked ? checked + " 확인" : "";
       const thumb = d.image
         ? `<img class="deal-thumb" src="${escapeHtml(d.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
         : `<div class="deal-thumb noimg"><span>${escapeHtml(d.mallName)}</span></div>`;
@@ -573,7 +577,7 @@
       const items = getFilteredDeals();
       countLabelEl.innerHTML = `<span class="live-dot"></span>총 ${items.length}개의 특가`;
       const parts = [];
-      const liveMalls = malls.filter((m) => m.kind !== "feed" && m.count > 0).map((m) => m.name);
+      const liveMalls = malls.filter((m) => m.count > 0).map((m) => m.name);
       if (liveMalls.length) parts.push(liveMalls.join("·") + " 공식 특가");
       if (updatedAt) parts.push(`마지막 확인 ${clockText(updatedAt)}`);
       parts.push("3분마다 자동 업데이트");
@@ -582,7 +586,9 @@
       if (items.length === 0) {
         const msg = currentTab === "saved"
           ? "아직 찜한 특가가 없어요. 마음에 드는 딜의 책갈피를 눌러 보세요."
-          : "조건에 맞는 특가가 없어요.";
+          : currentTab === "kurly"
+            ? "지금은 컬리 특가가 없어요. 3분마다 다시 확인합니다."
+            : "조건에 맞는 특가가 없어요.";
         dealsListEl.innerHTML = `<div class="empty-state">${msg}</div>`;
         return;
       }
@@ -610,9 +616,7 @@
         ttlSec = data.ttlSec || 180;
         lastFetchAt = Date.now();
 
-        if (currentTab !== "all" && currentTab !== "saved" && !malls.some((m) => m.id === currentTab)) {
-          currentTab = "all";
-        }
+        if (!["all", "kurly", "saved"].includes(currentTab)) currentTab = "all";
         render();
       } catch (e) {
         if (allDeals.length === 0) renderError();
