@@ -489,6 +489,106 @@
       .sk, .icon-btn.spinning svg { animation: none; }
     }
 
+    /* 쿠팡 파트너스 특가 섹션 */
+    .partners {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      margin: 2px 0 14px;
+    }
+
+    .partners-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .partners-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .partners-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .partners-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .partners-link {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
+    }
+
+    .partners-link:active {
+      transform: scale(0.96);
+    }
+
+    .partners-banner {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+      background: var(--surface-2);
+      padding: 4px;
+      display: flex;
+      justify-content: center;
+      min-height: 148px;
+      scrollbar-width: thin;
+    }
+
+    .partners-banner > * {
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+
+    .partners-banner iframe {
+      border: 0;
+      display: block;
+      max-width: none;
+    }
+
+    .partners-note {
+      margin: 10px 2px 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-3);
+      text-align: center;
+      word-break: keep-all;
+    }
+
     .disclosure {
       margin-top: 20px;
       padding: 12px 14px;
@@ -545,6 +645,23 @@
 
     <div id="storesStrip" class="stores-strip" aria-label="쇼핑몰 필터"></div>
 
+    <section class="partners" aria-labelledby="partnersTitle">
+      <div class="partners-head">
+        <div class="partners-title-wrap">
+          <span class="partners-tag">AD</span>
+          <h2 id="partnersTitle" class="partners-title">쿠팡 오늘의 추천 특가</h2>
+        </div>
+        <a class="partners-link" href="https://link.coupang.com/a/jgbjIbrd9M" target="_blank" rel="noopener noreferrer">골드박스 바로가기 →</a>
+      </div>
+      <div class="partners-banner">
+        <script src="https://ads-partners.coupang.com/g.js"></script>
+        <script>
+          new PartnersCoupang.G({"id":1063114,"template":"carousel","trackingCode":"AF1335394","width":"680","height":"140","tsource":""});
+        </script>
+      </div>
+      <p class="partners-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
     <div class="meta-bar">
       <span id="countLabel">특가 불러오는 중...</span>
       <span id="metaNote" class="meta-note"></span>
@@ -553,7 +670,7 @@
     <main id="dealsList" class="deals-grid" aria-live="polite"></main>
 
     <footer class="disclosure">
-      이 페이지의 일부 링크는 제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받을 수 있습니다.
+      이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
     </footer>
   </div>
 
