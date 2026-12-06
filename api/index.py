@@ -248,6 +248,12 @@ def deals():
 @app.get("/api")
 @app.get("/api/index")
 def index():
+    # vercel.json 의 rewrite 가 /api/deals → /api/index?route=deals 로 넘긴다.
+    # 원래 경로를 route 쿼리로 받아 해당 응답을 돌려준다.
+    route = (request.args.get("route") or "").strip("/")
+    if route in ("deals", "load", ""):
+        force = request.args.get("refresh") == "1"
+        return _json_response(_get_deals(force_refresh=force), force_refresh=force)
     return jsonify(
         name="오늘의 특가 API",
         endpoints={
