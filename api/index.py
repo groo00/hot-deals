@@ -577,9 +577,9 @@ COUPANG_CURATED = [
     {
         "id": "9658071234",
         "title": "삼성전자 m.2 nvme ssd 990, MZ-V9V1T0BW, 1TB",
-        "price": 309000,
+        "price": 283000,
         "list_price": 449000,
-        "discount": 31,
+        "discount": 36,
         "link": "https://link.coupang.com/a/jgAYaZE5bE",
         "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1f65/3e022664f27b1a58cd3981663dcc0268b0c76b92a45ac3a2151a98f5a866.jpg",
     },
