@@ -117,6 +117,8 @@ FEEDS = [
     ("해외", "https://www.ppomppu.co.kr/rss.php?id=ppomppu4"),
 ]
 
+FEED_MAX_AGE_SEC = 48 * 3600   # 커뮤니티 피드는 최근 48시간만
+
 STORE_MAP = {
     "g마켓": "G마켓", "지마켓": "G마켓", "gmarket": "G마켓",
     "옥션": "옥션", "auction": "옥션",
@@ -203,6 +205,9 @@ def collect_ppomppu(deadline):
                     time_label = dt.strftime("%m.%d %H:%M")
                 except Exception:
                     pass
+
+            if ts and (_now() - ts) > FEED_MAX_AGE_SEC:
+                continue                      # 오래된 글은 실시간 피드에서 제외
 
             mid = re.search(r"no=(\d+)", link)
             native = mid.group(1) if mid else str(abs(hash(link)))
