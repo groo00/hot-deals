@@ -565,6 +565,110 @@ def collect_auction(deadline):
     return deals
 
 
+# --------------------------------------------------------------------------
+# 쿠팡 파트너스 수동 큐레이션
+# --------------------------------------------------------------------------
+# 쿠팡 Open API는 누적 판매 15만 원 달성 후 발급되므로, 그 전까지는
+# partners.coupang.com의 상품 검색·골드박스에서 직접 고른 상품의 제휴 단축 링크를
+# 고정 목록으로 노출한다. 아래 상품명·가격·이미지·단축 링크는 2026-12-07 01:47(KST)
+# 파트너스 화면에서 확인한 값이며, 가격은 쿠팡에서 바뀔 수 있다.
+COUPANG_CURATED_TS = _iso_to_ts("2026-12-07T01:47:00+09:00")
+COUPANG_CURATED = [
+    {
+        "id": "9658071234",
+        "title": "삼성전자 m.2 nvme ssd 990, MZ-V9V1T0BW, 1TB",
+        "price": 309000,
+        "list_price": 449000,
+        "discount": 31,
+        "link": "https://link.coupang.com/a/jgAYaZE5bE",
+        "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1f65/3e022664f27b1a58cd3981663dcc0268b0c76b92a45ac3a2151a98f5a866.jpg",
+    },
+    {
+        "id": "7597238053",
+        "title": "로지텍 페플 2 콤보 무선 키보드 + 마우스 세트, 화이트, 텐키리스",
+        "price": 37020,
+        "list_price": 64410,
+        "discount": 42,
+        "link": "https://link.coupang.com/a/jgA2Z6rvsy",
+        "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4105/6f0f0da91f4caa4ce726bec51f5dfa1794f97c11412635fdfabd47c71fa6.jpg",
+        "badges": ["쿠팡글로벌"],
+    },
+    {
+        "id": "5122557162",
+        "title": "홈플래닛 8포트 USB3.0 유선랜 멀티허브 DEX미러링 HUB8C-Y, 스페이스 그레이, 1개",
+        "price": 16990,
+        "list_price": 24300,
+        "discount": 30,
+        "link": "https://link.coupang.com/a/jgA42wHi68",
+        "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/182633060096248-0694d7ab-8c4e-4b98-8a12-2701da843e05.jpg",
+    },
+    {
+        "id": "5387625549",
+        "title": "스타벅스 네스프레소 하우스블렌드 커피, 5.2g, 10개입, 5개",
+        "price": 32200,
+        "list_price": 44950,
+        "discount": 28,
+        "link": "https://link.coupang.com/a/jgA8gzD1Ea",
+        "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/1810084502166152-4432b5d9-5aae-4baf-b90d-ad72ae9507d0.jpg",
+    },
+    {
+        "id": "9863777373",
+        "title": "제주 삼다수 그린 무라벨 2000ml x 6개입 4박스 (총24개), 24개, 2L",
+        "price": 33900,
+        "list_price": None,
+        "discount": None,
+        "link": "https://link.coupang.com/a/jgA6PrPklg",
+        "image": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/advertiser/1753321429463/b2241faf-009e-4a78-896f-93b3742fe1fc.jpg",
+    },
+    {
+        "id": "5057538995",
+        "title": "코디 화이트데코 25m 3겹 천연펄프 무형광, 30개입, 1개",
+        "price": 10360,
+        "list_price": 18520,
+        "discount": 44,
+        "link": "https://link.coupang.com/a/jgA9kjInjE",
+        "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4cc5/2ae627599c49dc1e69214f9f2e42e81380dacaccdbad6659de31a817cc9b.png",
+    },
+    {
+        "id": "32087607",
+        "title": "덴티본조르노 구취 치약, 100g, 6개",
+        "price": 13850,
+        "list_price": 24900,
+        "discount": 44,
+        "link": "https://link.coupang.com/a/jgA1lVx2Dk",
+        "image": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/415126869030880-b4240e83-75e2-4cdb-b3f4-8140032be6c4.jpg",
+    },
+    {
+        "id": "8548508229",
+        "title": "Bebeen 120 유아물티슈 캡형, 50g, 120매, 10개",
+        "price": 9600,
+        "list_price": 25900,
+        "discount": 62,
+        "link": "https://link.coupang.com/a/jgAZ3jCxiK",
+        "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/1423721803262108-18b9773d-b5e2-4ccc-b3c7-cb3ed11ad1af.jpg",
+    },
+]
+
+
+def collect_coupang(deadline):
+    """쿠팡 파트너스에서 직접 만든 제휴 링크 고정 목록(네트워크 수집 없음)."""
+    return [
+        _deal(
+            "coupang",
+            "쿠팡",
+            item["id"],
+            item["title"],
+            item["price"],
+            item["link"],
+            list_price=item.get("list_price"),
+            discount=item.get("discount"),
+            image=item.get("image"),
+            badges=item.get("badges") or [],
+        )
+        for item in COUPANG_CURATED
+    ]
+
+
 MALLS = [
     {
         "id": "11st",
@@ -597,6 +701,15 @@ MALLS = [
         "then": "특가·타임딜",
         "needs_kr": False,
         "home": "https://www.kurly.com/main",
+    },
+    {
+        "id": "coupang",
+        "name": "쿠팡",
+        "collector": collect_coupang,
+        "then": "추천 특가",
+        "needs_kr": False,
+        "home": "https://partners.coupang.com",
+        "curated": True,
     },
     {
         "id": "compuzone",
@@ -759,7 +872,11 @@ def _fetch_all():
     for res in results:
         mall = MALL_BY_ID.get(res["id"], {})
         prev_map = prev_all.get(res["id"], {})
-        kept = _apply_snapshot(prev_map, res.get("items") or [])
+        if mall.get("curated"):
+            # 고정 큐레이션 목록은 직전 스냅샷 비교(NEW·가격 내림)를 건너뛴다.
+            kept = list(res.get("items") or [])
+        else:
+            kept = _apply_snapshot(prev_map, res.get("items") or [])
         kept.sort(key=lambda d: (d.get("discount") or 0), reverse=True)
         deals.extend(kept)
         new_snapshot[res["id"]] = {d["id"]: {"price": d.get("price")} for d in kept}
@@ -773,7 +890,8 @@ def _fetch_all():
                 "status": res["status"],
                 "count": len(kept),
                 "rawCount": res.get("count", 0),
-                "checkedAt": res.get("checked_at"),
+                "checkedAt": COUPANG_CURATED_TS if mall.get("curated") else res.get("checked_at"),
+                "curated": bool(mall.get("curated")),
                 "message": res.get("message"),
             }
         )

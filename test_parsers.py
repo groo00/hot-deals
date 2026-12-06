@@ -187,12 +187,29 @@ class MallRegistryTest(unittest.TestCase):
 
     def test_kr_only_malls_stay_out_without_proxy(self):
         with mock.patch.object(index, "KR_PROXY_URL", ""):
-            self.assertEqual([m["id"] for m in index._active_malls()], ["kurly", "compuzone"])
+            self.assertEqual(
+                [m["id"] for m in index._active_malls()], ["kurly", "coupang", "compuzone"]
+            )
         with mock.patch.object(index, "KR_PROXY_URL", "https://proxy.example/fetch"):
             self.assertEqual(
                 [m["id"] for m in index._active_malls()],
-                ["11st", "gmarket", "auction", "kurly", "compuzone"],
+                ["11st", "gmarket", "auction", "kurly", "coupang", "compuzone"],
             )
+
+    def test_coupang_curated_list_is_free_and_linked(self):
+        mall = index.MALL_BY_ID["coupang"]
+        self.assertFalse(mall["needs_kr"])        # 네트워크 수집 없음
+        self.assertTrue(mall["curated"])          # 고정 큐레이션 목록
+        self.assertNotEqual(mall.get("group"), "pc")
+
+        items = index.collect_coupang(deadline=0)
+        self.assertEqual(len(items), 8)
+        for deal in items:
+            self.assertEqual(deal["mall"], "coupang")
+            self.assertTrue(deal["link"].startswith("https://link.coupang.com/a/"))
+            self.assertTrue(deal["title"])
+            self.assertIsInstance(deal["price"], int)
+            self.assertTrue(deal["image"].startswith("https://"))
 
     def test_pc_it_mall_is_free_and_grouped(self):
         mall = index.MALL_BY_ID["compuzone"]

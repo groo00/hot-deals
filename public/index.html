@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>오늘의 특가 - 컬리·PC부품 실시간 특가 모음</title>
-  <meta name="description" content="컬리의 특가·타임딜과 컴퓨존 PC·IT 부품 할인을 3분마다 확인해 지금 살 수 있는 특가만 골라 보여 주고, 쿠팡 추천 특가는 파트너스 배너로 모아 두었습니다." />
+  <title>오늘의 특가 - 쿠팡·컬리·PC부품 실시간 특가 모음</title>
+  <meta name="description" content="컬리의 특가·타임딜과 컴퓨존 PC·IT 부품 할인을 3분마다 확인해 지금 살 수 있는 특가만 골라 보여 주고, 쿠팡 추천 특가는 파트너스 제휴 링크로 직접 고른 인기 상품 8개로 모아 두었습니다." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="오늘의 특가 - 컬리·PC부품 실시간 특가 모음" />
+  <meta property="og:title" content="오늘의 특가 - 쿠팡·컬리·PC부품 실시간 특가 모음" />
   <meta property="og:description" content="컬리 특가와 PC·IT 부품 할인을 3분마다 새로 확인하고, 쿠팡 추천 특가도 함께 모아 봅니다." />
   <meta name="theme-color" content="#FAF8F5" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23E63E21'/%3E%3Cpath d='M18.6 11.9l-6.7 6.7a1.6 1.6 0 0 1-2.3 0L4 13V4h9l5.6 5.6a1.6 1.6 0 0 1 0 2.3z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -292,6 +292,11 @@
       margin: 10px 2px 0; font-size: 11.5px; line-height: 1.5;
       color: var(--ink-3); text-align: center; word-break: keep-all;
     }
+    .partners-hint {
+      margin: 10px 2px 0; font-size: 12px; line-height: 1.5;
+      color: var(--ink-2); text-align: center; word-break: keep-all;
+    }
+    .partners-hint b { color: var(--accent-ink); }
 
     .disclosure {
       margin-top: 20px; padding: 12px 14px; border-radius: 10px;
@@ -337,6 +342,7 @@
 
     <div id="tabs" class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="all" type="button">전체</button>
+      <button class="tab-btn" data-tab="coupang" type="button">쿠팡 특가</button>
       <button class="tab-btn" data-tab="kurly" type="button">컬리 특가</button>
       <button class="tab-btn" data-tab="pc" type="button">PC·IT 특가</button>
       <button class="tab-btn" data-tab="saved" type="button">찜한 특가</button>
@@ -358,6 +364,7 @@
           new PartnersCoupang.G({"id":1063114,"template":"carousel","trackingCode":"AF1335394","width":"680","height":"140","tsource":""});
         </script>
       </div>
+      <p class="partners-hint">아래 <b>쿠팡 특가</b> 탭에 제가 직접 고른 인기 상품 8개를 파트너스 링크로 모아 두었어요.</p>
       <p class="partners-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
@@ -432,7 +439,15 @@
 
     function mallChecked(id) {
       const m = malls.find((x) => x.id === id);
-      return m && m.checkedAt ? clockText(m.checkedAt) : "";
+      if (!m) return "";
+      // 쿠팡 추천 특가는 파트너스에서 직접 고른 고정 목록이라 '확인' 시각을 표시하지 않는다.
+      if (m.curated) return "";
+      return m.checkedAt ? clockText(m.checkedAt) : "";
+    }
+
+    function isCuratedMall(id) {
+      const m = malls.find((x) => x.id === id);
+      return !!(m && m.curated);
     }
 
     function renderSkeleton() {
@@ -483,6 +498,7 @@
 
     function inTab(d) {
       if (currentTab === "saved") return isFav(d.id);
+      if (currentTab === "coupang") return d.mall === "coupang";
       if (currentTab === "kurly") return d.mall === "kurly";
       if (currentTab === "pc") return pcMallIds().includes(d.mall);
       return true;
@@ -491,6 +507,7 @@
     function renderTabs() {
       const tabs = [
         ["all", "전체", allDeals.length],
+        ["coupang", "쿠팡 특가", countByMall("coupang")],
         ["kurly", "컬리 특가", countByMall("kurly")],
         ["pc", "PC·IT 특가", countByGroup("pc")],
         ["saved", "찜한 특가", 0],
@@ -540,6 +557,8 @@
     function cardHtml(d) {
       const saved = isFav(d.id);
       const link = safeUrl(d.link);
+      // 쿠팡 추천 특가는 제휴 링크이므로 검색엔진에 nofollow·sponsored로 알린다.
+      const rel = isCuratedMall(d.mall) ? "noopener noreferrer nofollow sponsored" : "noopener noreferrer";
       const badges = [];
       badges.push(`<span class="badge mall">${escapeHtml(d.mallName)}</span>`);
       for (const b of (d.badges || []).slice(0, 3)) {
@@ -558,10 +577,10 @@
 
       return `
         <article class="deal-card">
-          <a href="${link}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(d.title)}">${thumb}</a>
+          <a href="${link}" target="_blank" rel="${rel}" aria-label="${escapeHtml(d.title)}">${thumb}</a>
           <div class="deal-body">
             <div class="deal-top"><div class="badges">${badges.join("")}</div></div>
-            <a class="deal-title" href="${link}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.title)}</a>
+            <a class="deal-title" href="${link}" target="_blank" rel="${rel}">${escapeHtml(d.title)}</a>
             <div class="deal-bottom">
               <div class="price-wrap">
                 <div class="price-line">
@@ -577,7 +596,7 @@
                     <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
                   </svg>
                 </button>
-                <a class="go-btn" href="${link}" target="_blank" rel="noopener noreferrer">보러가기 ↗</a>
+                <a class="go-btn" href="${link}" target="_blank" rel="${rel}">보러가기 ↗</a>
               </div>
             </div>
           </div>
@@ -596,12 +615,15 @@
       if (liveMalls.length) parts.push(liveMalls.join("·") + " 공식 특가");
       if (updatedAt) parts.push(`마지막 확인 ${clockText(updatedAt)}`);
       parts.push("3분마다 자동 업데이트");
+      if (currentTab === "coupang") parts.push("쿠팡 파트너스 링크 · 가격은 쿠팡에서 확인");
       metaNoteEl.textContent = parts.join(" · ");
 
       if (items.length === 0) {
         const msg = currentTab === "saved"
           ? "아직 찜한 특가가 없어요. 마음에 드는 딜의 책갈피를 눌러 보세요."
-          : currentTab === "kurly"
+          : currentTab === "coupang"
+            ? "지금은 쿠팡 추천 특가가 없어요. 파트너스에서 새 상품을 고르면 바로 올려 둡니다."
+            : currentTab === "kurly"
             ? "지금은 컬리 특가가 없어요. 3분마다 다시 확인합니다."
             : currentTab === "pc"
               ? "지금은 PC·IT 특가가 없어요. 3분마다 다시 확인합니다."
@@ -633,7 +655,7 @@
         ttlSec = data.ttlSec || 180;
         lastFetchAt = Date.now();
 
-        if (!["all", "kurly", "pc", "saved"].includes(currentTab)) currentTab = "all";
+        if (!["all", "coupang", "kurly", "pc", "saved"].includes(currentTab)) currentTab = "all";
         render();
       } catch (e) {
         if (allDeals.length === 0) renderError();
