@@ -128,6 +128,11 @@ STORE_MAP = {
     "컬리": "컬리", "마켓컬리": "컬리",
     "알리": "알리", "알리익스프레스": "알리", "aliexpress": "알리",
     "아마존": "Amazon", "amazon": "Amazon", "아마존재팬": "Amazon JP",
+    "amazon.com": "Amazon", "아마존닷컴": "Amazon", "amazon.jp": "Amazon JP",
+    "bestbuy": "BestBuy", "bestbuy.com": "BestBuy", "베스트바이": "BestBuy",
+    "lenovo": "Lenovo", "lenovo.com": "Lenovo", "bundlehunt": "Bundlehunt",
+    "shop simon": "Shop Simon", "홈앤쇼핑": "홈앤쇼핑", "ns홈쇼핑": "NS홈쇼핑",
+    "지마켓": "G마켓", "g마켓": "G마켓", "11번가": "11번가",
 }
 
 
@@ -205,13 +210,18 @@ def collect_ppomppu(deadline):
             if shipping:
                 badges.append(shipping)
 
+            won_amount = None
+            m_won = re.match(r"^(\d[\d,]*)\s*원?(?:\s|$)", (price_text or "").strip())
+            if m_won:
+                won_amount = int(m_won.group(1).replace(",", ""))
+
             deals.append(
                 _deal(
                     "ppomppu",
                     store,
                     native,
                     title,
-                    _won(price_text) if price_text else None,
+                    won_amount,
                     link,
                     badges=badges,
                     mall=store,

@@ -172,8 +172,11 @@
       display: block; width: 100%; aspect-ratio: 16 / 10;
       background: var(--surface-2); object-fit: cover;
     }
-    .deal-thumb.placeholder {
-      display: grid; place-items: center; color: var(--ink-3); font-size: 12px;
+    .deal-thumb.noimg {
+      aspect-ratio: 16 / 4.6;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--surface-2), var(--bg));
+      color: var(--ink-3); font-size: 13px; font-weight: 800; letter-spacing: 0.02em;
     }
     .deal-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 
@@ -531,7 +534,7 @@
       const checkedLabel = checked ? (d.source === "feed" ? checked : checked + " 확인") : "";
       const thumb = d.image
         ? `<img class="deal-thumb" src="${escapeHtml(d.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
-        : `<div class="deal-thumb placeholder">이미지 없음</div>`;
+        : `<div class="deal-thumb noimg"><span>${escapeHtml(d.mallName)}</span></div>`;
 
       return `
         <article class="deal-card">
