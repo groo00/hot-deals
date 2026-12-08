@@ -65,6 +65,13 @@ COMPUZONE_CATEGORIES = [
 COMPUZONE_MAX_PER_CATEGORY = 8   # 같은 계열 상품(모니터받침대 등)이 목록을 덮지 않게 상한
 COMPUZONE_TOP_PINNED = 3         # 할인율 상위 3개는 매번 고정, 나머지는 풀에서 돌려 뽑는다
 COMPUZONE_ROTATE_HOURS = 6       # 6시간마다 다른 조합으로 바뀐다(하루 4번)
+COMPUZONE_MAX_PER_FAMILY = 2     # 같은 종류(모니터받침대·거치대 등)는 카테고리당 2개까지
+COMPUZONE_FAMILY_WORDS = (
+    "모니터받침대", "받침대", "거치대", "케이블", "허브", "프린터", "복합기",
+    "스캐너", "공유기", "케이스", "파워", "키보드", "마우스", "헤드셋",
+    "스피커", "웹캠", "SSD", "HDD", "USB", "노트북", "태블릿", "모니터",
+    "데스크탑", "조립PC", "본체",
+)
 
 
 # --------------------------------------------------------------------------
@@ -387,18 +394,38 @@ def _parse_compuzone_items(payload, badge, nowts):
     return deals
 
 
+def _compuzone_family(title):
+    """상품명에서 같은 계열을 묶을 키를 뽑니다(모니터받침대·거치대·케이블 …)."""
+    text = title or ""
+    for word in COMPUZONE_FAMILY_WORDS:
+        if word in text:
+            return word
+    return (text.split() or [""])[0][:12]
+
+
 def _pick_compuzone(deals, badge, limit=COMPUZONE_MAX_PER_CATEGORY):
     """카테고리 풀에서 상위 3개는 고정하고 나머지는 시간대별로 다르게 뽑습니다.
 
     전에는 매번 할인율 상위 8개만 나와 목록이 늘 같았습니다. 이제 6시간 단위로
     시드를 바꿔 전체 풀에서 골라, 같은 카테고리라도 볼 때마다 조합이 달라집니다.
+    같은 계열 상품이 목록을 덮지 않게 종류별로는 2개까지만 남깁니다.
     """
     deals = sorted(deals, key=lambda d: (d.get("discount") or 0), reverse=True)
-    if len(deals) <= limit:
-        return deals
 
-    pinned = deals[:COMPUZONE_TOP_PINNED]
-    rest = deals[COMPUZONE_TOP_PINNED:]
+    capped = []
+    per_family = {}
+    for deal in deals:
+        family = _compuzone_family(deal.get("title"))
+        if per_family.get(family, 0) >= COMPUZONE_MAX_PER_FAMILY:
+            continue
+        per_family[family] = per_family.get(family, 0) + 1
+        capped.append(deal)
+
+    if len(capped) <= limit:
+        return capped
+
+    pinned = capped[:COMPUZONE_TOP_PINNED]
+    rest = capped[COMPUZONE_TOP_PINNED:]
     slot = int(time.time() // (COMPUZONE_ROTATE_HOURS * 3600))
     rnd = random.Random(f"{slot}-{badge}")
     picked = pinned + rnd.sample(rest, min(limit - len(pinned), len(rest)))
@@ -458,6 +485,7 @@ def collect_11st(deadline):
         title = name_el.get_text(" ", strip=True)
         if not title:
             continue
+        title = re.sub(r"^긴급공수\s+", "", title)   # 몰 이벤트 문구 제거
 
         text = a.get_text(" ", strip=True)
         price_info = a.select_one(".price_info")

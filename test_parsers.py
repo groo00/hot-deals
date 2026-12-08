@@ -363,13 +363,14 @@ class CompuzoneParserTest(unittest.TestCase):
         self.assertIsNone(hub["listPrice"])                   # 카드가 == 판매가
 
     def test_category_cap_keeps_biggest_discounts(self):
+        kinds = ["모니터", "키보드", "마우스", "SSD", "허브"]
         payload = {
             "Data": [
                 {
                     "EventSalePrice": str(10000 + i),
                     "CardPrice": "20000",
-                    "EventSalePer": i + 1,
-                    "ProductName": f"상품 {i}",
+                    "EventSalePer": 20 - i,
+                    "ProductName": f"상품 {i} {kinds[i % len(kinds)]}",
                     "ProductNo": str(900 + i),
                     "StoreEa": "5",
                 }
@@ -381,6 +382,18 @@ class CompuzoneParserTest(unittest.TestCase):
         picked = index._pick_compuzone(deals, "모니터", limit=5)
         self.assertEqual(len(picked), 5)
         self.assertEqual([d["discount"] for d in picked[:3]], [20, 19, 18])   # 상위 3개는 고정
+
+    def test_family_cap_keeps_same_kind_to_two(self):
+        deals = [
+            {"id": str(i), "title": f"[7nc]싱글형 모니터받침대 {i}", "discount": 50 - i, "price": 1000, "badges": []}
+            for i in range(6)
+        ] + [
+            {"id": f"k{i}", "title": f"키보드 {i}", "discount": 10 - i, "price": 1000, "badges": []}
+            for i in range(3)
+        ]
+        picked = index._pick_compuzone(deals, "모니터", limit=8)
+        bases = [d for d in picked if "모니터받침대" in d["title"]]
+        self.assertLessEqual(len(bases), index.COMPUZONE_MAX_PER_FAMILY)
 
 
 class SnapshotTest(unittest.TestCase):
