@@ -23,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 import json
 import os
+import random
 import re
 import sqlite3
 import time
@@ -62,6 +63,8 @@ COMPUZONE_CATEGORIES = [
     ("88", "모바일", "스마트폰·액세서리"),
 ]
 COMPUZONE_MAX_PER_CATEGORY = 8   # 같은 계열 상품(모니터받침대 등)이 목록을 덮지 않게 상한
+COMPUZONE_TOP_PINNED = 3         # 할인율 상위 3개는 매번 고정, 나머지는 풀에서 돌려 뽑는다
+COMPUZONE_ROTATE_HOURS = 6       # 6시간마다 다른 조합으로 바뀐다(하루 4번)
 
 
 # --------------------------------------------------------------------------
@@ -147,41 +150,119 @@ def _deal(mall_id, mall_name, native_id, title, price, link, **extra):
     }
 
 
+KURLY_MAX_DEALS = 30            # 화면이 특가로만 가득 차지 않게 상한
+KURLY_SECTION_LABELS = {
+    "special_deal": "특가",
+    "md_special_price": "MD특가",
+    "closing_sale": "마감세일",
+    "random_collection": "인기 특가",
+    "random_collection_nocache": "인기 특가",
+}
+
+
+def _kurly_products(section):
+    """섹션 dict → [(상품 dict, 종료시각 문자열)] 로 정규화합니다.
+
+    특가 섹션은 data 가 래퍼 목록이고, 컬렉션 섹션은 data.data.products 목록입니다.
+    """
+    body = section.get("data")
+    pairs = []
+    if isinstance(body, list):
+        for it in body:
+            if isinstance(it, dict) and isinstance(it.get("product"), dict):
+                pairs.append((it["product"], it.get("promotion_end_time")))
+    elif isinstance(body, dict):
+        for it in body.get("products") or []:
+            if isinstance(it, dict):
+                pairs.append((it, body.get("end_datetime")))
+    return pairs
+
+
 def collect_kurly(deadline):
-    """마켓컬리 - 특가/타임딜/마감세일 섹션. 한국 프록시 없이도 수집됩니다."""
+    """마켓컬리 - 홈에 실려 오는 특가·컬렉션 섹션에서 상품 직링크를 뽑습니다.
+
+    2026-12-09 확인: 특가 섹션 API(/main/v3/sites/market/sections/{id}/special-deal)가
+    빈 응답(204)만 주어 0건이 되던 것을, 홈페이지 __NEXT_DATA__ 의 dehydratedState 에
+    미리 실려 오는 섹션 데이터(MD특가·인기 컬렉션)를 읽는 방식으로 바꿨습니다.
+    """
     deals = []
+    seen = set()
+    nowts = _now()
+
     home = _get("https://www.kurly.com/main", mobile=False)
-    soup = _soup(home)
-    node = soup.find("script", id="__NEXT_DATA__")
+    node = _soup(home).find("script", id="__NEXT_DATA__")
     if not node:
         return deals
     data = json.loads(node.string or "{}")
-    sections = (
-        data.get("props", {}).get("pageProps", {}).get("panelSectionsData", {}).get("data", [])
-    )
-    wanted = {"special_deal", "md_special_price", "closing_sale"}
-    urls = [
-        "https://api.kurly.com" + sec["url"]
-        for sec in sections
-        if sec.get("design_type") in wanted and sec.get("url")
-    ]
+    page_props = data.get("props", {}).get("pageProps", {})
 
-    nowts = _now()
-    for api_url in urls:
+    queries = ((page_props.get("dehydratedState") or {}).get("queries") or [])
+    for q in queries:
         if time.monotonic() > deadline:
             break
-        try:
-            resp = _get(api_url, mobile=True, accept="application/json")
-            if resp.status_code == 204 or not resp.content:
-                continue
-            if not resp.content.lstrip().startswith(b"{"):
-                continue
-            payload = _json_body(resp)
-        except Exception:
+        key = q.get("queryKey") or []
+        if len(key) < 3:
             continue
+        template = str(key[2] or "")
+        if template not in KURLY_SECTION_LABELS:
+            continue
+        section = ((q.get("state") or {}).get("data") or {}).get("data")
+        if not isinstance(section, dict):
+            continue
+        label = KURLY_SECTION_LABELS[template]
+        for prod, end_raw in _kurly_products(section):
+            no = prod.get("no")
+            if not no or no in seen:
+                continue
+            ends = _iso_to_ts(end_raw)
+            if ends and ends < nowts:
+                continue
+            price = prod.get("discounted_price") or prod.get("sales_price")
+            if not price:
+                continue
+            sold_out = bool(prod.get("is_sold_out")) or (
+                prod.get("product_view_status") not in (None, "BUY_POSSIBLE")
+            )
+            badges = [label]
+            for name in (prod.get("delivery_type_names") or [])[:1]:
+                badges.append(name)
+            seen.add(no)
+            deals.append(
+                _deal(
+                    "kurly",
+                    "컬리",
+                    no,
+                    prod.get("name"),
+                    _won(price),
+                    f"https://www.kurly.com/goods/{no}",
+                    list_price=_won(prod.get("sales_price")),
+                    discount=prod.get("discount_rate"),
+                    image=prod.get("list_image_url"),
+                    badges=badges,
+                    ends_at=ends,
+                    sold_out=sold_out,
+                )
+            )
 
-        deals.extend(_parse_kurly_body(payload, nowts))
-    return deals
+    # 홈 응답 구조가 바뀌어 위에서 아무것도 못 건졌으면 예전 섹션 API 로 한 번 더 시도한다.
+    if not deals:
+        sections = (page_props.get("panelSectionsData") or {}).get("data") or []
+        wanted = {"special_deal", "md_special_price", "closing_sale"}
+        for sec in sections:
+            if time.monotonic() > deadline:
+                break
+            if sec.get("design_type") not in wanted or not sec.get("url"):
+                continue
+            try:
+                resp = _get("https://api.kurly.com" + sec["url"], mobile=True, accept="application/json")
+                if resp.status_code == 204 or not resp.content.lstrip().startswith(b"{"):
+                    continue
+                deals.extend(_parse_kurly_body(_json_body(resp), nowts))
+            except Exception:
+                continue
+
+    deals.sort(key=lambda d: (d.get("discount") or 0), reverse=True)
+    return deals[:KURLY_MAX_DEALS]
 
 
 def _parse_kurly_body(payload, nowts):
@@ -252,7 +333,7 @@ def _compuzone_expire_at(text, nowts):
     return None
 
 
-def _parse_compuzone_items(payload, badge, nowts, limit=COMPUZONE_MAX_PER_CATEGORY):
+def _parse_compuzone_items(payload, badge, nowts):
     """파격할인 한 카테고리 JSON → 딜 목록(상품 직링크, 카드가=정상가)."""
     deals = []
     seen = set()
@@ -303,7 +384,26 @@ def _parse_compuzone_items(payload, badge, nowts, limit=COMPUZONE_MAX_PER_CATEGO
         )
 
     deals.sort(key=lambda d: (d.get("discount") or 0), reverse=True)
-    return deals[:limit]
+    return deals
+
+
+def _pick_compuzone(deals, badge, limit=COMPUZONE_MAX_PER_CATEGORY):
+    """카테고리 풀에서 상위 3개는 고정하고 나머지는 시간대별로 다르게 뽑습니다.
+
+    전에는 매번 할인율 상위 8개만 나와 목록이 늘 같았습니다. 이제 6시간 단위로
+    시드를 바꿔 전체 풀에서 골라, 같은 카테고리라도 볼 때마다 조합이 달라집니다.
+    """
+    deals = sorted(deals, key=lambda d: (d.get("discount") or 0), reverse=True)
+    if len(deals) <= limit:
+        return deals
+
+    pinned = deals[:COMPUZONE_TOP_PINNED]
+    rest = deals[COMPUZONE_TOP_PINNED:]
+    slot = int(time.time() // (COMPUZONE_ROTATE_HOURS * 3600))
+    rnd = random.Random(f"{slot}-{badge}")
+    picked = pinned + rnd.sample(rest, min(limit - len(pinned), len(rest)))
+    picked.sort(key=lambda d: (d.get("discount") or 0), reverse=True)
+    return picked
 
 
 def collect_compuzone(deadline):
@@ -328,7 +428,8 @@ def collect_compuzone(deadline):
             referer=referer,
         )
         payload = json.loads(resp.content.decode("euc-kr", "replace"))
-        return _parse_compuzone_items(payload, badge, nowts)
+        pool = _parse_compuzone_items(payload, badge, nowts)
+        return _pick_compuzone(pool, badge)
 
     deals = []
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -570,82 +671,164 @@ def collect_auction(deadline):
 # --------------------------------------------------------------------------
 # 쿠팡 Open API는 누적 판매 15만 원 달성 후 발급되므로, 그 전까지는
 # partners.coupang.com의 상품 검색·골드박스에서 직접 고른 상품의 제휴 단축 링크를
-# 고정 목록으로 노출한다. 아래 상품명·가격·이미지·단축 링크는 2026-12-07 01:47(KST)
-# 파트너스 화면에서 확인한 값이며, 가격은 쿠팡에서 바뀔 수 있다.
-COUPANG_CURATED_TS = _iso_to_ts("2026-12-07T01:47:00+09:00")
+# 고정 목록으로 노출한다. 아래 상품명·가격·이미지·단축 링크는 2026-12-09 06:55(KST)
+# 파트너스 골드박스·상품검색 화면에서 확인한 값이며, 가격은 쿠팡에서 바뀔 수 있다.
+# 갱신 절차는 README 의 "쿠팡 특가 카드 갱신" 절차를 따른다.
+COUPANG_CURATED_TS = _iso_to_ts("2026-12-09T06:55:00+09:00")
 COUPANG_CURATED = [
     {
         "id": "9658071234",
-        "title": "삼성전자 m.2 nvme ssd 990, MZ-V9V1T0BW, 1TB",
-        "price": 283000,
-        "list_price": 449000,
-        "discount": 36,
-        "link": "https://link.coupang.com/a/jgAYaZE5bE",
-        "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1f65/3e022664f27b1a58cd3981663dcc0268b0c76b92a45ac3a2151a98f5a866.jpg",
+        "title": "삼성전자 m.2 NVMe SSD 990, MZ-V9V1T0BW, 1TB",
+        "price": 309000,
+        "list_price": 439000,
+        "discount": 29,
+        "link": "https://link.coupang.com/a/jkgbckKXF6",
+        "image": "https://t5a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1f65/3e022664f27b1a58cd3981663dcc0268b0c76b92a45ac3a2151a98f5a866.jpg",
+        "category": "PC·IT",
     },
     {
-        "id": "7597238053",
-        "title": "로지텍 페플 2 콤보 무선 키보드 + 마우스 세트, 화이트, 텐키리스",
-        "price": 37020,
-        "list_price": 64410,
-        "discount": 42,
-        "link": "https://link.coupang.com/a/jgA2Z6rvsy",
-        "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4105/6f0f0da91f4caa4ce726bec51f5dfa1794f97c11412635fdfabd47c71fa6.jpg",
-        "badges": ["쿠팡글로벌"],
+        "id": "9689356406",
+        "title": "삼성전자 가성비 컴퓨터 모니터 FHD 업무용 사무용 PC 컴퓨터 모니터, 24인치 IPS 모니터, 60.4cm",
+        "price": 145000,
+        "list_price": 300000,
+        "discount": 51,
+        "link": "https://link.coupang.com/a/jkgrzmlDem",
+        "image": "https://t3c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/08d7/1c326d30f4f6c69db330f6564d3a9cc987d943f1f31e6c54895571a4b3b4.jpg",
+        "category": "PC·IT",
     },
     {
-        "id": "5122557162",
-        "title": "홈플래닛 8포트 USB3.0 유선랜 멀티허브 DEX미러링 HUB8C-Y, 스페이스 그레이, 1개",
-        "price": 16990,
-        "list_price": 24300,
-        "discount": 30,
-        "link": "https://link.coupang.com/a/jgA42wHi68",
-        "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/182633060096248-0694d7ab-8c4e-4b98-8a12-2701da843e05.jpg",
+        "id": "9734954980",
+        "title": "큐빅스 이트로이 IPS 24인치 FHD 모니터 100Hz LED 내장스피커 PC 컴퓨터모니터, VCX24F100(일반), 60.44cm",
+        "price": 79000,
+        "list_price": 195000,
+        "discount": 59,
+        "link": "https://link.coupang.com/a/jkgtcGigSa",
+        "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1764/c62d5ffbe822c0dc9592a0d6855a5fb3165550feeb2693510a1805225abb.jpg",
+        "category": "PC·IT",
     },
     {
-        "id": "5387625549",
-        "title": "스타벅스 네스프레소 하우스블렌드 커피, 5.2g, 10개입, 5개",
-        "price": 32200,
-        "list_price": 44950,
-        "discount": 28,
-        "link": "https://link.coupang.com/a/jgA8gzD1Ea",
-        "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/1810084502166152-4432b5d9-5aae-4baf-b90d-ad72ae9507d0.jpg",
-    },
-    {
-        "id": "9863777373",
-        "title": "제주 삼다수 그린 무라벨 2000ml x 6개입 4박스 (총24개), 24개, 2L",
-        "price": 33900,
-        "list_price": None,
-        "discount": None,
-        "link": "https://link.coupang.com/a/jgA6PrPklg",
-        "image": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/advertiser/1753321429463/b2241faf-009e-4a78-896f-93b3742fe1fc.jpg",
-    },
-    {
-        "id": "5057538995",
-        "title": "코디 화이트데코 25m 3겹 천연펄프 무형광, 30개입, 1개",
-        "price": 10360,
-        "list_price": 18520,
-        "discount": 44,
-        "link": "https://link.coupang.com/a/jgA9kjInjE",
-        "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4cc5/2ae627599c49dc1e69214f9f2e42e81380dacaccdbad6659de31a817cc9b.png",
-    },
-    {
-        "id": "32087607",
-        "title": "덴티본조르노 구취 치약, 100g, 6개",
-        "price": 13850,
-        "list_price": 24900,
-        "discount": 44,
-        "link": "https://link.coupang.com/a/jgA1lVx2Dk",
-        "image": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/415126869030880-b4240e83-75e2-4cdb-b3f4-8140032be6c4.jpg",
-    },
-    {
-        "id": "8548508229",
-        "title": "Bebeen 120 유아물티슈 캡형, 50g, 120매, 10개",
-        "price": 9600,
-        "list_price": 25900,
+        "id": "6671243928",
+        "title": "가그린 제로 구강청결제, 1.2L, 2개",
+        "price": 8990,
+        "list_price": 23800,
         "discount": 62,
-        "link": "https://link.coupang.com/a/jgAZ3jCxiK",
-        "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/1423721803262108-18b9773d-b5e2-4ccc-b3c7-cb3ed11ad1af.jpg",
+        "link": "https://link.coupang.com/a/jkf5KmdFxk",
+        "image": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/99578859568325-e11ac827-3f41-4db5-9832-c243d5549187.png",
+        "category": "생활·가전",
+    },
+    {
+        "id": "9814701667",
+        "title": "리큐 진한겔 꿉꿉한 냄새 원인물질 싹 일반드럼겸용 프레쉬 런드리향 액상세제 리필, 2.1L, 6개",
+        "price": 19360,
+        "list_price": 76800,
+        "discount": 74,
+        "link": "https://link.coupang.com/a/jkgeLyQH1w",
+        "image": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/36624579664596-bad199ba-5649-4101-8717-67cf86ac03d7.jpg",
+        "category": "생활·가전",
+    },
+    {
+        "id": "8900270459",
+        "title": "해피콜 클래식 다이아몬드 냄비 세트 5개, 혼합색상, 냄비 5종, 1세트",
+        "price": 129900,
+        "list_price": 589000,
+        "discount": 77,
+        "link": "https://link.coupang.com/a/jkggSVq9cG",
+        "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/108251029031382-5ff56195-b5da-4d9e-abd4-bf324547b070.jpg",
+        "category": "생활·가전",
+    },
+    {
+        "id": "9670640433",
+        "title": "키루에 투명창 서랍 다용도 펜트리 수납 정리함 리빙박스, 투명, 1개",
+        "price": 9400,
+        "list_price": 30000,
+        "discount": 68,
+        "link": "https://link.coupang.com/a/jkgh2S2dGK",
+        "image": "https://t3c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4f1e/9342f5e7b3047b0f24e2ca4e3c9ffb3b0c846c307055ca3edd09b908e04e.jpg",
+        "category": "생활·가전",
+    },
+    {
+        "id": "7594832230",
+        "title": "싱크대 배수구 탈수 거름망 + 스텐 싱크 커버 STS304, 1개",
+        "price": 14430,
+        "list_price": 35000,
+        "discount": 58,
+        "link": "https://link.coupang.com/a/jkgi554oHA",
+        "image": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/9d24/f2db1bd5d51ca6ab486f94dc67a9a63942190ab975cd4a563fc5a4e3a4d5.jpg",
+        "category": "생활·가전",
+    },
+    {
+        "id": "9738627426",
+        "title": "아로마티카 로즈마리 루트 인핸서 두피 에센스, 100ml, 1개",
+        "price": 9860,
+        "list_price": 20000,
+        "discount": 50,
+        "link": "https://link.coupang.com/a/jkgj7dnXxc",
+        "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/127110971276284-fe920b33-1940-4653-a36f-21d6d134dc63.jpg",
+        "category": "생활·가전",
+    },
+    {
+        "id": "9016490184",
+        "title": "기꼬만 진한 다시 혼쯔유, 3개, 500ml",
+        "price": 8910,
+        "list_price": 14790,
+        "discount": 39,
+        "link": "https://link.coupang.com/a/jkglxJg2Im",
+        "image": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/6d57/daa696f48cb7533878198b53d33dead83c7b40af361ebc5ad4a298ddd369.jpg",
+        "badges": ["쿠팡글로벌"],
+        "category": "식품·생필품",
+    },
+    {
+        "id": "7991699241",
+        "title": "곰곰 오븐구이 닭다리살 (냉동), 300g, 1개",
+        "price": 6790,
+        "list_price": 9900,
+        "discount": 31,
+        "link": "https://link.coupang.com/a/jkgm3hVvoW",
+        "image": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/750163714370760-f14fbfe0-bbcb-4e97-8bde-29683d90ed5c.jpg",
+        "badges": ["로켓프레시"],
+        "category": "식품·생필품",
+    },
+    {
+        "id": "7928220906",
+        "title": "차돌양지 샤브샤브 (냉동), 700g, 1개",
+        "price": 13600,
+        "list_price": 19780,
+        "discount": 31,
+        "link": "https://link.coupang.com/a/jkgnCSb1Oe",
+        "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/253059159295663-92ab1bcf-3ef1-4f2c-87e3-c2abb6cdf514.jpg",
+        "badges": ["로켓프레시"],
+        "category": "식품·생필품",
+    },
+    {
+        "id": "1082876317",
+        "title": "한울 촉촉 고구마 스틱, 20g, 20개",
+        "price": 19800,
+        "list_price": 30000,
+        "discount": 34,
+        "link": "https://link.coupang.com/a/jkgoc4Ms2u",
+        "image": "https://t5a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/180458637308376-25aff1af-03a4-45b4-9afc-22cac28e1865.jpg",
+        "category": "식품·생필품",
+    },
+    {
+        "id": "7871935374",
+        "title": "크린랩 플러스 크린장갑, 500개입, 1개",
+        "price": 12460,
+        "list_price": 18170,
+        "discount": 31,
+        "link": "https://link.coupang.com/a/jkgo7vn0zA",
+        "image": "https://t1c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/333615474237868-22912ecf-ab5c-4915-b5ac-021104b1b07b.png",
+        "category": "식품·생필품",
+    },
+    {
+        "id": "2494588",
+        "title": "닥터스베스트 비타민 D3 5000 IU 소프트젤, 360정, 4개",
+        "price": 52680,
+        "list_price": 69520,
+        "discount": 24,
+        "link": "https://link.coupang.com/a/jkgp8uKNLo",
+        "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/5396/34996cd8aa3d521edbbf070d4b578f0a93a13cf6782b0b873d0fa76ecc73.png",
+        "badges": ["쿠팡글로벌"],
+        "category": "식품·생필품",
     },
 ]
 
@@ -675,7 +858,7 @@ MALLS = [
         "name": "11번가",
         "collector": collect_11st,
         "then": "쇼킹딜",
-        "needs_kr": True,
+        "needs_kr": False,
         "home": "https://deal.11st.co.kr/",
     },
     {

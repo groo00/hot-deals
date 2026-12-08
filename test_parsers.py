@@ -187,8 +187,9 @@ class MallRegistryTest(unittest.TestCase):
 
     def test_kr_only_malls_stay_out_without_proxy(self):
         with mock.patch.object(index, "KR_PROXY_URL", ""):
+            # 11번가는 2026-12-09 확인 결과 해외 IP 에서도 열려 프록시 없이 수집한다.
             self.assertEqual(
-                [m["id"] for m in index._active_malls()], ["kurly", "coupang", "compuzone"]
+                [m["id"] for m in index._active_malls()], ["11st", "kurly", "coupang", "compuzone"]
             )
         with mock.patch.object(index, "KR_PROXY_URL", "https://proxy.example/fetch"):
             self.assertEqual(
@@ -203,7 +204,8 @@ class MallRegistryTest(unittest.TestCase):
         self.assertNotEqual(mall.get("group"), "pc")
 
         items = index.collect_coupang(deadline=0)
-        self.assertEqual(len(items), 8)
+        self.assertGreaterEqual(len(items), 12)
+        self.assertLessEqual(len(items), 15)
         for deal in items:
             self.assertEqual(deal["mall"], "coupang")
             self.assertTrue(deal["link"].startswith("https://link.coupang.com/a/"))
@@ -374,9 +376,11 @@ class CompuzoneParserTest(unittest.TestCase):
                 for i in range(20)
             ]
         }
-        deals = index._parse_compuzone_items(payload, "모니터", index._now(), limit=5)
-        self.assertEqual(len(deals), 5)
-        self.assertEqual([d["discount"] for d in deals], [20, 19, 18, 17, 16])
+        deals = index._parse_compuzone_items(payload, "모니터", index._now())
+        self.assertEqual(len(deals), 20)                        # 풀은 전체를 돌려준다
+        picked = index._pick_compuzone(deals, "모니터", limit=5)
+        self.assertEqual(len(picked), 5)
+        self.assertEqual([d["discount"] for d in picked[:3]], [20, 19, 18])   # 상위 3개는 고정
 
 
 class SnapshotTest(unittest.TestCase):

@@ -1,7 +1,7 @@
 # 오늘의 특가 (hot-deals)
 
-컬리 공식 특가 페이지와 컴퓨존 PC·IT 특가(파격할인)를 3분마다 다시 확인해서 **지금 살 수 있는 특가만** 모아 보여 주고,
-쿠팡 추천 특가는 파트너스 다이나믹 배너와 골드박스 링크로 함께 두는 사이트입니다.
+컬리 특가·11번가 쇼킹딜·컴퓨존 PC·IT 특가를 3분마다 다시 확인해서 **지금 살 수 있는 특가만** 모아 보여 주고,
+쿠팡 추천 특가는 파트너스에서 직접 고른 상품 카드(제휴 단축 링크)로 함께 두는 사이트입니다.
 정적 페이지(`public/index.html`) + Python 서버리스 API(`api/index.py`) 구성으로 Vercel에 바로 배포됩니다.
 
 커뮤니티 핫딜 피드(뽐뿌 RSS)는 카드가 상품이 아닌 커뮤니티 글로 새는 문제 때문에 수집기와 화면에서 모두 걷어냈습니다. 2026-12-06.
@@ -12,22 +12,32 @@
 
 | 소스 | 상태 | 비고 |
 | --- | --- | --- |
-| 컬리(마켓컬리) 특가·타임딜·마감세일 | ✅ 상시 수집 | 공식 페이지의 비공개 JSON API 사용, 상품 직렁크(`/goods/{no}`) |
-| 컴퓨존 PC·IT 특가(파격할인) | ✅ 상시 수집 | PC·IT 카테고리 7곳(데스크탑·노트북·모니터·키보드/저장장치·프린터·네트워크·모바일) 상품 직렁크 |
-| 쿠팡 파트너스 추천 특가 | ✅ 상단 배너 | 다이나믹 캐러샐 `1063114` + 골드박스 링크, 대가성 문구 포함 |
-| 11번가 쇼킹딜 | ⚠️ 선택 | `KR_PROXY_URL` 설정 시에만 수집·노출 |
-| G마켓 슈퍼딜 | ⚠️ 선택 | 〃 |
+| 컬리(마켓컬리) 특가 | ✅ 상시 수집 | 홈 `__NEXT_DATA__` 의 특가 섹션(MD특가·인기 컬렉션)에서 상품 직링크(`/goods/{no}`) |
+| 11번가 쇼킹딜 | ✅ 상시 수집 | 2026-12-09 확인: 해외 IP 에서도 200 응답, 프록시 없이 수집 |
+| 컴퓨존 PC·IT 특가(파격할인) | ✅ 상시 수집 | PC·IT 카테고리 7곳, 카테고리별 8개를 6시간 단위로 돌려 뽑음 |
+| 쿠팡 파트너스 추천 특가 | ✅ 수동 큐레이션 15개 | 골드박스·상품검색에서 고른 상품의 제휴 단축 링크 + 상단 다이나믹 배너 |
+| G마켓 슈퍼딜 | ⚠️ 선택 | `KR_PROXY_URL` 설정 시에만 수집·노출 |
 | 옥션 올킬 | ⚠️ 선택 | 〃 |
-| 퀘이사존 핫딜 | ⛔ 막힘 | Cloudflare 해외 IP 차단(403). 한국 리전 프록시가 있어야 수집 가능 |
+| 퀘이사존 핫딜 | ⛔ 막힘 | Cloudflare 해외 IP 차단(403) |
+| 알구몬·다나와·SSG·롯데온·올리브영 | ⛔ 막힘 | 2026-12-09 해외 IP 에서 403/challenge (서버리스 수집 불가) |
 
-11번가·G마켓·옥션은 해외/클라우드 IP의 접속을 차단합니다(각각 520/403/403).
-한국 리전 프록시를 두면 위 3개 몰이 자동으로 켜지고, 없으면 응답에서도 백집니다.
+G마켓·옥션은 해외/클라우드 IP의 접속을 차단합니다(403).
+한국 리전 프록시를 두면 두 몰이 자동으로 켜지고, 없으면 응답에서도 빠집니다.
 → [`korean-proxy/README.md`](korean-proxy/README.md)
 
-## PC·IT 특가
+## 컬리 수집 방식 (2026-12-09 변경)
+
+예전에는 홈에서 특가 섹션 URL만 뽑아 `api.kurly.com/main/v3/sites/market/sections/{id}/special-deal` 을 호출했는데,
+2026-12-09 확인 결과 이 엔드포인트가 모든 섹션에 빈 응답(204)만 주어 **컬리가 0건**으로 보였습니다.
+지금은 홈 HTML 의 `__NEXT_DATA__` → `props.pageProps.dehydratedState.queries` 에 미리 실려 오는
+`md_special_price`·`random_collection` 섹션 상품을 그대로 읽습니다(네트워크 호출 없음, 할인율 높은 순 30개).
+구조가 바뀌어 아무것도 못 건지면 예전 섹션 API 방식으로 자동 폴백합니다.
+
+## PC·IT 특가 (컴퓨존)
 
 컴퓨존 파격할인 목록에서 PC·IT 카테고리 7곳만 골라 담습니다.
-카테고리마다 할인율 높은 순으로 최대 8개만 넣어, 모니터받침대처럼 같은 계열 상품이 목록을 덮지 않게 했습니다.
+카테고리마다 **할인율 상위 3개는 고정**하고, 나머지 5개는 전체 풀에서 6시간 단위로 바뀌는 시드로 뽑습니다.
+그래서 같은 카테고리라도 하루 네 번은 조합이 달라지고, 목록이 늘 같은 상품으로 고정되지 않습니다.
 카드는 상품 상세로 바로 걸리고, `끝나기까지 남은 시간`(예: `10일 22시간`)은 종료 시각으로 바꿔 다른 몰과 같은 자동 내림 규칙을 탑니다.
 
 ## 자동 내림 규칙
@@ -39,12 +49,37 @@
 - 종료 시각이 지난 딜(`endsAt`)
 
 새로 올라온 상품에는 `NEW`, 가격이 내려간 상품에는 `가격 내림` 배지가 붙습니다.
+쿠팡 수동 카드(`COUPANG_CURATED`)는 파트너스에서 확인한 고정 목록이라 이 비교에서 제외됩니다.
+
+## 쿠팡 특가 카드 갱신 절차 (매일)
+
+쿠팡 Open API는 누적 판매 15만 원을 채워야 나오므로, 그 전까지는 파트너스 사이트에서 손으로 고릅니다.
+`api/index.py` 의 `COUPANG_CURATED` 목록과 `COUPANG_CURATED_TS` 만 갈아 끼우면 됩니다.
+
+1. 브라우저로 `https://partners.coupang.com/#affiliate/ws/link` 접속(로그인 세션이 남아 있으면 그대로).
+2. **골드박스**(`#affiliate/ws/best/goldbox` 또는 상품 링크 화면의 골드박스 줄)와 상품 검색에서 오늘 특가 12~15건을 고른다.
+   카테고리는 PC·IT / 생활·가전 / 식품·생필품을 섞는다.
+3. 상품 카드를 눌러 **링크 생성** → 뜨는 `단축 URL`(`https://link.coupang.com/a/...`)을 복사한다.
+4. 링크 생성 페이지 주소에 상품 정보가 다 들어 있으므로, 그 값으로 `COUPANG_CURATED` 항목을 채운다.
+
+   ```
+   #affiliate/ws/linkgeneration/PRODUCT/{productId}/{itemId}?product[type]=PRODUCT&product[itemId]=...
+   &product[productId]=...&product[vendorItemId]=...&product[image]=...&product[title]=...
+   &product[discountRate]=29&product[originPrice]=439000&product[salesPrice]=309000
+   ```
+
+   → `id`=productId, `title`, `price`=salesPrice, `list_price`=originPrice, `discount`=discountRate,
+   `image`(212x212 → 492x492 로 바꿔 큰 이미지 사용), `link`=단축 URL.
+5. `COUPANG_CURATED_TS` 를 확인 시각(예: `2026-12-10T07:00:00+09:00`)으로 바꾸고 `python3 test_parsers.py` → commit → `main` push.
+
+카드 가격은 파트너스가 표시하는 판매가 기준입니다. 쿠팡 상품페이지의 쿠폰 적용가와 다를 수 있어
+화면에도 "쿠팡 파트너스 링크 · 가격은 쿠팡에서 확인" 문구를 함께 노출합니다.
 
 ## 구성
 
 | 경로 | 설명 |
 | --- | --- |
-| `public/index.html` | 화면. 전체/컬리 특가/PC·IT 특가/찜한 특가 탭, 몰 필터(둘 이상일 때만), 검색, 찜(localStorage), 쿠팡 파트너스 배너, 3분 자동 갱신 |
+| `public/index.html` | 화면. 전체/쿠팡 특가/컬리 특가/PC·IT 특가/찜한 특가 탭, 몰 필터(둘 이상일 때만), 검색, 찜(localStorage), 쿠팡 파트너스 배너, 3분 자동 갱신 |
 | `api/index.py` | Flask API. 몰 레지스트리 + 수집기 + 스냅샷 비교. `/tmp` SQLite에 3분 캐시 |
 | `korean-proxy/` | (선택) 한국 리전 경유 수집 프록시 + 배포 안내 |
 | `test_parsers.py` | 몰별 파서 및 스냅샷 규칙 테스트 |
@@ -54,7 +89,7 @@
 
 - `GET /api/deals` — 특가 목록 (3분 캐시)
 - `GET /api/deals?refresh=1` — 캐시를 무시하고 새로 수집
-- `GET /api/malls` — 몰별 수집 상태(`ok`/`empty`/`blocked`/`error`), 마지막 확인 시각. KR 프록시 없는 배포에서는 `kurly`·`compuzone` 이 나옵니다.
+- `GET /api/malls` — 몰별 수집 상태(`ok`/`empty`/`blocked`/`error`), 마지막 확인 시각
 
 응답 예시:
 
@@ -66,10 +101,10 @@
       "title": "고랭지 햇사과 1.3kg (4~6입)", "price": 9900, "listPrice": 14900,
       "discount": 33, "image": "https://product-image.kurly.com/...",
       "link": "https://www.kurly.com/goods/5061259",
-      "badges": ["타임딜", "샛별배송"], "endsAt": 1796608800, "soldOut": false
+      "badges": ["특가", "샛별배송"], "endsAt": 1796608800, "soldOut": false
     }
   ],
-  "malls": [{ "id": "kurly", "name": "컬리", "status": "ok", "count": 22, "checkedAt": 1796556553 }],
+  "malls": [{ "id": "kurly", "name": "컬리", "status": "ok", "count": 30, "checkedAt": 1796556553 }],
   "updatedAt": 1796556553, "ttlSec": 180, "krProxy": false
 }
 ```
@@ -83,6 +118,6 @@
 
 | 이름 | 설명 |
 | --- | --- |
-| `KR_PROXY_URL` | 한국 리전 프록시 주소(`.../fetch`). 설정하면 11번가·G마켓·옥션 수집 시작 |
+| `KR_PROXY_URL` | 한국 리전 프록시 주소(`.../fetch`). 설정하면 G마켓·옥션 수집 시작 |
 | `KR_PROXY_TOKEN` | 프록시 공유 비밀값 |
 | `DATA_DIR` | 캐시 DB 위치(기본 `/tmp`) |
