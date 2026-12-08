@@ -70,7 +70,15 @@ G마켓·옥션은 해외/클라우드 IP의 접속을 차단합니다(403).
 
    → `id`=productId, `title`, `price`=salesPrice, `list_price`=originPrice, `discount`=discountRate,
    `image`(212x212 → 492x492 로 바꿔 큰 이미지 사용), `link`=단축 URL.
-5. `COUPANG_CURATED_TS` 를 확인 시각(예: `2026-12-10T07:00:00+09:00`)으로 바꾸고 `python3 test_parsers.py` → commit → `main` push.
+5. 위 값을 JSON 배열로 저장하고 스크립트로 목록을 갈아 끼운다.
+
+   ```bash
+   python3 scripts/update_coupang.py items.json --ts 2026-12-10T07:00:00+09:00
+   python3 test_parsers.py && git commit -am "chore: 쿠팡 특가 카드 갱신" && git push origin main
+   ```
+
+   형식은 `scripts/update_coupang.py` 첫머리 주석에 있다. 확인 시각(`COUPANG_CURATED_TS`)도 같이 바뀌고,
+   링크가 `https://link.coupang.com/a/` 로 시작하지 않으면 저장 전에 멈춘다.
 
 카드 가격은 파트너스가 표시하는 판매가 기준입니다. 쿠팡 상품페이지의 쿠폰 적용가와 다를 수 있어
 화면에도 "쿠팡 파트너스 링크 · 가격은 쿠팡에서 확인" 문구를 함께 노출합니다.
