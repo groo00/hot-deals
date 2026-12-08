@@ -538,6 +538,8 @@ def collect_11st(deadline):
         if img_el is not None:
             src = img_el.get("src") or img_el.get("data-src") or ""
             image = src if src.startswith("http") else ("https:" + src if src.startswith("//") else "")
+            if "resize/1484x740" in image:      # 배너 비율 → 카드용 정사각 썸네일
+                image = image.replace("resize/1484x740", "resize/400x400")
 
         deals.append(
             _deal(
