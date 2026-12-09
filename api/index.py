@@ -1199,8 +1199,6 @@ def index():
         return _json_response(_get_payload(force=force), force=force)
     if route == "malls":
         return malls()
-    if route == "diag":
-        return _diagnose()
     return jsonify(
         name="오늘의 특가 API",
         malls=[m["id"] for m in _active_malls()],
@@ -1211,30 +1209,3 @@ def index():
         },
     )
 
-
-def _diagnose():
-    """임시 진단: 이 함수의 송신 IP/국가와 G마켓·옥션 응답 상태."""
-    out = {}
-    try:
-        out["ip"] = requests.get("https://ipinfo.io/json", timeout=8).json()
-    except Exception as exc:  # noqa: BLE001
-        out["ip"] = {"error": type(exc).__name__}
-    for name, url in (("gmarket", "https://www.gmarket.co.kr/n/superdeal"),
-                      ("auction", "https://www.auction.co.kr/n/allkill")):
-        try:
-            r = requests.get(url, headers={
-                "User-Agent": DESKTOP_UA,
-                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
-            }, timeout=10)
-            soup = _soup(r)
-            out[name] = {
-                "status": r.status_code,
-                "cf_mitigated": r.headers.get("cf-mitigated"),
-                "bytes": len(r.content),
-                "goods": len(soup.select("a[data-montelena-goodscode]")),
-                "title": (soup.title.string if soup.title else None),
-            }
-        except Exception as exc:  # noqa: BLE001
-            out[name] = {"error": type(exc).__name__}
-    return jsonify(out)
