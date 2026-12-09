@@ -14,9 +14,10 @@
     * 목록에서 사라진 상품(종료·품절·행사 종료)
     * 가격이 올라간 상품
     * 종료 시각이 지난 상품
-- 선택 수집기인 11번가·G마켓·옥션은 해외/클라우드 IP 를 차단합니다.
-  KR_PROXY_URL(한국 리전 프록시)이 설정될 때만 수집·응답 대상에 넣고,
-  미설정이면 목록과 몰 상태에서 아예 빠집니다.
+- 11번가·G마켓·옥션은 해외/클라우드 IP 를 차단합니다. 서버리스 함수 리전을
+  서울(vercel.json regions=["icn1"])로 고정한 뒤에는 세 몰 모두 프록시 없이
+  직접 수집됩니다(11번가 2026-12-09, G마켓·옥션 2026-12-10 확인).
+  needs_kr 는 한국 IP 경유(KR_PROXY_URL)가 꼭 필요한 몰에만 남겨 둡니다.
 """
 
 from concurrent.futures import ThreadPoolExecutor
@@ -893,7 +894,7 @@ MALLS = [
         "name": "G마켓",
         "collector": collect_gmarket,
         "then": "슈퍼딜",
-        "needs_kr": True,
+        "needs_kr": False,
         "home": "https://www.gmarket.co.kr/n/superdeal",
     },
     {
@@ -901,7 +902,7 @@ MALLS = [
         "name": "옥션",
         "collector": collect_auction,
         "then": "올킬",
-        "needs_kr": True,
+        "needs_kr": False,
         "home": "https://www.auction.co.kr/n/allkill",
     },
     {
@@ -935,7 +936,7 @@ MALL_BY_ID = {m["id"]: m for m in MALLS}
 
 
 def _active_malls():
-    """지금 수집할 몰. 한국 경유 서버가 없으면 KR 전용 몰은 응답에서 빼고 나머지만."""
+    """지금 수집할 몰. needs_kr 몰은 한국 경유 서버(KR_PROXY_URL)가 있을 때만 넣는다."""
     return [m for m in MALLS if not (m["needs_kr"] and not KR_PROXY_URL)]
 
 
