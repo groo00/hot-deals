@@ -27,6 +27,10 @@ G마켓·옥션은 Cloudflare 봇 확인(`Cf-Mitigated: challenge`, 403)을 걸�
 (2026-12-10 확인. 11번가는 같은 설정으로 복구).
 즉 국가가 아니라 클라우드 IP 자체를 막는 것이라, 한국 클라우드 서버를 프록시로 두어도
 Cloudflare 의 브라우저 확인을 통과해야 수집됩니다. 두 몰은 `KR_PROXY_URL` 설정 시에만 응답에 포함됩니다.
+
+수집기는 현재 마크업에 맞춰 둠: G마켓 슈퍼딜(`a[data-montelena-goodscode]`)은 2026-12-10 확인 결과 그대로 동작하고,
+옥션 올킬은 상품 링크가 `itempage3.auction.co.kr/DetailView.aspx?itemno=F697747839`(영문+숫자) 로 바뀌어
+파서를 그에 맞게 고쳤습니다(`p.text__title`, `text__discount-rate`). 접근이 열리면 바로 수집됩니다.
 → [`korean-proxy/README.md`](korean-proxy/README.md)
 
 ## 컬리 수집 방식 (2026-12-09 변경)

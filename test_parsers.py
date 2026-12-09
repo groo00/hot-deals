@@ -104,6 +104,29 @@ ELEVENST_FIXTURE = """
 </ul>
 """
 
+AUCTION_REAL_FIXTURE = """
+<ul>
+  <li>
+    <a href="http://itempage3.auction.co.kr/DetailView.aspx?itemno=F697747839" class="link__item" target="_blank"
+       data-montelena-itemno="F697747839" data-montelena-acode="100000324" data-montelena-asn="1">
+      <p class="text__title">레노버 샤오신 패드 Pro 13 8+128GB TB376FC AI 태블릿 PC 스냅드래곤8S Gen4 중국내수버전 관부가세포함</p>
+      <p class="text__origin"><span class="text__price-origin"><span class="for-a11y">기존가</span><span class="text__num">356,900</span>원</span></p>
+      <p class="text__price"><span class="text__discount-rate">3<span>%</span></span><span class="text__sales"><span class="for-a11y">판매가</span>346,190<span class="text__unit">원</span></span></p>
+      <span class="tags"><span class="tag">무료배송</span><span class="tag"><span>구매 24</span></span></span>
+    </a>
+  </li>
+</ul>
+"""
+
+
+class _Resp:
+    """collect_* 에 넘길 최소 응답 객체(enough for _soup)."""
+
+    def __init__(self, html, status=200):
+        self.content = html.encode("utf-8")
+        self.status_code = status
+
+
 AUCTION_FIXTURE = """
 <ul>
   <li>
@@ -154,6 +177,20 @@ class ElevenStParserTest(unittest.TestCase):
         self.assertIn("한샘", title)
 
 
+class GmarketCollectorTest(unittest.TestCase):
+    def test_collects_superdeal_markup(self):
+        with mock.patch.object(index, "_get", return_value=_Resp(GMARKET_FIXTURE)):
+            deals = index.collect_gmarket(deadline=0)
+        self.assertEqual([d["id"] for d in deals], ["gmarket_1369809437"])
+        deal = deals[0]
+        self.assertEqual(deal["price"], 26830)
+        self.assertEqual(deal["discount"], 35)
+        self.assertEqual(deal["link"], "https://item.gmarket.co.kr/Item?goodscode=1369809437")
+        self.assertEqual(deal["image"], "https://image.gmarket.co.kr/hanbando/202612/beee4390.jpg")
+        self.assertIn("무료배송", deal["badges"])
+        self.assertIn("테리파머", deal["title"])
+
+
 class AuctionParserTest(unittest.TestCase):
     def test_extracts_from_text_markers(self):
         soup = BeautifulSoup(AUCTION_FIXTURE, "html.parser")
@@ -176,6 +213,19 @@ class AuctionParserTest(unittest.TestCase):
             )
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0], (16440, 29900, 45))
+
+    def test_collects_current_allkill_markup(self):
+        # 2026-12-10 실제 옥션 올킬 DOM: itemno 가 영문+숫자(F697747839), 제목은 p.text__title
+        with mock.patch.object(index, "_get", return_value=_Resp(AUCTION_REAL_FIXTURE)):
+            deals = index.collect_auction(deadline=0)
+        self.assertEqual([d["id"] for d in deals], ["auction_F697747839"])
+        deal = deals[0]
+        self.assertEqual(deal["price"], 346190)
+        self.assertEqual(deal["listPrice"], 356900)
+        self.assertEqual(deal["discount"], 3)
+        self.assertEqual(deal["link"], "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F697747839")
+        self.assertIn("레노버", deal["title"])
+        self.assertIn("무료배송", deal["badges"])
 
 
 class MallRegistryTest(unittest.TestCase):

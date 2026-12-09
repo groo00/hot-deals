@@ -628,7 +628,12 @@ def collect_gmarket(deadline):
 
 
 def collect_auction(deadline):
-    """옥션 올킬 (한국 IP 필요)."""
+    """옥션 올킬 (한국 IP 필요).
+
+    2026-12-10 페이지 확인: 상품 링크가 `itempage3.auction.co.kr/DetailView.aspx?itemno=F697747839`
+    처럼 숫자가 아닌 상품번호(영문+숫자)를 쓰고, 제목은 `p.text__title`, 할인율은
+    `span.text__discount-rate`, 가격은 `text__price-origin`/`text__sales` 에 들어 있습니다.
+    """
     deals = []
     resp = _get("https://www.auction.co.kr/n/allkill", mobile=True, use_proxy=True)
     soup = _soup(resp)
@@ -636,9 +641,7 @@ def collect_auction(deadline):
     seen = set()
     for a in soup.select("a[href]"):
         href = a.get("href") or ""
-        mid = re.search(r"[?&](?:itemno|ItemNo|vno)=(\d+)", href)
-        if not mid:
-            mid = re.search(r"item\.auction\.co\.kr/Item\?[^#]*?(\d{8,})", href)
+        mid = re.search(r"[?&](?:itemno|item_no|ItemNo|vno)=([A-Za-z0-9]{6,})", href)
         if not mid:
             continue
         native = mid.group(1)
@@ -654,10 +657,10 @@ def collect_auction(deadline):
             continue
         price = _won(price_m.group(1))
         list_m = re.search(r"기존가\s*([\d,]+)\s*원", text)
-        dc_m = re.search(r"할인률\s*(\d+)\s*%", text)
+        dc_m = re.search(r"할인률\s*(\d+)\s*%", text) or re.search(r"(\d{1,3})\s*%\s*판매가", text)
 
         title = ""
-        for sel in ("p.name", ".name", ".text__item-title", "strong"):
+        for sel in ("p.text__title", "p.name", ".name", ".text__item-title", "strong"):
             el = a.select_one(sel)
             if el is not None:
                 cand = el.get_text(" ", strip=True)
