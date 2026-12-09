@@ -15,9 +15,9 @@
     * 가격이 올라간 상품
     * 종료 시각이 지난 상품
 - 11번가·G마켓·옥션은 해외/클라우드 IP 를 차단합니다. 서버리스 함수 리전을
-  서울(vercel.json regions=["icn1"])로 고정한 뒤에는 세 몰 모두 프록시 없이
-  직접 수집됩니다(11번가 2026-12-09, G마켓·옥션 2026-12-10 확인).
-  needs_kr 는 한국 IP 경유(KR_PROXY_URL)가 꼭 필요한 몰에만 남겨 둡니다.
+  서울(vercel.json regions=["icn1"])로 고정한 뒤 11번가는 프록시 없이 복구되었지만,
+  G마켓·옥션은 2026-12-10 icn1 에서도 Cloudflare 봇 확인(403 challenge)으로 막혔습니다.
+  두 몰은 여전히 needs_kr=True 로 두어 KR_PROXY_URL 이 있을 때만 수집·노출합니다.
 """
 
 from concurrent.futures import ThreadPoolExecutor
@@ -894,7 +894,8 @@ MALLS = [
         "name": "G마켓",
         "collector": collect_gmarket,
         "then": "슈퍼딜",
-        "needs_kr": False,
+        # 2026-12-10: icn1 리전에서도 Cloudflare 봇 확인(403 challenge) → KR 경유 필요
+        "needs_kr": True,
         "home": "https://www.gmarket.co.kr/n/superdeal",
     },
     {
@@ -902,7 +903,8 @@ MALLS = [
         "name": "옥션",
         "collector": collect_auction,
         "then": "올킬",
-        "needs_kr": False,
+        # 2026-12-10: icn1 리전에서도 Cloudflare 봇 확인(403 challenge) → KR 경유 필요
+        "needs_kr": True,
         "home": "https://www.auction.co.kr/n/allkill",
     },
     {

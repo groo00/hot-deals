@@ -185,18 +185,22 @@ class MallRegistryTest(unittest.TestCase):
         self.assertIn("kurly", ids)
         self.assertFalse(hasattr(index, "collect_ppomppu"))
 
-    def test_all_malls_active_without_proxy(self):
-        expected = ["11st", "gmarket", "auction", "kurly", "coupang", "compuzone"]
+    def test_kr_gated_malls_stay_out_without_proxy(self):
+        # 11번가는 서울 리전(icn1)에서 프록시 없이 수집되지만, G마켓·옥션은 2026-12-10
+        # icn1 에서도 Cloudflare 봇 확인(403 challenge)으로 막혀 KR_PROXY_URL 이 있어야만 켜진다.
         with mock.patch.object(index, "KR_PROXY_URL", ""):
-            # 11번가·G마켓·옥션 모두 서울 리전(icn1)에서 프록시 없이 직접 수집한다.
-            # (11번가 2026-12-09, G마켓·옥션 2026-12-10 확인)
-            self.assertEqual([m["id"] for m in index._active_malls()], expected)
+            self.assertEqual(
+                [m["id"] for m in index._active_malls()], ["11st", "kurly", "coupang", "compuzone"]
+            )
         with mock.patch.object(index, "KR_PROXY_URL", "https://proxy.example/fetch"):
-            self.assertEqual([m["id"] for m in index._active_malls()], expected)
+            self.assertEqual(
+                [m["id"] for m in index._active_malls()],
+                ["11st", "gmarket", "auction", "kurly", "coupang", "compuzone"],
+            )
 
-    def test_gmarket_and_auction_are_not_kr_gated(self):
+    def test_gmarket_and_auction_stay_kr_gated(self):
         for mall_id in ("gmarket", "auction"):
-            self.assertFalse(index.MALL_BY_ID[mall_id]["needs_kr"])
+            self.assertTrue(index.MALL_BY_ID[mall_id]["needs_kr"])
 
     def test_coupang_curated_list_is_free_and_linked(self):
         mall = index.MALL_BY_ID["coupang"]
