@@ -860,7 +860,7 @@ COUPANG_CURATED = [
         "list_price": 15590,
         "discount": 28,
         "link": "https://link.coupang.com/a/jpgHAedHbw",
-        "image": "https://thumbnail12.coupang.com/thumbnails/remote/492x492ex/image/retail/images/2693322070130348-54add8ee-11f7-4bcd-af49-8e93cb0b3ce2.jpg",
+        "image": "https://thumbnail9.coupang.com/thumbnails/remote/492x492ex/image/retail/images/2693322070130348-54add8ee-11f7-4bcd-af49-8e93cb0b3ce2.jpg",
         "badges": ["로켓프레시"],
         "category": "식품·생필품",
     },
