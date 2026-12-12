@@ -92,11 +92,11 @@
     /* 스토어 헤더 */
     .store-hero {
       text-align: center;
-      padding: 22px 0 16px;
+      padding: 18px 0 12px;
     }
     .store-logo {
-      width: 84px; height: 84px; border-radius: 50%;
-      margin: 0 auto 12px;
+      width: 78px; height: 78px; border-radius: 50%;
+      margin: 0 auto 10px;
       background:
         radial-gradient(circle at 32% 26%, #FF8A4B 0%, #F1481F 46%, #C9240A 100%);
       color: #fff;
@@ -111,7 +111,7 @@
       border: 1.5px dashed rgba(255, 255, 255, 0.55); border-radius: 50%;
     }
     .store-logo .lg-top { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; opacity: 0.95; }
-    .store-logo .lg-main { font-size: 25px; font-weight: 900; letter-spacing: -0.04em; margin-top: 3px; }
+    .store-logo .lg-main { font-size: 23px; font-weight: 900; letter-spacing: -0.04em; margin-top: 3px; }
     .store-logo .lg-pct { position: absolute; top: 12px; right: 12px; font-size: 13px; font-weight: 900; transform: rotate(10deg); }
 
     .store-name {
@@ -318,9 +318,10 @@
     .partners-banner {
       overflow-x: auto; -webkit-overflow-scrolling: touch;
       border-radius: 10px; background: var(--surface); padding: 4px;
-      display: flex; justify-content: center; min-height: 148px; scrollbar-width: thin;
+      min-height: 148px; scrollbar-width: none;
     }
-    .partners-banner > * { margin: 0 auto; flex-shrink: 0; }
+    .partners-banner::-webkit-scrollbar { display: none; }
+    .partners-banner-inner { min-width: max-content; margin: 0 auto; }
     .partners-banner iframe { border: 0; display: block; max-width: none; }
     .partners-note {
       margin: 10px 2px 0; font-size: 11px; line-height: 1.5;
@@ -528,7 +529,7 @@
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
       <input id="searchInput" class="search-input" type="search" inputmode="search" autocomplete="off"
-             placeholder="상품명 · 몰 · 카테고리 검색 (예: 키보드, 컬리, 과일)" aria-label="특가 검색" />
+             placeholder="상품명·몰·카테고리 검색" aria-label="특가 검색" />
       <button id="clearSearch" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
     </div>
 
@@ -566,10 +567,12 @@
         <a class="partners-link" href="https://link.coupang.com/a/jgbjIbrd9M" target="_blank" rel="noopener noreferrer nofollow sponsored">골드박스 바로가기 →</a>
       </div>
       <div class="partners-banner">
-        <script src="https://ads-partners.coupang.com/g.js"></script>
-        <script>
-          new PartnersCoupang.G({"id":1063114,"template":"carousel","trackingCode":"AF1335394","width":"680","height":"140","tsource":""});
-        </script>
+        <div class="partners-banner-inner">
+          <script src="https://ads-partners.coupang.com/g.js"></script>
+          <script>
+            new PartnersCoupang.G({"id":1063114,"template":"carousel","trackingCode":"AF1335394","width":"680","height":"140","tsource":""});
+          </script>
+        </div>
       </div>
       <p class="partners-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
@@ -721,9 +724,9 @@
 
     /* ---------- 카테고리 추정 (제목 키워드 기반, 데이터 스키마는 그대로) ---------- */
     const CATEGORY_RULES = [
-      ["PC·IT", /키보드|마우스|SSD|NVMe|모니터|노트북|그래픽카드|메모리|DDR|메인보드|CPU|라이젠|인텔|코어|케이스|파워서플라이|프린터|복합기|공유기|허브|USB|랜|NAS|쿨러|수랭|HDD|터치패드|웹캠|도킹|모듈|PC|컴퓨터|조립|베어본/i],
+      ["PC·IT", /키보드|마우스|SSD|NVMe|모니터|노트북|그래픽카드|메모리|DDR|메인보드|CPU|라이젠|인텔|코어|케이스|파워서플라이|프린터|복합기|공유기|USB허브|멀티허브|4포트 허브|USB|유선랜|랜카드|랜선|NAS|쿨러|수랭|HDD|터치패드|웹캠|도킹|조립|베어본|\bPC\b|컴퓨터/i],
       ["가전·디지털", /TV|냉장고|세탁기|건조기|에어컨|청소기|공기청정기|전자레인지|밥솥|커피머신|에어프라이어|가습기|제습기|선풍기|히터|온풍기|전기요|드라이기|드라이어|면도기|스마트워치|태블릿|충전기|보조배터리|무선이어폰|이어폰|헤드폰|블루투스|스피커|사운드바|프로젝터|빔프로젝터|로봇청소기|식기세척기|정수기/i],
-      ["식품", /사과|딸기|바나나|과일|채소|야채|고기|돼지|소고기|한우|닭|생선|새우|오징어|김치|라면|과자|커피|원두|캡슐|녹차|음료|주스|우유|요거트|빵|베이커리|간식|견과|쌀|계란|두부|떡|만두|떡볶이|핫도그|치즈|샐러드|정육|수산|즉석|밀키트/i],
+      ["식품", /사과|딸기|바나나|과일|채소|야채|고기|돼지|소고기|한우|닭|생선|새우|오징어|김치|라면|과자|커피|원두|캡슐|녹차|음료|주스|우유|요거트|빵|베이커리|간식|견과|아몬드|호두|땅콩|그래놀라|시리얼|쌀|계란|두부|떡|만두|떡볶이|핫도그|치즈|샐러드|정육|수산|즉석|밀키트|스팸|햄|소시지|어묵|참치|생수|탄산/i],
       ["생활·주방", /세제|섬유유연제|휴지|물티슈|수납|정리함|욕실|프라이팬|냄비|식기|그릇|컵|텀블러|베개|이불|침구|수건|매트|청소|핫팩|방향제|탈취|건전지|마스크|칫솔|치약|비누|렌즈|쓰레기|행거|옷걸이|빨래|다용도|주방|생활/i],
       ["뷰티", /화장품|크림|로션|세럼|앰플|에센스|스킨|토너|샴푸|컨디셔너|향수|립스틱|파운데이션|쿠션|마스크팩|선크림|선케어|클렌징|네일|아이섀도|블러셔|헤어|미용|뷰티/i],
       ["패션", /티셔츠|셔츠|바지|청바지|원피스|자켓|재킷|패딩|코트|가디건|니트|맨투맨|후드|신발|운동화|스니커즈|슬리퍼|부츠|가방|백팩|모자|양말|속옷|벨트|지갑|목걸이|반지|귀걸이|아우터|트레이닝/i],
@@ -981,9 +984,9 @@
       countLabelEl.innerHTML = `<span class="live-dot"></span>${isFiltering() ? "특가 " + items.length + "개" : "총 " + items.length + "개의 특가"}`;
       const parts = [];
       const liveMalls = state.malls.filter((m) => m.count > 0).map((m) => m.name);
-      if (liveMalls.length) parts.push(liveMalls.join("·") + " 실시간");
-      if (state.updatedAt) parts.push("마지막 확인 " + clockText(state.updatedAt));
-      parts.push("3분마다 자동 업데이트");
+      if (state.updatedAt) parts.push(clockText(state.updatedAt) + " 확인");
+      if (liveMalls.length) parts.push(liveMalls.join("·"));
+      parts.push("3분마다 자동 갱신");
       metaNoteEl.textContent = parts.join(" · ");
 
       if (!items.length) {
