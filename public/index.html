@@ -3,57 +3,59 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>오늘의 특가 - 쿠팡·컬리·11번가·PC부품 실시간 특가 모음</title>
-  <meta name="description" content="컬리 특가, 11번가 쇼킹딜, 컴퓨존 PC·IT 부품 할인을 3분마다 확인해 지금 살 수 있는 특가만 골라 보여 주고, 쿠팡 추천 특가는 파트너스를 직접 골라 제휴 링크로 올려 둡니다." />
+  <title>오늘의 특가 | 쿠팡·컬리·11번가·컴퓨존 실시간 특가 스토어</title>
+  <meta name="description" content="쿠팡 파트너스 추천 특가, 컬리 특가, 11번가 쇼킹딜, 컴퓨존 PC·IT 부품 할인을 한 화면에 모은 특가 스토어. 상품명·몰·카테고리로 바로 찾고 파트너스 링크로 이동하세요." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="오늘의 특가 - 쿠팡·컬리·11번가·PC부품 실시간 특가 모음" />
-  <meta property="og:description" content="컬리 특가, 11번가 쇼킹딜, PC·IT 부품 할인을 3분마다 새로 확인하고, 쿠팡 추천 특가도 함께 모아 봅니다." />
-  <meta name="theme-color" content="#FAF8F5" />
+  <meta property="og:title" content="오늘의 특가 | 쿠팡·컬리·11번가·컴퓨존 실시간 특가 스토어" />
+  <meta property="og:description" content="쿠팡 추천 특가부터 컬리·11번가·컴퓨존까지, 지금 살 수 있는 특가만 모은 스토어." />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23E63E21'/%3E%3Cpath d='M18.6 11.9l-6.7 6.7a1.6 1.6 0 0 1-2.3 0L4 13V4h9l5.6 5.6a1.6 1.6 0 0 1 0 2.3z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #FAF8F5;
+      --bg: #FFFFFF;
       --surface: #FFFFFF;
-      --surface-2: #F2EFEA;
-      --ink: #1A1917;
-      --ink-2: #68645E;
-      --ink-3: #9B958D;
-      --line: #E8E3DC;
+      --surface-2: #F4F4F5;
+      --surface-3: #FAFAFB;
+      --ink: #16161A;
+      --ink-2: #67676E;
+      --ink-3: #9D9DA4;
+      --line: #EBEBEE;
       --accent: #E63E21;
-      --accent-soft: #FCECE9;
-      --accent-ink: #C52D13;
-      --badge-bg: #F2EFEA;
-      --badge-ink: #4E4A44;
+      --accent-2: #FF7A3D;
+      --accent-soft: #FDEDEA;
+      --accent-ink: #C42D12;
       --free-bg: #EAF6EE;
       --free-ink: #1D7A3E;
       --new-bg: #EEF3FC;
       --new-ink: #2758B5;
       --down-bg: #FFF3DC;
       --down-ink: #8A5B00;
-      --shadow: 0 1px 2px rgba(26, 25, 23, 0.05);
+      --shadow: 0 1px 2px rgba(22, 22, 26, 0.05);
+      --shadow-lg: 0 6px 20px rgba(22, 22, 26, 0.08);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #121211;
-        --surface: #1C1B19;
-        --surface-2: #262522;
-        --ink: #F5F3EF;
-        --ink-2: #ACA79E;
-        --ink-3: #76716A;
-        --line: #2B2926;
+        --bg: #101012;
+        --surface: #1A1A1D;
+        --surface-2: #26262A;
+        --surface-3: #1E1E21;
+        --ink: #F4F4F6;
+        --ink-2: #A8A8B0;
+        --ink-3: #74747C;
+        --line: #2A2A2F;
         --accent: #FF5A3C;
+        --accent-2: #FF8A5C;
         --accent-soft: rgba(255, 90, 60, 0.16);
         --accent-ink: #FF8068;
-        --badge-bg: #292724;
-        --badge-ink: #D5D0C7;
         --free-bg: rgba(46, 184, 92, 0.16);
         --free-ink: #64D98A;
         --new-bg: rgba(84, 138, 255, 0.16);
         --new-ink: #8BB2FF;
         --down-bg: rgba(255, 190, 60, 0.16);
         --down-ink: #FFC862;
-        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
       }
     }
 
@@ -63,129 +65,339 @@
       margin: 0; padding: 0;
       background: var(--bg); color: var(--ink);
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-      line-height: 1.45; overflow-x: hidden;
+      line-height: 1.45;
+      overflow-x: hidden;
     }
+    /* clip 은 스크롤 컨테이너를 만들지 않아 sticky 필터 바가 살아 있다 */
+    @supports (overflow: clip) {
+      html, body { overflow-x: clip; }
+    }
+
+    button { font-family: inherit; }
+    [hidden] { display: none !important; }
 
     .app {
       max-width: 1080px; margin: 0 auto;
-      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+      padding: 0 14px calc(36px + env(safe-area-inset-bottom));
     }
 
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 14px;
+    /* 상단 파트너스 고지 */
+    .top-notice {
+      background: var(--surface-2); color: var(--ink-2);
+      font-size: 11px; line-height: 1.45; text-align: center;
+      padding: 9px 14px; word-break: keep-all;
     }
+    .top-notice b { color: var(--ink); font-weight: 700; }
 
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-
-    .brand-mark {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: var(--accent); color: #fff;
-      display: grid; place-items: center; flex-shrink: 0;
+    /* 스토어 헤더 */
+    .store-hero {
+      text-align: center;
+      padding: 22px 0 16px;
     }
-
-    .brand-title {
-      font-size: 24px; font-weight: 800; letter-spacing: -0.02em;
-      margin: 0; line-height: 1.1;
+    .store-logo {
+      width: 84px; height: 84px; border-radius: 50%;
+      margin: 0 auto 12px;
+      background:
+        radial-gradient(circle at 32% 26%, #FF8A4B 0%, #F1481F 46%, #C9240A 100%);
+      color: #fff;
+      display: grid; place-items: center; align-content: center;
+      box-shadow: 0 8px 20px rgba(230, 62, 33, 0.28), inset 0 0 0 3px rgba(255, 255, 255, 0.24);
+      line-height: 1;
+      position: relative;
+      overflow: hidden;
     }
+    .store-logo::before {
+      content: ""; position: absolute; inset: 6px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.55); border-radius: 50%;
+    }
+    .store-logo .lg-top { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; opacity: 0.95; }
+    .store-logo .lg-main { font-size: 25px; font-weight: 900; letter-spacing: -0.04em; margin-top: 3px; }
+    .store-logo .lg-pct { position: absolute; top: 12px; right: 12px; font-size: 13px; font-weight: 900; transform: rotate(10deg); }
 
-    .brand-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+    .store-name {
+      margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.03em;
+    }
+    .store-sub {
+      margin: 6px 0 0; font-size: 13px; color: var(--ink-2); font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .store-check {
+      margin: 8px 0 0; font-size: 12px; color: var(--ink-3); word-break: keep-all;
+    }
+    .store-check b { color: var(--ink-2); font-weight: 700; }
 
-    .icon-btn {
-      height: 36px; padding: 0 12px; border-radius: 999px;
+    .hero-actions {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; margin-top: 14px; flex-wrap: wrap;
+    }
+    .ghost-btn {
+      height: 38px; padding: 0 14px; border-radius: 999px;
       border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      font-family: inherit; font-size: 13px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      text-decoration: none; transition: transform 0.12s ease;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.12s ease, background 0 instant;
     }
-    .icon-btn:active { transform: scale(0.96); }
-    .icon-btn.spinning svg { animation: spin 0.8s linear infinite; }
+    .ghost-btn:active { transform: scale(0.96); }
+    .ghost-btn svg { flex-shrink: 0; }
+    .ghost-btn.spinning svg { animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    .ghost-btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-    .search-wrap { position: relative; margin-bottom: 12px; }
+    /* 검색 */
+    .search-wrap { position: relative; margin: 4px 0 10px; }
     .search-icon {
-      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
       color: var(--ink-3); pointer-events: none;
     }
     .search-input {
-      width: 100%; height: 42px; padding: 0 38px;
-      border-radius: 12px; border: 1px solid var(--line);
+      width: 100%; height: 50px; padding: 0 44px;
+      border-radius: 14px; border: 1.5px solid var(--ink);
       background: var(--surface); color: var(--ink);
-      font-family: inherit; font-size: 15px; outline: none;
+      font-family: inherit; font-size: 15px; font-weight: 600; outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--ink-3); font-weight: 500; }
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     .search-clear {
-      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
       width: 28px; height: 28px; border: 0; border-radius: 50%;
       background: var(--surface-2); color: var(--ink-2);
-      display: none; place-items: center; cursor: pointer; font-size: 14px;
+      display: none; place-items: center; cursor: pointer; font-size: 15px; line-height: 1;
     }
     .search-clear.visible { display: grid; }
 
-    .tabs {
-      display: flex; gap: 6px; background: var(--surface-2);
-      padding: 4px; border-radius: 12px; margin-bottom: 10px;
-      overflow-x: auto; scrollbar-width: none;
+    /* 필터 */
+    .filter-bar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg);
+      padding: 8px 0 8px;
+      margin-bottom: 2px;
     }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      flex: 1 0 auto; border: 0; background: transparent; color: var(--ink-2);
-      font-family: inherit; font-size: 13px; font-weight: 600;
-      padding: 8px 12px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+    .filter-bar::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 1px; background: var(--line); opacity: 0; transition: opacity 0.15s ease;
     }
-    .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
-    .tab-btn .tab-count { font-size: 11px; color: var(--ink-3); margin-left: 3px; }
+    .filter-bar.stuck::after { opacity: 1; }
 
-    .stores-strip {
-      display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px;
-      scrollbar-width: none; min-width: 0;
+    .chips {
+      display: flex; gap: 6px; overflow-x: auto;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      padding: 1px 0 2px;
     }
-    .stores-strip::-webkit-scrollbar { display: none; }
-    .store-chip {
-      flex-shrink: 0; border: 1px solid var(--line); background: var(--surface);
-      color: var(--ink-2); font-family: inherit; font-size: 12.5px; font-weight: 600;
-      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    .chips::-webkit-scrollbar { display: none; }
+    .chips + .chips { margin-top: 7px; }
+    .chips-label {
+      flex-shrink: 0; align-self: center;
+      font-size: 11px; font-weight: 700; color: var(--ink-3);
+      padding-right: 2px; letter-spacing: 0.02em;
     }
-    .store-chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .chip {
+      flex-shrink: 0; height: 33px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+      font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: transform 0.1s ease;
+    }
+    .chip:active { transform: scale(0.96); }
+    .chip.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .chip .chip-n { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+    .chip.active .chip-n { color: rgba(255, 255, 255, 0.68); }
 
+    .chip.cat {
+      height: 29px; padding: 0 11px; font-size: 12px; font-weight: 600;
+      background: var(--surface-2); border-color: transparent; color: var(--ink-2);
+    }
+    .chip.cat.active {
+      background: var(--accent-soft); border-color: transparent; color: var(--accent-ink);
+    }
+
+    /* 섹션 */
+    .section { margin: 14px 0 0; }
+    .recommend-wrap { margin-top: 6px; }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px;
+    }
+    .section-title {
+      margin: 0; font-size: 16px; font-weight: 900; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .section-sub { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+    .link-more {
+      border: 0; background: transparent; color: var(--ink-2);
+      font-size: 12px; font-weight: 700; cursor: pointer; padding: 4px 2px;
+      display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
+    }
+
+    /* 추천 히어로 카드 */
+    .hero-card {
+      display: flex; gap: 13px; padding: 13px;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: var(--surface); box-shadow: var(--shadow-lg);
+      text-decoration: none; color: inherit;
+    }
+    .hero-thumb-wrap {
+      width: 108px; height: 108px; flex-shrink: 0; position: relative;
+      border-radius: 13px; overflow: hidden; background: var(--surface-3);
+    }
+    .hero-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .hero-tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .hero-tag {
+      font-size: 10.5px; font-weight: 900; letter-spacing: 0.03em;
+      padding: 3px 7px; border-radius: 6px;
+      background: var(--ink); color: var(--bg); white-space: nowrap;
+    }
+    .hero-tag.soft { background: var(--accent-soft); color: var(--accent-ink); }
+    .hero-title {
+      font-size: 14.5px; font-weight: 700; line-height: 1.34; color: var(--ink);
+      word-break: keep-all; overflow-wrap: anywhere;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .hero-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+    .hero-disc { font-size: 18px; font-weight: 900; color: var(--accent); letter-spacing: -0.02em; }
+    .hero-price { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+    .hero-list { font-size: 11.5px; color: var(--ink-3); text-decoration: line-through; }
+    .hero-cta {
+      align-self: flex-start; margin-top: 3px;
+      font-size: 12px; font-weight: 800; color: #fff;
+      background: var(--accent); border-radius: 999px; padding: 6px 12px;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+
+    /* 가로 인기 특가 */
+    .hot-row {
+      display: flex; gap: 10px; overflow-x: auto;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      margin: 0 -14px; padding: 2px 14px 6px;
+    }
+    .hot-row::-webkit-scrollbar { display: none; }
+    .hot-card {
+      flex: 0 0 132px; scroll-snap-align: start;
+      border: 1px solid var(--line); border-radius: 14px;
+      background: var(--surface); overflow: hidden; text-decoration: none; color: inherit;
+      display: flex; flex-direction: column;
+    }
+    .hot-thumb-wrap { position: relative; aspect-ratio: 1 / 1; background: var(--surface-3); }
+    .hot-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hot-body { padding: 7px 8px 9px; display: flex; flex-direction: column; gap: 3px; }
+    .hot-mall { font-size: 10.5px; font-weight: 800; color: var(--accent-ink); }
+    .hot-title {
+      font-size: 12px; font-weight: 600; line-height: 1.32; color: var(--ink);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      min-height: 2.64em; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .hot-price { font-size: 13.5px; font-weight: 900; letter-spacing: -0.02em; margin-top: 1px; }
+    .hot-disc { font-size: 12px; font-weight: 900; color: var(--accent); margin-right: 3px; }
+
+    /* 쿠팡 파트너스 배너 */
+    .partners {
+      background: var(--surface-3); border: 1px solid var(--line); border-radius: 16px;
+      padding: 13px; margin: 20px 0 4px;
+    }
+    .partners-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .partners-title-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .partners-tag {
+      font-size: 10px; font-weight: 900; letter-spacing: 0.04em;
+      padding: 3px 6px; border-radius: 6px;
+      background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap; flex-shrink: 0;
+    }
+    .partners-title { font-size: 14.5px; font-weight: 900; letter-spacing: -0.01em; margin: 0; word-break: keep-all; }
+    .partners-link {
+      height: 32px; padding: 0 13px; border-radius: 999px;
+      background: var(--accent); color: #fff;
+      font-size: 12.5px; font-weight: 800; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0;
+    }
+    .partners-banner {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border-radius: 10px; background: var(--surface); padding: 4px;
+      display: flex; justify-content: center; min-height: 148px; scrollbar-width: thin;
+    }
+    .partners-banner > * { margin: 0 auto; flex-shrink: 0; }
+    .partners-banner iframe { border: 0; display: block; max-width: none; }
+    .partners-note {
+      margin: 10px 2px 0; font-size: 11px; line-height: 1.5;
+      color: var(--ink-3); text-align: center; word-break: keep-all;
+    }
+
+    /* 목록 */
     .meta-bar {
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; font-size: 12px; color: var(--ink-2);
-      margin-bottom: 10px; padding: 0 2px; flex-wrap: wrap;
+      margin: 18px 0 10px; padding: 0 2px; flex-wrap: wrap;
     }
-    .meta-note { color: var(--ink-3); }
+    .count-label { font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; }
     .live-dot {
       display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-      background: #2EB85C; margin-right: 5px; vertical-align: 1px;
+      background: #2EB85C; margin-right: 6px; vertical-align: 1px;
     }
+    .meta-note { color: var(--ink-3); font-size: 11.5px; }
 
-    .deals-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 620px) { .deals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 940px) { .deals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .deals-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 10px;
+    }
+    @media (min-width: 640px) { .deals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+    @media (min-width: 940px) { .deals-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     .deal-card {
+      position: relative;
       background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
       overflow: hidden; display: flex; flex-direction: column;
       box-shadow: var(--shadow); min-width: 0;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    @media (hover: hover) {
+      .deal-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
     }
     .deal-card a { text-decoration: none; color: inherit; }
-    .deal-thumb {
-      display: block; width: 100%; aspect-ratio: 16 / 10;
-      background: var(--surface-2); object-fit: cover;
-    }
-    .deal-thumb.noimg {
-      aspect-ratio: 16 / 4.6;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--surface-2), var(--bg));
-      color: var(--ink-3); font-size: 13px; font-weight: 800; letter-spacing: 0.02em;
-    }
-    .deal-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 
-    .deal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+    .thumb-link { display: block; }
+    .deal-thumb-wrap { position: relative; aspect-ratio: 1 / 1; background: var(--surface-3); }
+    .deal-thumb {
+      display: block; width: 100%; height: 100%; object-fit: cover;
+    }
+    .deal-thumb-wrap.noimg::after, .hot-thumb-wrap.noimg::after, .hero-thumb-wrap.noimg::after {
+      content: attr(data-mall);
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
+      color: var(--ink-3); font-size: 12px; font-weight: 900; letter-spacing: 0.03em;
+    }
+
+    .disc-badge {
+      position: absolute; left: 8px; top: 8px; z-index: 2;
+      padding: 3px 7px; border-radius: 8px;
+      background: var(--accent); color: #fff;
+      font-size: 12px; font-weight: 900; letter-spacing: -0.02em;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    }
+    .disc-badge.plain { background: rgba(22, 22, 26, 0.78); font-size: 11px; }
+
+    .fav-btn {
+      position: absolute; right: 7px; top: 7px; z-index: 2;
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 0; background: rgba(255, 255, 255, 0.86);
+      color: #4A4A50; display: grid; place-items: center; cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    @media (prefers-color-scheme: dark) {
+      .fav-btn { background: rgba(20, 20, 22, 0.72); color: #D8D8DE; }
+    }
+    .fav-btn.saved { color: var(--accent); }
+    .fav-btn:active { transform: scale(0.92); }
+
+    .deal-body { padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .deal-top { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-width: 0; }
     .badge {
-      font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px;
-      background: var(--badge-bg); color: var(--badge-ink); white-space: nowrap;
+      font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+      background: var(--surface-2); color: var(--ink-2); white-space: nowrap;
     }
     .badge.mall { background: var(--accent-soft); color: var(--accent-ink); }
     .badge.free { background: var(--free-bg); color: var(--free-ink); }
@@ -193,136 +405,115 @@
     .badge.down { background: var(--down-bg); color: var(--down-ink); }
 
     .deal-title {
-      font-size: 14.5px; font-weight: 600; color: var(--ink);
+      font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--ink);
       text-decoration: none; word-break: keep-all; overflow-wrap: anywhere;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-      overflow: hidden; min-height: 2.6em;
+      overflow: hidden; min-height: 2.7em;
     }
-    .deal-title:hover { text-decoration: underline; }
+    @media (hover: hover) { .deal-title:hover { text-decoration: underline; } }
 
     .deal-bottom {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 10px; margin-top: auto; padding-top: 2px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; margin-top: auto; padding-top: 3px;
     }
     .price-wrap { min-width: 0; }
-    .price-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-    .deal-discount { font-size: 15px; font-weight: 800; color: var(--accent); }
+    .price-line { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
     .deal-price {
-      font-family: 'JetBrains Mono', ui-monospace, sans-serif;
-      font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em;
+      font-size: 15.5px; font-weight: 900; color: var(--ink); letter-spacing: -0.03em;
     }
-    .deal-list-price {
-      font-size: 11.5px; color: var(--ink-3); text-decoration: line-through;
-    }
-    .deal-checked { font-size: 11px; color: var(--ink-3); margin-top: 3px; }
+    .deal-list-price { font-size: 11px; color: var(--ink-3); text-decoration: line-through; }
+    .deal-checked { font-size: 10.5px; color: var(--ink-3); margin-top: 1px; }
 
-    .deal-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .fav-btn {
-      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line);
-      background: var(--surface); color: var(--ink-3);
-      display: grid; place-items: center; cursor: pointer;
+    .deal-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-action {
+      width: 31px; height: 31px; border-radius: 9px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+      display: grid; place-items: center; cursor: pointer; padding: 0;
     }
-    .fav-btn.saved { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-    .go-btn {
-      height: 34px; padding: 0 12px; border-radius: 9px;
-      background: var(--surface-2); color: var(--ink);
-      font-size: 12.5px; font-weight: 700; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    .icon-action:active { transform: scale(0.94); }
+    .icon-action.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .load-more-wrap { display: flex; justify-content: center; margin: 16px 0 4px; }
+    .load-more {
+      height: 42px; padding: 0 22px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
+    .load-more .lm-count { color: var(--ink-3); font-weight: 700; font-size: 12px; }
 
     .empty-state, .error-state {
-      grid-column: 1 / -1; text-align: center; padding: 44px 16px;
-      color: var(--ink-2); background: var(--surface);
-      border: 1px dashed var(--line); border-radius: 14px; font-size: 14px;
+      grid-column: 1 / -1; text-align: center; padding: 46px 16px;
+      color: var(--ink-2); background: var(--surface-3);
+      border: 1px dashed var(--line); border-radius: 16px; font-size: 13.5px;
     }
     .error-state strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 6px; }
     .retry-btn {
       margin-top: 14px; height: 38px; padding: 0 18px; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
-      font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
     }
+    .empty-emoji { font-size: 26px; display: block; margin-bottom: 8px; }
 
+    /* 스켈레톤 */
     .skeleton-card {
       background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
       overflow: hidden; box-shadow: var(--shadow);
     }
-    .sk-thumb { height: 150px; background: var(--surface-2); animation: pulse 1.3s ease-in-out infinite; }
-    .sk-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .sk { height: 12px; border-radius: 6px; background: var(--surface-2); animation: pulse 1.3s ease-in-out infinite; }
+    .sk-thumb { aspect-ratio: 1 / 1; background: var(--surface-2); animation: pulse 1.3s ease-in-out infinite; }
+    .sk-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .sk { height: 11px; border-radius: 6px; background: var(--surface-2); animation: pulse 1.3s ease-in-out infinite; }
     .sk.w-40 { width: 40%; } .sk.w-70 { width: 70%; } .sk.w-90 { width: 90%; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-    @media (prefers-reduced-motion: reduce) { .sk, .sk-thumb, .icon-btn.spinning svg { animation: none; } }
-
-    /* 쿠팡 파트너스 특가 섹션 */
-    .partners {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      box-shadow: var(--shadow); padding: 14px; margin: 2px 0 16px;
+    @media (prefers-reduced-motion: reduce) {
+      .sk, .sk-thumb, .ghost-btn.spinning svg { animation: none; }
+      .deal-card { transition: none; }
     }
-    .partners-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
-    }
-    .partners-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .partners-tag {
-      font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em;
-      padding: 3px 7px; border-radius: 6px;
-      background: var(--accent-soft); color: var(--accent-ink);
-      white-space: nowrap; flex-shrink: 0;
-    }
-    .partners-title {
-      font-size: 15px; font-weight: 800; letter-spacing: -0.01em;
-      margin: 0; color: var(--ink); word-break: keep-all;
-    }
-    .partners-link {
-      height: 32px; padding: 0 13px; border-radius: 999px;
-      background: var(--accent); color: #fff;
-      font-size: 12.5px; font-weight: 700; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 4px;
-      white-space: nowrap; flex-shrink: 0; transition: transform 0.12s ease;
-    }
-    .partners-link:active { transform: scale(0.96); }
-    .partners-banner {
-      overflow-x: auto; -webkit-overflow-scrolling: touch;
-      border-radius: 10px; background: var(--surface-2); padding: 4px;
-      display: flex; justify-content: center; min-height: 148px; scrollbar-width: thin;
-    }
-    .partners-banner > * { margin: 0 auto; flex-shrink: 0; }
-    .partners-banner iframe { border: 0; display: block; max-width: none; }
-    .partners-note {
-      margin: 10px 2px 0; font-size: 11.5px; line-height: 1.5;
-      color: var(--ink-3); text-align: center; word-break: keep-all;
-    }
-    .partners-hint {
-      margin: 10px 2px 0; font-size: 12px; line-height: 1.5;
-      color: var(--ink-2); text-align: center; word-break: keep-all;
-    }
-    .partners-hint b { color: var(--accent-ink); }
 
     .disclosure {
-      margin-top: 20px; padding: 12px 14px; border-radius: 10px;
+      margin-top: 26px; padding: 13px 14px; border-radius: 12px;
       background: var(--surface-2); color: var(--ink-2);
-      font-size: 12px; line-height: 1.5; text-align: center;
+      font-size: 11.5px; line-height: 1.55; text-align: center; word-break: keep-all;
     }
+
+    /* 토스트 */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 14px);
+      background: rgba(22, 22, 26, 0.92); color: #fff;
+      font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
+      padding: 11px 18px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 60; max-width: calc(100% - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
   </style>
 </head>
 <body>
+  <div class="top-notice">
+    이 페이지는 <b>쿠팡 파트너스 활동</b>의 일환으로 일정액의 수수료를 제공받습니다. 상품 정보·가격은 각 판매처에서 확인하세요.
+  </div>
+
   <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
-            <line x1="7" y1="7" x2="7.01" y2="7"/>
-          </svg>
-        </div>
-        <div>
-          <h1 class="brand-title">오늘의 특가</h1>
-          <div class="brand-sub">쿠팡·컬리·11번가·컴퓨존 실시간 특가 모음</div>
-        </div>
+    <header class="store-hero">
+      <div class="store-logo" aria-hidden="true">
+        <span class="lg-top">오늘의</span>
+        <span class="lg-main">특가</span>
+        <span class="lg-pct">%</span>
       </div>
-      <div class="top-actions">
-        <button id="refreshBtn" class="icon-btn" type="button" aria-label="새로고침">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <h1 class="store-name">오늘의 특가</h1>
+      <p class="store-sub">쿠팡 · 컬리 · 11번가 · 컴퓨존</p>
+      <p class="store-check">✔ 인기 딜은 <b>수량·가격이 수시로 바뀝니다</b></p>
+      <div class="hero-actions">
+        <button id="shareStoreBtn" class="ghost-btn primary" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <span>스토어 링크 복사</span>
+        </button>
+        <button id="refreshBtn" class="ghost-btn" type="button" aria-label="새로고침">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="23 4 23 10 17 10"/>
             <polyline points="1 20 1 14 7 14"/>
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
@@ -333,30 +524,46 @@
     </header>
 
     <div class="search-wrap">
-      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
-      <input id="searchInput" class="search-input" type="search" placeholder="상품명 검색 (예: 사과, 키보드, SSD)" />
+      <input id="searchInput" class="search-input" type="search" inputmode="search" autocomplete="off"
+             placeholder="상품명 · 몰 · 카테고리 검색 (예: 키보드, 컬리, 과일)" aria-label="특가 검색" />
       <button id="clearSearch" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
     </div>
 
-    <div id="tabs" class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="all" type="button">전체</button>
-      <button class="tab-btn" data-tab="coupang" type="button">쿠팡 특가</button>
-      <button class="tab-btn" data-tab="kurly" type="button">컬리 특가</button>
-      <button class="tab-btn" data-tab="pc" type="button">PC·IT 특가</button>
-      <button class="tab-btn" data-tab="saved" type="button">찜한 특가</button>
+    <div id="filterBar" class="filter-bar">
+      <div id="mallChips" class="chips" role="group" aria-label="쇼핑몰 필터"></div>
+      <div id="catChips" class="chips" role="group" aria-label="카테고리 필터" hidden></div>
     </div>
 
-    <div id="storesStrip" class="stores-strip" aria-label="쇼핑몰 필터"></div>
+    <div id="recommendWrap" class="recommend-wrap">
+      <section class="section" id="recommendSection" hidden>
+        <div class="section-head">
+          <h2 class="section-title">오늘의 추천 특가 <span class="section-sub">쿠팡 파트너스에서 직접 고른</span></h2>
+        </div>
+        <a id="heroCard" class="hero-card" href="#" target="_blank" rel="noopener noreferrer nofollow sponsored"></a>
+      </section>
+
+      <section class="section" id="hotSection" hidden>
+        <div class="section-head">
+          <h2 class="section-title">지금 인기 특가 🔥</h2>
+          <button id="hotMoreBtn" class="link-more" type="button">
+            전체보기
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div id="hotRow" class="hot-row"></div>
+      </section>
+    </div>
 
     <section class="partners" aria-labelledby="partnersTitle">
       <div class="partners-head">
         <div class="partners-title-wrap">
           <span class="partners-tag">AD</span>
-          <h2 id="partnersTitle" class="partners-title">쿠팡 오늘의 추천 특가</h2>
+          <h2 id="partnersTitle" class="partners-title">쿠팡 오늘의 특가</h2>
         </div>
-        <a class="partners-link" href="https://link.coupang.com/a/jgbjIbrd9M" target="_blank" rel="noopener noreferrer">골드박스 바로가기 →</a>
+        <a class="partners-link" href="https://link.coupang.com/a/jgbjIbrd9M" target="_blank" rel="noopener noreferrer nofollow sponsored">골드박스 바로가기 →</a>
       </div>
       <div class="partners-banner">
         <script src="https://ads-partners.coupang.com/g.js"></script>
@@ -364,62 +571,76 @@
           new PartnersCoupang.G({"id":1063114,"template":"carousel","trackingCode":"AF1335394","width":"680","height":"140","tsource":""});
         </script>
       </div>
-      <p class="partners-hint">아래 <b>쿠팡 특가</b> 탭에 오늘 골드박스에서 직접 고른 인기 상품을 파트너스 링크로 모아 두었어요.</p>
       <p class="partners-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
     <div class="meta-bar">
-      <span id="countLabel"><span class="live-dot"></span>특가 불러오는 중...</span>
+      <span id="countLabel" class="count-label"><span class="live-dot"></span>특가 불러오는 중...</span>
       <span id="metaNote" class="meta-note"></span>
     </div>
 
-    <main id="dealsList" class="deals-grid" aria-live="polite"></main>
+    <main id="dealsGrid" class="deals-grid" aria-live="polite"></main>
+    <div id="loadMoreWrap" class="load-more-wrap" hidden>
+      <button id="loadMoreBtn" class="load-more" type="button">더 보기 <span class="lm-count"></span></button>
+    </div>
 
     <footer class="disclosure">
-      이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br />
+      상품 가격·재고·배송 정보는 판매처(쿠팡·컬리·11번가·컴퓨존) 기준이며, 시간이 지나면 달라질 수 있습니다.
     </footer>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     const FAV_PREFIX = "fav_";
     const AUTO_REFRESH_MS = 180000; // 3분
+    const PAGE_SIZE = 30;
+    const MALL_ORDER = ["coupang", "kurly", "11st", "compuzone", "gmarket", "auction"];
 
-    let allDeals = [];
-    let malls = [];
-    let updatedAt = 0;
-    let ttlSec = 180;
-    let currentTab = sessionStorage.getItem("deals_tab") || "all";
-    let currentStore = sessionStorage.getItem("deals_store") || "전체";
-    let searchQuery = "";
-    let lastFetchAt = 0;
-    let isLoading = false;
+    const state = {
+      deals: [],
+      malls: [],
+      updatedAt: 0,
+      mall: "전체",      // 몰 id 또는 "전체"
+      cat: "",           // 카테고리 이름 또는 ""
+      q: "",
+      favOnly: false,
+      visible: PAGE_SIZE,
+    };
 
-    const dealsListEl = document.getElementById("dealsList");
-    const storesStripEl = document.getElementById("storesStrip");
-    const tabsEl = document.getElementById("tabs");
+    const dealsGridEl = document.getElementById("dealsGrid");
+    const mallChipsEl = document.getElementById("mallChips");
+    const catChipsEl = document.getElementById("catChips");
     const countLabelEl = document.getElementById("countLabel");
     const metaNoteEl = document.getElementById("metaNote");
     const searchInputEl = document.getElementById("searchInput");
     const clearSearchEl = document.getElementById("clearSearch");
     const refreshBtnEl = document.getElementById("refreshBtn");
+    const shareStoreBtnEl = document.getElementById("shareStoreBtn");
+    const filterBarEl = document.getElementById("filterBar");
+    const recommendWrapEl = document.getElementById("recommendWrap");
+    const recommendSectionEl = document.getElementById("recommendSection");
+    const heroCardEl = document.getElementById("heroCard");
+    const hotSectionEl = document.getElementById("hotSection");
+    const hotRowEl = document.getElementById("hotRow");
+    const hotMoreBtnEl = document.getElementById("hotMoreBtn");
+    const loadMoreWrapEl = document.getElementById("loadMoreWrap");
+    const loadMoreBtnEl = document.getElementById("loadMoreBtn");
+    const toastEl = document.getElementById("toast");
 
-    function isFav(id) { return localStorage.getItem(FAV_PREFIX + id) === "1"; }
+    let isLoading = false;
+    let toastTimer = null;
 
-    function toggleFav(id) {
-      const key = FAV_PREFIX + id;
-      if (isFav(id)) localStorage.removeItem(key);
-      else localStorage.setItem(key, "1");
-      render();
+    /* ---------- 유틸 ---------- */
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function safeUrl(url) {
       return (typeof url === "string" && url.startsWith("https://")) ? url : "#";
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function won(n) {
@@ -432,29 +653,377 @@
       return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
     }
 
-    function mallName(id) {
-      const m = malls.find((x) => x.id === id);
-      return m ? m.name : id;
+    function isFav(id) { return localStorage.getItem(FAV_PREFIX + id) === "1"; }
+
+    function favCount() {
+      let n = 0;
+      for (const d of state.deals) if (isFav(d.id)) n++;
+      return n;
     }
 
+    function toggleFav(id) {
+      const key = FAV_PREFIX + id;
+      if (isFav(id)) {
+        localStorage.removeItem(key);
+        showToast("찜에서 뺐어요");
+      } else {
+        localStorage.setItem(key, "1");
+        showToast("찜한 특가에 담았어요");
+      }
+      render();
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1900);
+    }
+
+    async function copyText(text, okMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast(okMsg);
+      } catch (e) {
+        showToast("복사하지 못했어요. 길게 눌러 복사해 주세요.");
+      }
+    }
+
+    function mallById(id) { return state.malls.find((m) => m.id === id) || null; }
+    function mallName(id) { const m = mallById(id); return m ? m.name : id; }
+    function isCuratedMall(id) { const m = mallById(id); return !!(m && m.curated); }
     function mallChecked(id) {
-      const m = malls.find((x) => x.id === id);
-      if (!m) return "";
-      // 쿠팡 추천 특가는 파트너스에서 직접 고른 고정 목록이라 '확인' 시각을 표시하지 않는다.
-      if (m.curated) return "";
+      const m = mallById(id);
+      if (!m || m.curated) return "";
       return m.checkedAt ? clockText(m.checkedAt) : "";
     }
 
-    function isCuratedMall(id) {
-      const m = malls.find((x) => x.id === id);
-      return !!(m && m.curated);
+    /* 할인율: 값이 없으면 정가와 판매가로 계산하고, 그것도 없으면 '특가' 표기 */
+    function discountOf(d) {
+      if (typeof d.discount === "number" && d.discount > 0 && d.discount <= 100) return d.discount;
+      if (typeof d.price === "number" && typeof d.listPrice === "number" && d.listPrice > d.price) {
+        return Math.round((1 - d.price / d.listPrice) * 100);
+      }
+      return 0;
+    }
+
+    /* ---------- 카테고리 추정 (제목 키워드 기반, 데이터 스키마는 그대로) ---------- */
+    const CATEGORY_RULES = [
+      ["PC·IT", /키보드|마우스|SSD|NVMe|모니터|노트북|그래픽카드|메모리|DDR|메인보드|CPU|라이젠|인텔|코어|케이스|파워서플라이|프린터|복합기|공유기|허브|USB|랜|NAS|쿨러|수랭|HDD|터치패드|웹캠|도킹|모듈|PC|컴퓨터|조립|베어본/i],
+      ["가전·디지털", /TV|냉장고|세탁기|건조기|에어컨|청소기|공기청정기|전자레인지|밥솥|커피머신|에어프라이어|가습기|제습기|선풍기|히터|온풍기|전기요|드라이기|드라이어|면도기|스마트워치|태블릿|충전기|보조배터리|무선이어폰|이어폰|헤드폰|블루투스|스피커|사운드바|프로젝터|빔프로젝터|로봇청소기|식기세척기|정수기/i],
+      ["식품", /사과|딸기|바나나|과일|채소|야채|고기|돼지|소고기|한우|닭|생선|새우|오징어|김치|라면|과자|커피|원두|캡슐|녹차|음료|주스|우유|요거트|빵|베이커리|간식|견과|쌀|계란|두부|떡|만두|떡볶이|핫도그|치즈|샐러드|정육|수산|즉석|밀키트/i],
+      ["생활·주방", /세제|섬유유연제|휴지|물티슈|수납|정리함|욕실|프라이팬|냄비|식기|그릇|컵|텀블러|베개|이불|침구|수건|매트|청소|핫팩|방향제|탈취|건전지|마스크|칫솔|치약|비누|렌즈|쓰레기|행거|옷걸이|빨래|다용도|주방|생활/i],
+      ["뷰티", /화장품|크림|로션|세럼|앰플|에센스|스킨|토너|샴푸|컨디셔너|향수|립스틱|파운데이션|쿠션|마스크팩|선크림|선케어|클렌징|네일|아이섀도|블러셔|헤어|미용|뷰티/i],
+      ["패션", /티셔츠|셔츠|바지|청바지|원피스|자켓|재킷|패딩|코트|가디건|니트|맨투맨|후드|신발|운동화|스니커즈|슬리퍼|부츠|가방|백팩|모자|양말|속옷|벨트|지갑|목걸이|반지|귀걸이|아우터|트레이닝/i],
+      ["유아·반려", /기저귀|분유|유아|아기|어린이|키즈|장난감|레고|블록|강아지|고양이|사료|펫|반려|애견|캣타워/i],
+      ["스포츠·캠핑", /캠핑|텐트|등산|자전거|요가|헬스|덤벨|골프|낚시|수영|러닝|운동|구기|축구|농구|보드|스키/i],
+    ];
+
+    const catCache = new Map();
+    function categoryOf(d) {
+      if (catCache.has(d.id)) return catCache.get(d.id);
+      const hay = d.title + " " + (d.badges || []).join(" ");
+      let found = "";
+      for (const [name, re] of CATEGORY_RULES) {
+        if (re.test(hay)) { found = name; break; }
+      }
+      catCache.set(d.id, found);
+      return found;
+    }
+
+    /* ---------- 필터 / 렌더 ---------- */
+    function searchHay(d) {
+      return [d.title, d.mallName, mallName(d.mall), (d.badges || []).join(" "), categoryOf(d)]
+        .join(" ").toLowerCase();
+    }
+
+    function isFiltering() {
+      return !!state.q || state.mall !== "전체" || !!state.cat || state.favOnly;
+    }
+
+    function filteredDeals() {
+      const q = state.q.trim().toLowerCase();
+      return state.deals.filter((d) => {
+        if (state.favOnly && !isFav(d.id)) return false;
+        if (state.mall !== "전체" && d.mall !== state.mall) return false;
+        if (state.cat && categoryOf(d) !== state.cat) return false;
+        if (q && !searchHay(d).includes(q)) return false;
+        return true;
+      });
+    }
+
+    function orderedMalls() {
+      const active = state.malls.filter((m) => m.count > 0);
+      return active.slice().sort((a, b) => {
+        const ia = MALL_ORDER.indexOf(a.id), ib = MALL_ORDER.indexOf(b.id);
+        const ra = ia === -1 ? 99 : ia, rb = ib === -1 ? 99 : ib;
+        if (ra !== rb) return ra - rb;
+        return b.count - a.count;
+      });
+    }
+
+    function renderMallChips() {
+      const malls = orderedMalls();
+      const total = state.deals.length;
+      const chips = [`<button class="chip ${state.mall === "전체" && !state.favOnly ? "active" : ""}" data-mall="전체" type="button">전체<span class="chip-n">${total}</span></button>`];
+      for (const m of malls) {
+        chips.push(`<button class="chip ${state.mall === m.id && !state.favOnly ? "active" : ""}" data-mall="${escapeHtml(m.id)}" type="button">${escapeHtml(m.name)}<span class="chip-n">${m.count}</span></button>`);
+      }
+      const nFav = favCount();
+      chips.push(`<button class="chip ${state.favOnly ? "active" : ""}" data-fav-filter="1" type="button">♥ 찜${nFav ? `<span class="chip-n">${nFav}</span>` : ""}</button>`);
+      mallChipsEl.innerHTML = chips.join("");
+    }
+
+    function renderCatChips() {
+      const counts = new Map();
+      for (const d of state.deals) {
+        if (state.mall !== "전체" && d.mall !== state.mall) continue;
+        const c = categoryOf(d);
+        if (!c) continue;
+        counts.set(c, (counts.get(c) || 0) + 1);
+      }
+      if (state.cat && !counts.has(state.cat)) state.cat = "";
+      const cats = [...counts.entries()].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      if (cats.length < 2) {
+        catChipsEl.hidden = true;
+        catChipsEl.innerHTML = "";
+        return;
+      }
+      catChipsEl.hidden = false;
+      catChipsEl.innerHTML = `<span class="chips-label">카테고리</span>` + cats.map(([name]) =>
+        `<button class="chip cat ${state.cat === name ? "active" : ""}" data-cat="${escapeHtml(name)}" type="button">${escapeHtml(name)}</button>`
+      ).join("");
+    }
+
+    function thumbHtml(d, cls) {
+      const mall = escapeHtml(d.mallName);
+      if (!d.image) {
+        return `<div class="${cls}-thumb-wrap noimg" data-mall="${mall}"><div class="${cls}-thumb"></div></div>`;
+      }
+      return `<div class="${cls}-thumb-wrap" data-mall="${mall}">
+        <img class="${cls}-thumb" src="${escapeHtml(d.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+             onerror="this.style.display='none';this.parentNode.classList.add('noimg')" />
+      </div>`;
+    }
+
+    function discountBadgeHtml(d, cls) {
+      const disc = discountOf(d);
+      if (disc) return `<span class="${cls}">${disc}%</span>`;
+      return `<span class="${cls} plain">특가</span>`;
+    }
+
+    function cardHtml(d) {
+      const saved = isFav(d.id);
+      const link = safeUrl(d.link);
+      const rel = isCuratedMall(d.mall) ? "noopener noreferrer nofollow sponsored" : "noopener noreferrer";
+      const disc = discountOf(d);
+      const extras = (d.badges || []).slice(0, 2);
+      const badges = [`<span class="badge mall">${escapeHtml(d.mallName)}</span>`];
+      for (const b of extras) {
+        let cls = "";
+        if (b === "NEW") cls = "new";
+        else if (b === "가격 내림") cls = "down";
+        else if (/배송|타임딜|무료/.test(b)) cls = "free";
+        badges.push(`<span class="badge ${cls}">${escapeHtml(b)}</span>`);
+      }
+      const checked = mallChecked(d.mall);
+      const priceLabel = (typeof d.price === "number") ? won(d.price) : "가격 확인";
+      const listPrice = (typeof d.listPrice === "number" && typeof d.price === "number" && d.listPrice > d.price)
+        ? `<span class="deal-list-price">${escapeHtml(won(d.listPrice))}</span>` : "";
+
+      return `
+        <article class="deal-card">
+          <a class="thumb-link" href="${link}" target="_blank" rel="${rel}" aria-label="${escapeHtml(d.title)}">${thumbHtml(d, "deal")}</a>
+          ${discountBadgeHtml(d, "disc-badge")}
+          <button class="fav-btn ${saved ? "saved" : ""}" type="button" data-fav="${escapeHtml(d.id)}"
+                  aria-label="${saved ? "찜 해제" : "찜하기"}" aria-pressed="${saved ? "true" : "false"}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+          <div class="deal-body">
+            <div class="deal-top">${badges.join("")}</div>
+            <a class="deal-title" href="${link}" target="_blank" rel="${rel}">${escapeHtml(d.title)}</a>
+            <div class="deal-bottom">
+              <div class="price-wrap">
+                <div class="price-line"><span class="deal-price">${escapeHtml(priceLabel)}</span>${listPrice}</div>
+                ${checked ? `<div class="deal-checked">${escapeHtml(checked)} 확인</div>` : ""}
+              </div>
+              <div class="deal-actions">
+                <button class="icon-action" type="button" data-copy="${escapeHtml(link)}" aria-label="상품 링크 복사" title="상품 링크 복사">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                </button>
+                <a class="icon-action go" href="${link}" target="_blank" rel="${rel}" aria-label="상품 보러가기" title="보러가기">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function hotCardHtml(d) {
+      const link = safeUrl(d.link);
+      const rel = isCuratedMall(d.mall) ? "noopener noreferrer nofollow sponsored" : "noopener noreferrer";
+      const disc = discountOf(d);
+      return `
+        <a class="hot-card" href="${link}" target="_blank" rel="${rel}">
+          ${thumbHtml(d, "hot")}
+          <div class="hot-body">
+            <span class="hot-mall">${escapeHtml(d.mallName)}</span>
+            <span class="hot-title">${escapeHtml(d.title)}</span>
+            <span class="hot-price">${disc ? `<span class="hot-disc">${disc}%</span>` : ""}${escapeHtml(won(d.price) || "가격 확인")}</span>
+          </div>
+        </a>
+      `;
+    }
+
+    /* 상단 추천: 할인율 높은 쿠팡 파트너스 추천 특가 우선, 없으면 전체 1위 */
+    function pickHero() {
+      const coupang = state.deals.filter((d) => d.mall === "coupang" && safeUrl(d.link) !== "#");
+      if (coupang.length) {
+        return coupang.slice().sort((a, b) => discountOf(b) - discountOf(a))[0];
+      }
+      return state.deals.filter((d) => safeUrl(d.link) !== "#").slice().sort((a, b) => discountOf(b) - discountOf(a))[0] || null;
+    }
+
+    /* 인기 특가: 몰이 한쪽으로 쏠리지 않게 라운드로빈으로 8개 */
+    function pickHot(hero) {
+      const groups = new Map();
+      for (const d of state.deals) {
+        if (!hero || d.id !== hero.id) {
+          if (safeUrl(d.link) === "#") continue;
+          if (!groups.has(d.mall)) groups.set(d.mall, []);
+          groups.get(d.mall).push(d);
+        }
+      }
+      for (const arr of groups.values()) arr.sort((a, b) => discountOf(b) - discountOf(a));
+      const queues = [...groups.values()];
+      const out = [];
+      let round = 0;
+      while (out.length < 8 && round < 12) {
+        for (const q of queues) {
+          if (q[round]) out.push(q[round]);
+          if (out.length >= 8) break;
+        }
+        round++;
+      }
+      return out;
+    }
+
+    function renderRecommend() {
+      if (!state.deals.length || isFiltering()) {
+        recommendWrapEl.hidden = true;
+        return;
+      }
+      recommendWrapEl.hidden = false;
+
+      const hero = pickHero();
+      if (hero) {
+        const disc = discountOf(hero);
+        const link = safeUrl(hero.link);
+        const rel = isCuratedMall(hero.mall) ? "noopener noreferrer nofollow sponsored" : "noopener noreferrer";
+        heroCardEl.href = link;
+        heroCardEl.rel = rel;
+        heroCardEl.innerHTML = `
+          ${thumbHtml(hero, "hero")}
+          <div class="hero-body">
+            <div class="hero-tags">
+              <span class="hero-tag">${hero.mall === "coupang" ? "AD · 오늘의 추천" : "오늘의 추천"}</span>
+              <span class="hero-tag soft">${escapeHtml(hero.mallName)}</span>
+            </div>
+            <span class="hero-title">${escapeHtml(hero.title)}</span>
+            <div class="hero-price-row">
+              ${disc ? `<span class="hero-disc">${disc}%</span>` : ""}
+              <span class="hero-price">${escapeHtml(won(hero.price) || "가격 확인")}</span>
+              ${(typeof hero.listPrice === "number" && typeof hero.price === "number" && hero.listPrice > hero.price)
+                ? `<span class="hero-list">${escapeHtml(won(hero.listPrice))}</span>` : ""}
+            </div>
+            <span class="hero-cta">바로 보기 ↗</span>
+          </div>
+        `;
+        recommendSectionEl.hidden = false;
+      } else {
+        recommendSectionEl.hidden = true;
+      }
+
+      const hot = pickHot(hero);
+      if (hot.length >= 3) {
+        hotRowEl.innerHTML = hot.map(hotCardHtml).join("");
+        hotSectionEl.hidden = false;
+      } else {
+        hotSectionEl.hidden = true;
+      }
+    }
+
+    function renderGrid() {
+      const items = filteredDeals();
+      const shown = items.slice(0, state.visible);
+
+      countLabelEl.innerHTML = `<span class="live-dot"></span>${isFiltering() ? "특가 " + items.length + "개" : "총 " + items.length + "개의 특가"}`;
+      const parts = [];
+      const liveMalls = state.malls.filter((m) => m.count > 0).map((m) => m.name);
+      if (liveMalls.length) parts.push(liveMalls.join("·") + " 실시간");
+      if (state.updatedAt) parts.push("마지막 확인 " + clockText(state.updatedAt));
+      parts.push("3분마다 자동 업데이트");
+      metaNoteEl.textContent = parts.join(" · ");
+
+      if (!items.length) {
+        let msg;
+        if (state.favOnly) msg = `<span class="empty-emoji">🤍</span>아직 찜한 특가가 없어요.<br />카드 오른쪽 위 하트를 눌러 담아 두세요.`;
+        else if (state.q) msg = `<span class="empty-emoji">🔍</span>‘${escapeHtml(state.q)}’ 검색 결과가 없어요.<br />다른 키워드로 찾아보세요.`;
+        else if (state.mall !== "전체") msg = `<span class="empty-emoji">🛒</span>${escapeHtml(mallName(state.mall))} 특가가 지금은 없어요.<br />3분마다 다시 확인합니다.`;
+        else if (state.cat) msg = `<span class="empty-emoji">🛒</span>‘${escapeHtml(state.cat)}’ 카테고리 특가가 지금은 없어요.`;
+        else msg = "조건에 맞는 특가가 없어요.";
+        dealsGridEl.innerHTML = `<div class="empty-state">${msg}</div>`;
+        loadMoreWrapEl.hidden = true;
+        return;
+      }
+
+      dealsGridEl.innerHTML = shown.map(cardHtml).join("");
+
+      const rest = items.length - shown.length;
+      if (rest > 0) {
+        loadMoreWrapEl.hidden = false;
+        loadMoreBtnEl.innerHTML = `더 보기 <span class="lm-count">${rest}개 남음</span>`;
+      } else {
+        loadMoreWrapEl.hidden = true;
+      }
+    }
+
+    function render() {
+      renderMallChips();
+      renderCatChips();
+      renderRecommend();
+      renderGrid();
     }
 
     function renderSkeleton() {
       countLabelEl.textContent = "특가 불러오는 중...";
       metaNoteEl.textContent = "";
-      storesStripEl.innerHTML = "";
-      dealsListEl.innerHTML = Array.from({ length: 6 }).map(() => `
+      mallChipsEl.innerHTML = "";
+      catChipsEl.hidden = true;
+      recommendWrapEl.hidden = true;
+      loadMoreWrapEl.hidden = true;
+      dealsGridEl.innerHTML = Array.from({ length: 6 }).map(() => `
         <div class="skeleton-card" aria-hidden="true">
           <div class="sk-thumb"></div>
           <div class="sk-body">
@@ -469,8 +1038,9 @@
     function renderError() {
       countLabelEl.textContent = "특가를 불러오지 못했어요";
       metaNoteEl.textContent = "";
-      storesStripEl.innerHTML = "";
-      dealsListEl.innerHTML = `
+      recommendWrapEl.hidden = true;
+      loadMoreWrapEl.hidden = true;
+      dealsGridEl.innerHTML = `
         <div class="error-state">
           <strong>잠시 문제가 생겼어요</strong>
           특가 목록을 가져오지 못했습니다. 잠시 후 다시 시도해 주세요.
@@ -481,164 +1051,12 @@
       if (retry) retry.addEventListener("click", () => fetchDeals(true));
     }
 
-    function countByMall(mallId) {
-      return allDeals.filter((d) => d.mall === mallId).length;
-    }
-
-    // PC·IT 탭은 몰 상태의 group(예: 컴퓨존)으로 묶는다.
-    function pcMallIds() {
-      return malls.filter((m) => m.group === "pc").map((m) => m.id);
-    }
-
-    function countByGroup(group) {
-      if (group !== "pc") return 0;
-      const ids = pcMallIds();
-      return allDeals.filter((d) => ids.includes(d.mall)).length;
-    }
-
-    function inTab(d) {
-      if (currentTab === "saved") return isFav(d.id);
-      if (currentTab === "coupang") return d.mall === "coupang";
-      if (currentTab === "kurly") return d.mall === "kurly";
-      if (currentTab === "pc") return pcMallIds().includes(d.mall);
-      return true;
-    }
-
-    function renderTabs() {
-      const tabs = [
-        ["all", "전체", allDeals.length],
-        ["coupang", "쿠팡 특가", countByMall("coupang")],
-        ["kurly", "컬리 특가", countByMall("kurly")],
-        ["pc", "PC·IT 특가", countByGroup("pc")],
-        ["saved", "찜한 특가", 0],
-      ];
-      tabsEl.innerHTML = tabs.map(([key, label, n]) => {
-        const active = key === currentTab ? "active" : "";
-        const cnt = key === "saved" ? "" : `<span class="tab-count">${n}</span>`;
-        return `<button class="tab-btn ${active}" data-tab="${key}" type="button">${label}${cnt}</button>`;
-      }).join("");
-    }
-
-    function getFilteredDeals() {
-      const q = searchQuery.trim().toLowerCase();
-      return allDeals.filter((d) => {
-        if (!inTab(d)) return false;
-        if (currentStore !== "전체" && d.mallName !== currentStore) return false;
-        if (q) {
-          const hay = `${d.title} ${mallName(d.mall)}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-    }
-
-    function renderStores() {
-      const base = allDeals.filter(inTab);
-      const counts = {};
-      for (const d of base) counts[d.mallName] = (counts[d.mallName] || 0) + 1;
-      const order = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
-      const items = ["전체", ...order];
-      if (!items.includes(currentStore)) currentStore = "전체";
-
-      // 몰이 하나뿐이면 몰 칩 줄은 숨겨 화면을 비운다.
-      if (order.length < 2) {
-        storesStripEl.innerHTML = "";
-        storesStripEl.style.display = "none";
-        return;
-      }
-      storesStripEl.style.display = "";
-      storesStripEl.innerHTML = items.map((st) => {
-        const active = st === currentStore ? "active" : "";
-        const label = st === "전체" ? "전체 보기" : `${escapeHtml(st)} ${counts[st]}`;
-        return `<button class="store-chip ${active}" data-store="${escapeHtml(st)}" type="button">${label}</button>`;
-      }).join("");
-    }
-
-    function cardHtml(d) {
-      const saved = isFav(d.id);
-      const link = safeUrl(d.link);
-      // 쿠팡 추천 특가는 제휴 링크이므로 검색엔진에 nofollow·sponsored로 알린다.
-      const rel = isCuratedMall(d.mall) ? "noopener noreferrer nofollow sponsored" : "noopener noreferrer";
-      const badges = [];
-      badges.push(`<span class="badge mall">${escapeHtml(d.mallName)}</span>`);
-      for (const b of (d.badges || []).slice(0, 3)) {
-        let cls = "";
-        if (b === "NEW") cls = "new";
-        else if (b === "가격 내림") cls = "down";
-        else if (/배송|타임딜|무료/.test(b)) cls = "free";
-        badges.push(`<span class="badge ${cls}">${escapeHtml(b)}</span>`);
-      }
-      const checked = mallChecked(d.mall);
-      const priceLabel = (typeof d.price === "number") ? won(d.price) : "가격 확인";
-      const checkedLabel = checked ? checked + " 확인" : "";
-      const thumb = d.image
-        ? `<img class="deal-thumb" src="${escapeHtml(d.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
-        : `<div class="deal-thumb noimg"><span>${escapeHtml(d.mallName)}</span></div>`;
-
-      return `
-        <article class="deal-card">
-          <a href="${link}" target="_blank" rel="${rel}" aria-label="${escapeHtml(d.title)}">${thumb}</a>
-          <div class="deal-body">
-            <div class="deal-top"><div class="badges">${badges.join("")}</div></div>
-            <a class="deal-title" href="${link}" target="_blank" rel="${rel}">${escapeHtml(d.title)}</a>
-            <div class="deal-bottom">
-              <div class="price-wrap">
-                <div class="price-line">
-                  ${d.discount ? `<span class="deal-discount">${d.discount}%</span>` : ""}
-                  <span class="deal-price">${escapeHtml(priceLabel)}</span>
-                </div>
-                <div class="deal-list-price">${d.listPrice && d.listPrice > d.price ? escapeHtml(won(d.listPrice)) : ""}</div>
-                <div class="deal-checked">${escapeHtml(checkedLabel)}</div>
-              </div>
-              <div class="deal-actions">
-                <button class="fav-btn ${saved ? "saved" : ""}" type="button" data-fav="${escapeHtml(d.id)}" aria-label="찜하기">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-                  </svg>
-                </button>
-                <a class="go-btn" href="${link}" target="_blank" rel="${rel}">보러가기 ↗</a>
-              </div>
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    function render() {
-      renderTabs();
-      renderStores();
-
-      const items = getFilteredDeals();
-      countLabelEl.innerHTML = `<span class="live-dot"></span>총 ${items.length}개의 특가`;
-      const parts = [];
-      const liveMalls = malls.filter((m) => m.count > 0).map((m) => m.name);
-      if (liveMalls.length) parts.push(liveMalls.join("·") + " 공식 특가");
-      if (updatedAt) parts.push(`마지막 확인 ${clockText(updatedAt)}`);
-      parts.push("3분마다 자동 업데이트");
-      if (currentTab === "coupang") parts.push("쿠팡 파트너스 링크 · 가격은 쿠팡에서 확인");
-      metaNoteEl.textContent = parts.join(" · ");
-
-      if (items.length === 0) {
-        const msg = currentTab === "saved"
-          ? "아직 찜한 특가가 없어요. 마음에 드는 딜의 책갈피를 눌러 보세요."
-          : currentTab === "coupang"
-            ? "지금은 쿠팡 추천 특가가 없어요. 파트너스에서 새 상품을 고르면 바로 올려 둡니다."
-            : currentTab === "kurly"
-            ? "지금은 컬리 특가가 없어요. 3분마다 다시 확인합니다."
-            : currentTab === "pc"
-              ? "지금은 PC·IT 특가가 없어요. 3분마다 다시 확인합니다."
-              : "조건에 맞는 특가가 없어요.";
-        dealsListEl.innerHTML = `<div class="empty-state">${msg}</div>`;
-        return;
-      }
-      dealsListEl.innerHTML = items.map(cardHtml).join("");
-    }
-
+    /* ---------- 데이터 ---------- */
     async function fetchDeals(force = false) {
       if (isLoading) return;
       isLoading = true;
       refreshBtnEl.classList.add("spinning");
-      if (allDeals.length === 0) renderSkeleton();
+      if (!state.deals.length) renderSkeleton();
 
       try {
         const res = await fetch(force ? "api/deals?refresh=1" : "api/deals", {
@@ -649,16 +1067,16 @@
         const data = await res.json();
         if (!Array.isArray(data.deals)) throw new Error("invalid payload");
 
-        allDeals = data.deals;
-        malls = Array.isArray(data.malls) ? data.malls : [];
-        updatedAt = data.updatedAt || 0;
-        ttlSec = data.ttlSec || 180;
-        lastFetchAt = Date.now();
+        state.deals = data.deals;
+        state.malls = Array.isArray(data.malls) ? data.malls : [];
+        state.updatedAt = data.updatedAt || 0;
 
-        if (!["all", "coupang", "kurly", "pc", "saved"].includes(currentTab)) currentTab = "all";
+        if (state.mall !== "전체" && !state.malls.some((m) => m.id === state.mall && m.count > 0)) {
+          state.mall = "전체";
+        }
         render();
       } catch (e) {
-        if (allDeals.length === 0) renderError();
+        if (!state.deals.length) renderError();
         else metaNoteEl.textContent = "업데이트 실패 · 이전 목록 표시 중";
       } finally {
         isLoading = false;
@@ -666,53 +1084,97 @@
       }
     }
 
-    tabsEl.addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
-      currentTab = btn.dataset.tab;
-      sessionStorage.setItem("deals_tab", currentTab);
-      render();
-    });
-
-    storesStripEl.addEventListener("click", (e) => {
-      const chip = e.target.closest(".store-chip");
+    /* ---------- 이벤트 ---------- */
+    mallChipsEl.addEventListener("click", (e) => {
+      const favChip = e.target.closest("[data-fav-filter]");
+      if (favChip) {
+        state.favOnly = !state.favOnly;
+        if (state.favOnly) { state.mall = "전체"; state.cat = ""; }
+        state.visible = PAGE_SIZE;
+        render();
+        return;
+      }
+      const chip = e.target.closest(".chip[data-mall]");
       if (!chip) return;
-      currentStore = chip.dataset.store;
-      sessionStorage.setItem("deals_store", currentStore);
+      state.favOnly = false;
+      state.mall = chip.dataset.mall;
+      state.visible = PAGE_SIZE;
       render();
     });
 
-    dealsListEl.addEventListener("click", (e) => {
+    catChipsEl.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip[data-cat]");
+      if (!chip) return;
+      state.cat = state.cat === chip.dataset.cat ? "" : chip.dataset.cat;
+      state.visible = PAGE_SIZE;
+      render();
+    });
+
+    dealsGridEl.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        e.preventDefault();
+        copyText(copyBtn.dataset.copy, "상품 링크를 복사했어요");
+        return;
+      }
       const fav = e.target.closest("[data-fav]");
-      if (!fav) return;
-      toggleFav(fav.dataset.fav);
+      if (fav) {
+        e.preventDefault();
+        toggleFav(fav.dataset.fav);
+      }
     });
 
     searchInputEl.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      clearSearchEl.classList.toggle("visible", searchQuery.length > 0);
+      state.q = e.target.value;
+      clearSearchEl.classList.toggle("visible", state.q.length > 0);
+      state.visible = PAGE_SIZE;
       render();
     });
 
     clearSearchEl.addEventListener("click", () => {
-      searchQuery = "";
+      state.q = "";
       searchInputEl.value = "";
       clearSearchEl.classList.remove("visible");
       searchInputEl.focus();
+      state.visible = PAGE_SIZE;
       render();
     });
 
     refreshBtnEl.addEventListener("click", () => fetchDeals(true));
 
+    shareStoreBtnEl.addEventListener("click", () => {
+      const url = location.origin + location.pathname;
+      copyText(url, "스토어 링크를 복사했어요. 카톡방에 붙여 넣으세요!");
+    });
+
+    hotMoreBtnEl.addEventListener("click", () => {
+      state.q = "";
+      searchInputEl.value = "";
+      clearSearchEl.classList.remove("visible");
+      state.mall = "전체";
+      state.cat = "";
+      state.favOnly = false;
+      state.visible = PAGE_SIZE;
+      render();
+      const meta = document.querySelector(".meta-bar");
+      if (meta) meta.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    loadMoreBtnEl.addEventListener("click", () => {
+      state.visible += PAGE_SIZE;
+      renderGrid();
+    });
+
+    // 스크롤 시 필터 바 아래 구분선
+    window.addEventListener("scroll", () => {
+      filterBarEl.classList.toggle("stuck", window.scrollY > 200);
+    }, { passive: true });
+
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") fetchDeals(false);
     });
 
-    // 백그라운드 자동 갱신 (3분)
-    setInterval(() => {
-      if (document.visibilityState === "visible") fetchDeals(false);
-      else fetchDeals(false);
-    }, AUTO_REFRESH_MS);
+    setInterval(() => fetchDeals(false), AUTO_REFRESH_MS);
 
     renderSkeleton();
     fetchDeals(false);
