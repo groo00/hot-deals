@@ -708,7 +708,7 @@ def collect_auction(deadline):
 # 고정 목록으로 노출한다. 아래 상품명·가격·이미지·단축 링크는 2026-12-10 07:20(KST)
 # 파트너스 골드박스·상품검색 화면에서 확인한 값이며, 가격은 쿠팡에서 바뀔 수 있다.
 # 갱신 절차는 README 의 "쿠팡 특가 카드 갱신" 절차를 따른다.
-COUPANG_CURATED_TS = _iso_to_ts("2026-12-13T07:12:00+09:00")
+COUPANG_CURATED_TS = _iso_to_ts("2026-12-13T19:05:00+09:00")
 COUPANG_CURATED = [
     {
         "id": "9658071234",
@@ -781,33 +781,33 @@ COUPANG_CURATED = [
         "category": "생활·가전",
     },
     {
-        "id": "8165713116",
-        "title": "홈스타 핑크파워 욕실 찌든때 클리너, 750ml, 2개",
-        "price": 9300,
-        "list_price": 21800,
-        "discount": 57,
-        "link": "https://link.coupang.com/a/jqVyCt0KCy",
-        "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/259610319417673-0c82f803-0be8-4422-af2a-de9110469104.jpg",
+        "id": "9778312226",
+        "title": "양과말 털빠짐없는 무압박 수면양말 4P",
+        "price": 6550,
+        "list_price": 31900,
+        "discount": 79,
+        "link": "https://link.coupang.com/a/jrK3hORv0m",
+        "image": "https://t4c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/2509/f2353f271a0ccff9a1590b5bade141e9d027dffb1e0c083ae86d324daec9.png",
         "category": "생활·가전",
     },
     {
-        "id": "9670451408",
-        "title": "코멧 포켓형 손난로 핫팩 100g, 30개",
-        "price": 7990,
-        "list_price": 11490,
-        "discount": 30,
-        "link": "https://link.coupang.com/a/jqVzunJEkK",
-        "image": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/119453090079539-087e1c6e-1952-4850-88fe-651d3b6a038c.jpg",
+        "id": "7563594776",
+        "title": "스카치브라이트 제로 스크래치 스펀지 수세미, 10개입, 1개",
+        "price": 8590,
+        "list_price": 32250,
+        "discount": 73,
+        "link": "https://link.coupang.com/a/jrK4bsgX7I",
+        "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/492x492ex/image/1025_amir_coupang_oct_80k/5c51/451db6536ed849e1a82ef6d8262d450bafd74f73670967b5eb0e401d9fbf.jpg",
         "category": "생활·가전",
     },
     {
-        "id": "130164876",
-        "title": "듀라셀 알카라인 딜리버리팩 AA 건전지, 12개입, 1개",
-        "price": 8310,
-        "list_price": 12990,
-        "discount": 36,
-        "link": "https://link.coupang.com/a/jqVxq6p1Ou",
-        "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/412310958244662-3dcd620f-c07c-40db-9b83-0bcbf7ad1e4b.jpg",
+        "id": "5391887777",
+        "title": "알텐바흐 인덕션 헥사 통5중 스텐 프라이팬, 26cm, 1개",
+        "price": 32980,
+        "list_price": 70970,
+        "discount": 53,
+        "link": "https://link.coupang.com/a/jrK49hr3p6",
+        "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/1025_amir_coupang_oct_80k/bca5/cd91e650fd4a2c2a5618061c88756f505f1f6967c9df747dfd1d524731a1.jpg",
         "category": "생활·가전",
     },
     {
