@@ -708,7 +708,7 @@ def collect_auction(deadline):
 # 고정 목록으로 노출한다. 아래 상품명·가격·이미지·단축 링크는 2026-12-10 07:20(KST)
 # 파트너스 골드박스·상품검색 화면에서 확인한 값이며, 가격은 쿠팡에서 바뀔 수 있다.
 # 갱신 절차는 README 의 "쿠팡 특가 카드 갱신" 절차를 따른다.
-COUPANG_CURATED_TS = _iso_to_ts("2026-12-14T07:15:00+09:00")
+COUPANG_CURATED_TS = _iso_to_ts("2026-12-14T19:10:00+09:00")
 COUPANG_CURATED = [
     {
         "id": "9658071234",
@@ -723,11 +723,11 @@ COUPANG_CURATED = [
     {
         "id": "7410323525",
         "title": "주연테크 FHD 100Hz 모니터, 68cm, V27FX(무결점)",
-        "price": 128000,
+        "price": 121600,
         "list_price": 249000,
-        "discount": 48,
-        "link": "https://link.coupang.com/a/jpgrVnEDAa",
-        "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/410719587371231-92c0af08-7a74-4fad-a0d7-85244b0aacdd.jpg",
+        "discount": 51,
+        "link": "https://link.coupang.com/a/jtpUGQF7Rc",
+        "image": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/410719587371231-92c0af08-7a74-4fad-a0d7-85244b0aacdd.jpg",
         "category": "PC·IT",
     },
     {
@@ -741,13 +741,13 @@ COUPANG_CURATED = [
         "category": "PC·IT",
     },
     {
-        "id": "9506356094",
-        "title": "맥스틸 파스텔 저소음 무선 키보드 + 마우스 + 키스킨 세트, 일반형, 크림 버터, GM-OKM100",
-        "price": 19900,
-        "list_price": 44000,
-        "discount": 54,
-        "link": "https://link.coupang.com/a/jpgqJMHuOi",
-        "image": "https://t3c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2026/05/07/14/2/1a14e822-c5d1-42f4-983f-66f013dc99f1.jpg",
+        "id": "8068183880",
+        "title": "QCY 에일리 버즈 프로 세미 인이어 ANC 블루투스 이어폰, 블루, HT10",
+        "price": 13900,
+        "list_price": 49500,
+        "discount": 71,
+        "link": "https://link.coupang.com/a/jtpNp5uNiK",
+        "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/69f9/0d909e90d7618e4b8d45bcb3eb0f0f667a9571f80af06d2f75202978578a.jpg",
         "category": "PC·IT",
     },
     {
@@ -771,16 +771,6 @@ COUPANG_CURATED = [
         "category": "생활·가전",
     },
     {
-        "id": "7397036159",
-        "title": "듀이트리 하이 아미노 올 클렌징 밀크, 200ml, 2개",
-        "price": 10020,
-        "list_price": 38000,
-        "discount": 73,
-        "link": "https://link.coupang.com/a/jsAyyXvdoO",
-        "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/312115903653113-59782d30-0580-4dd4-afa4-a8fbabf6289c.jpg",
-        "category": "생활·가전",
-    },
-    {
         "id": "261192458",
         "title": "코멧 순백 3겹 라벤더 바닐라 롤화장지, 30m, 30개입, 1개",
         "price": 10890,
@@ -791,13 +781,33 @@ COUPANG_CURATED = [
         "category": "생활·가전",
     },
     {
-        "id": "8940083030",
-        "title": "깔창 남자 여성 족저근 푹신한 신발깔창, 2개, 블랙",
-        "price": 9310,
-        "list_price": 39600,
-        "discount": 76,
-        "link": "https://link.coupang.com/a/jsAPomcUmW",
-        "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/3822/1e3805a175feb068756e6dbcff918cdc3e13c1dda6f98558159402ea1a29.png",
+        "id": "6764152921",
+        "title": "아망떼 소울메이트 플란넬 극세사 침대패드, 웜그레이",
+        "price": 20940,
+        "list_price": 49000,
+        "discount": 57,
+        "link": "https://link.coupang.com/a/jtpOUyTk1Q",
+        "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/63316526771047-9b99eff9-977c-4fc1-bca8-1336d34dcaca.jpg",
+        "category": "생활·가전",
+    },
+    {
+        "id": "9789613822",
+        "title": "키루에 수납 정리함 수납함 고정형 서랍식 멀티박스, 투명",
+        "price": 29000,
+        "list_price": 60800,
+        "discount": 52,
+        "link": "https://link.coupang.com/a/jtpPWyRYjI",
+        "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/a92a/92ee487d795bf85c00f7ed9589ab1477e3e1c6bbeb8a733eb800b996e3e1.png",
+        "category": "생활·가전",
+    },
+    {
+        "id": "9788541675",
+        "title": "바세린 프로더마 모이스처라이징 리페어 크림, 190g, 1개",
+        "price": 8400,
+        "list_price": 19000,
+        "discount": 55,
+        "link": "https://link.coupang.com/a/jtpQZm5BC0",
+        "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/85935189766320-a309d713-84b4-41a6-b5c7-dfb856e1cac3.png",
         "category": "생활·가전",
     },
     {
@@ -832,16 +842,6 @@ COUPANG_CURATED = [
         "category": "식품·생필품",
     },
     {
-        "id": "6975622929",
-        "title": "탐사 프리미엄 뉴트리션 도그 푸드 강아지 사료 관절&눈, 치킨, 1개, 3kg",
-        "price": 12420,
-        "list_price": 27130,
-        "discount": 54,
-        "link": "https://link.coupang.com/a/jsASpXgK7M",
-        "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/639513000550523-2b64009e-a927-4a14-8701-3e736412e712.jpg",
-        "category": "식품·생필품",
-    },
-    {
         "id": "185917324",
         "title": "곰곰 새우 볶음밥 (냉동), 300g, 6개",
         "price": 13180,
@@ -850,6 +850,16 @@ COUPANG_CURATED = [
         "link": "https://link.coupang.com/a/jqVGBxbOp2",
         "image": "https://t1a.coupangcdn.com/thumbnails/remote/492x492ex/image/1025_amir_coupang_oct_80k/d11a/d888fc1a8172f2907da272efc342ce0d6ccafc08bd2b58208c58b3d44efd.jpg",
         "badges": ["로켓프레시"],
+        "category": "식품·생필품",
+    },
+    {
+        "id": "7012059398",
+        "title": "에너자이저 알카라인 AA 건전지, 18개입, 1개",
+        "price": 8890,
+        "list_price": 18980,
+        "discount": 53,
+        "link": "https://link.coupang.com/a/jtpRK6xrLE",
+        "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2025/10/15/12/4/45cb9c4b-070c-49ca-a964-f91e402dd103.jpg",
         "category": "식품·생필품",
     },
 ]
