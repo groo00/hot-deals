@@ -1,0 +1,145 @@
+{
+  "slug": "2026-12-14-food-grocery-deals",
+  "title": "12월 14일 장보기 특가: 컬리 딸기 19,900원, 훈제오리 6,690원, 쿠팡 로켓프레시까지 10선",
+  "description": "12월 14일 기준 컬리와 쿠팡에서 눈에 띄는 식품 특가 10개를 골랐습니다. 금실 딸기 500g 19,900원(42% 할인), KF365 훈제오리 300g 6,690원, 하겐다즈 파인트 11,900원 등 정상가와 비교하고 보관·해동 요령까지 정리했습니다.",
+  "category": "식품·장보기",
+  "date": "2026-12-14",
+  "updated": "2026-12-14T23:50:00+09:00",
+  "keywords": [
+    "컬리 특가",
+    "쿠팡 특가",
+    "장보기 특가",
+    "딸기 가격",
+    "훈제오리 특가",
+    "하겐다즈 할인"
+  ],
+  "intro": [
+    "연말이라 냉장고에 손님이 오는 일이 잦습니다. 이번 주 컬리 특가 목록에는 과일과 간편식이 눈에 띄게 올라왔습니다. 금실 딸기 500g이 19,900원(정상가 34,900원, 42% 할인)으로 내려왔고, KF365 훈제오리 300g은 6,690원입니다.",
+    "쿠팡에서는 다향 훈제오리 600g이 9,500원, 곰곰 새우볶음밥 300g 6개가 13,180원입니다. 아래 10개는 12월 14일 밤에 확인한 가격이고, 특가는 수량이 차거나 종료 시각이 지나면 그대로 내려갑니다. 스토어 실시간 목록에서 지금도 살 수 있는지 확인하세요."
+  ],
+  "items": [
+    {
+      "name": "금실 딸기 500g (등급:특/한단)",
+      "mall": "컬리",
+      "price": 19900,
+      "listPrice": 34900,
+      "discount": 42,
+      "image": "https://img-cf.kurly.com/shop/data/goods/1581671553838l0.jpg",
+      "link": "https://www.kurly.com/goods/5048935",
+      "note": "특/한단 등급, 손님상이나 선물용으로 무난한 크기"
+    },
+    {
+      "name": "[하겐다즈] 파인트 클래식 아이스크림 14종 (택1)",
+      "mall": "컬리",
+      "price": 11900,
+      "listPrice": 17900,
+      "discount": 33,
+      "image": "https://product-image.kurly.com/product/image/197d859b-ec53-4e65-988d-e68d3b9b20f2.jpg",
+      "link": "https://www.kurly.com/goods/1001340559",
+      "note": "파인트 14종 중 택1, 냉동실 자리만 있으면 연말 디저트"
+    },
+    {
+      "name": "[KF365] 훈제오리 300g ~",
+      "mall": "컬리",
+      "price": 6690,
+      "listPrice": 10500,
+      "discount": 36,
+      "image": "https://product-image.kurly.com/product/image/23a32590-9613-4fe4-b563-f2d5d9a59b25.jpg",
+      "link": "https://www.kurly.com/goods/5131915",
+      "note": "300g 소포장, 상추쌈이나 샐러드에 바로"
+    },
+    {
+      "name": "[Kim's butcher] 급냉 삼겹살 구이용 1kg (냉동)",
+      "mall": "컬리",
+      "price": 11890,
+      "listPrice": 16990,
+      "discount": 30,
+      "image": "https://product-image.kurly.com/product/image/6c44cfb3-51e9-4414-b565-f76706dc113f.jpg",
+      "link": "https://www.kurly.com/goods/1001856914",
+      "note": "냉동 삼겹살 1kg 구이용, 소분해서 쓰기 좋은 용량"
+    },
+    {
+      "name": "[KF365] 당도선별 제주 감귤 2.5kg (로얄과)",
+      "mall": "컬리",
+      "price": 13900,
+      "listPrice": 18900,
+      "discount": 26,
+      "image": "https://product-image.kurly.com/product/image/f82b1f1a-d306-49ee-a418-e9cb3bb49f7d.jpg",
+      "link": "https://www.kurly.com/goods/5095355",
+      "note": "로열과 2.5kg, 겨울 간식으로 부담 없는 가격"
+    },
+    {
+      "name": "[KF365] 항공직송 노르웨이 생연어 6종, 택1 (냉장)",
+      "mall": "컬리",
+      "price": 14450,
+      "listPrice": 19900,
+      "discount": 27,
+      "image": "https://product-image.kurly.com/product/image/b7723fd5-1e2a-437b-be5f-61d3e8ca2c9f.jpg",
+      "link": "https://www.kurly.com/goods/1000750847",
+      "note": "항공직송 냉장 생연어, 회나 구이용으로 택1"
+    },
+    {
+      "name": "다향 훈제오리, 600g, 1개",
+      "mall": "쿠팡",
+      "price": 9500,
+      "listPrice": 16900,
+      "discount": 43,
+      "image": "https://t1a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/42717724895218-dfac3d2c-5bbb-411f-9b0b-ac87a7cf9db1.jpg",
+      "link": "https://link.coupang.com/a/jsAvqz3q0q",
+      "note": "로켓프레시, 600g 한 팩에 9,500원"
+    },
+    {
+      "name": "곰곰 새우 볶음밥 (냉동), 300g, 6개",
+      "mall": "쿠팡",
+      "price": 13180,
+      "listPrice": 21290,
+      "discount": 38,
+      "image": "https://t1a.coupangcdn.com/thumbnails/remote/492x492ex/image/1025_amir_coupang_oct_80k/d11a/d888fc1a8172f2907da272efc342ce0d6ccafc08bd2b58208c58b3d44efd.jpg",
+      "link": "https://link.coupang.com/a/jqVGBxbOp2",
+      "note": "냉동 볶음밥 300g 6개, 전자레인지로 3분"
+    },
+    {
+      "name": "오뚜기 한강라면 110g, 12개",
+      "mall": "쿠팡",
+      "price": 11150,
+      "listPrice": 19440,
+      "discount": 42,
+      "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/65336cb2-f14b-4fd1-810a-012faeef8a3011446850209758645147.png",
+      "link": "https://link.coupang.com/a/jsAAgQdB7c",
+      "note": "한강라면 12개, 매운맛 선호라면 개수 단위로 계산해 보세요"
+    },
+    {
+      "name": "완전두유 검은콩 17곡 고칼슘, 190ml, 60개",
+      "mall": "쿠팡",
+      "price": 18800,
+      "listPrice": 38400,
+      "discount": 51,
+      "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/317162269483160-4890680e-57f9-4445-a75e-aedb4ca9e4c9.jpg",
+      "link": "https://link.coupang.com/a/jsAw7sgNAi",
+      "note": "검은콩 두유 190ml 60팩, 사무실·집 공용으로"
+    }
+  ],
+  "tips": [
+    {
+      "heading": "딸기는 먹기 직전에 씻으세요",
+      "body": "딸기는 씻어 두면 하루 만에 물러집니다. 먹을 만큼만 흐르는 물에 가볍게 씻고, 남은 건 키친타월을 깐 밀폐 용기에 담아 냉장고 채소칸에 두면 사흘 정도는 괜찮습니다."
+    },
+    {
+      "heading": "훈제오리는 팬이 전자레인지보다 낫습니다",
+      "body": "냉장 훈제오리는 기름을 두르지 않은 팬에 중약불로 2~3분 데우면 기름이 빠지고 겉이 바삭해집니다. 전자레인지에만 돌리면 촉촉함이 먼저 날아가 퍽퍽해집니다."
+    },
+    {
+      "heading": "큰 냉동육은 받은 날 소분하세요",
+      "body": "급냉 삼겹살 1kg처럼 큰 냉동육은 한 번에 다 먹기 어렵습니다. 받은 날 먹을 양씩 소분해 다시 얼리면 해동 후 맛이 덜 떨어지고, 한 번 녹인 고기를 다시 얼리는 일도 피할 수 있습니다."
+    },
+    {
+      "heading": "특가는 수량과 종료 시각이 붙어 있습니다",
+      "body": "컬리 특가는 종료 시각이 정해진 상품이 많고, 쿠팡 로켓프레시 특가는 재고가 차면 바로 품절됩니다. 장바구니에 담아 두기만 하면 가격이 원래대로 돌아갈 수 있으니 결제 직전 금액을 한 번 더 확인하세요."
+    },
+    {
+      "heading": "라면·두유는 개당 가격으로 비교하세요",
+      "body": "한강라면 12개 11,150원은 개당 약 929원, 완전두유 60팩 18,800원은 팩당 약 313원입니다. 묶음 상품은 총액보다 개당 가격으로 비교해야 다른 특가와 견줄 수 있습니다."
+    }
+  ],
+  "outro": "오늘 고른 10개 중 딸기·연어·삼겹살은 컬리, 훈제오리·볶음밥·두유는 쿠팡 쪽이 편합니다. 장바구니에 담기 전에 스토어 실시간 목록에서 가격이 더 내려간 상품이 있는지 확인해 보세요."
+}

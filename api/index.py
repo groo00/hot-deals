@@ -27,12 +27,21 @@ import os
 import random
 import re
 import sqlite3
+import sys
 import time
 import urllib.parse
 
 from bs4 import BeautifulSoup
-from flask import Flask, jsonify, request
+from flask import Flask, Response, jsonify, request
 import requests
+
+# Vercel 함수의 sys.path 가 api/ 만 가리켜도 매거진 패키지를 찾도록 프로젝트 루트를 넣는다.
+_ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _ROOT_DIR not in sys.path:
+    sys.path.insert(0, _ROOT_DIR)
+
+from magazine import posts as magazine_posts  # noqa: E402
+from magazine import render as magazine_render  # noqa: E402
 
 app = Flask(__name__)
 
@@ -1172,6 +1181,72 @@ def _json_response(payload, force=False):
 
 
 # --------------------------------------------------------------------------
+# 매거진(특가 가이드) — 서버사이드 HTML 렌더링
+# --------------------------------------------------------------------------
+# 검색엔진이 본문을 그대로 읽을 수 있게 목록·개별 글·사이트맵을 서버에서 완성된 HTML/XML 로 보낸다.
+# 글은 content/posts/*.json 에 한 편씩 두고, 파일을 더한 뒤 push 하면 바로 배포된다.
+MAGAZINE_ROUTES = ("blog", "sitemap.xml", "robots.txt")
+
+
+def _is_magazine_route(route):
+    return route in MAGAZINE_ROUTES or route.startswith("blog/")
+
+
+def _magazine_view(route):
+    """route: 'blog' | 'blog/<slug>' | 'sitemap.xml' | 'robots.txt'"""
+    route = (route or "").strip("/")
+
+    if route == "sitemap.xml":
+        resp = Response(magazine_render.render_sitemap(magazine_posts.load_posts()), mimetype="application/xml")
+        resp.headers["Cache-Control"] = "public, max-age=600, s-maxage=600"
+        return resp
+    if route == "robots.txt":
+        resp = Response(magazine_render.render_robots(), mimetype="text/plain")
+        resp.headers["Cache-Control"] = "public, max-age=3600, s-maxage=3600"
+        return resp
+
+    posts = magazine_posts.load_posts()
+    if route in ("blog", ""):
+        category = magazine_posts.resolve_category(request.args.get("cat"))
+        resp = Response(magazine_render.render_index(posts, category), mimetype="text/html")
+        resp.headers["Cache-Control"] = "public, max-age=0, s-maxage=120"
+        return resp
+
+    if route.startswith("blog/"):
+        post = magazine_posts.find_post(route[len("blog/"):], posts)
+        if post is None:
+            resp = Response(magazine_render.render_not_found(), status=404, mimetype="text/html")
+        else:
+            resp = Response(magazine_render.render_post(post, posts), mimetype="text/html")
+        resp.headers["Cache-Control"] = "public, max-age=0, s-maxage=120"
+        return resp
+
+    resp = Response(magazine_render.render_not_found(), status=404, mimetype="text/html")
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@app.get("/blog")
+def blog_index():
+    return _magazine_view("blog")
+
+
+@app.get("/blog/<path:slug>")
+def blog_post(slug):
+    return _magazine_view("blog/" + slug)
+
+
+@app.get("/sitemap.xml")
+def sitemap_xml():
+    return _magazine_view("sitemap.xml")
+
+
+@app.get("/robots.txt")
+def robots_txt():
+    return _magazine_view("robots.txt")
+
+
+# --------------------------------------------------------------------------
 # 라우트
 # --------------------------------------------------------------------------
 @app.get("/api/deals")
@@ -1198,6 +1273,8 @@ def malls():
 @app.get("/api/index")
 def index():
     route = (request.args.get("route") or "").strip("/")
+    if _is_magazine_route(route):
+        return _magazine_view(route)
     if route in ("deals", "load", ""):
         force = request.args.get("refresh") == "1"
         return _json_response(_get_payload(force=force), force=force)
@@ -1210,6 +1287,10 @@ def index():
             "GET /api/deals": "특가 목록 (3분 캐시)",
             "GET /api/deals?refresh=1": "강제 새로고침",
             "GET /api/malls": "몰별 수집 상태",
+            "GET /blog": "특가 가이드(매거진) 목록",
+            "GET /blog/<slug>": "특가 가이드 개별 글",
+            "GET /sitemap.xml": "사이트맵",
+            "GET /robots.txt": "로봇 규칙",
         },
     )
 

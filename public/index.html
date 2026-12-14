@@ -328,6 +328,41 @@
       color: var(--ink-3); text-align: center; word-break: keep-all;
     }
 
+    /* 매거진(특가 가이드) */
+    .magazine {
+      margin: 22px 0 0; padding: 14px 15px 15px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: var(--surface); box-shadow: var(--shadow);
+    }
+    .magazine-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .magazine-title {
+      margin: 0; font-size: 15px; font-weight: 900; letter-spacing: -0.02em;
+    }
+    .magazine-more {
+      font-size: 12px; font-weight: 800; color: var(--accent-ink);
+    }
+    .magazine-list {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .magazine-list a {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 700; color: var(--ink);
+      line-height: 1.4;
+    }
+    .magazine-list .mg-cat {
+      flex: 0 0 auto; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-ink);
+      font-size: 10.5px; font-weight: 800;
+    }
+    .magazine-list .mg-title {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
     /* 목록 */
     .meta-bar {
       display: flex; align-items: center; justify-content: space-between;
@@ -521,6 +556,14 @@
           </svg>
           <span>새로고침</span>
         </button>
+        <a class="ghost-btn" href="/blog" aria-label="특가 가이드(매거진) 보기">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5h11a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2z"/>
+            <path d="M17 8h3v11H8"/>
+            <path d="M8 9h6M8 13h6"/>
+          </svg>
+          <span>특가 가이드</span>
+        </a>
       </div>
     </header>
 
@@ -575,6 +618,20 @@
         </div>
       </div>
       <p class="partners-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
+    <section class="magazine" aria-labelledby="magazineTitle">
+      <div class="magazine-head">
+        <h2 id="magazineTitle" class="magazine-title">📰 특가 가이드</h2>
+        <a class="magazine-more" href="/blog">전체 글 →</a>
+      </div>
+      <!-- MAGAZINE:START -->
+      <ul class="magazine-list">
+        <li><a href="/blog/2026-12-14-pc-it-deals"><span class="mg-cat">PC·IT</span><span class="mg-title">PC·IT 특가 (12/14): 무선키보드 8,900원, 무소음 마우스 5,900원, SSD 1TB 309,000원</span></a></li>
+        <li><a href="/blog/2026-12-14-living-household-deals"><span class="mg-cat">생활·가전</span><span class="mg-title">생활용품 특가 10선 (12/14): 섬유유연제 5.7L 12,830원, 세탁세제 4개 11,520원</span></a></li>
+        <li><a href="/blog/2026-12-14-food-grocery-deals"><span class="mg-cat">식품·장보기</span><span class="mg-title">12월 14일 장보기 특가: 컬리 딸기 19,900원, 훈제오리 6,690원, 쿠팡 로켓프레시까지 10선</span></a></li>
+      </ul>
+      <!-- MAGAZINE:END -->
     </section>
 
     <div class="meta-bar">

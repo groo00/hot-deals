@@ -7,3 +7,6 @@ data/
 .vercel
 .DS_Store
 items*.json
+
+# 로컬 작업 파일
+.tmp/

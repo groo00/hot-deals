@@ -475,5 +475,66 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual([d["id"] for d in kept], ["c"])
 
 
+class MagazinePostDataTest(unittest.TestCase):
+    """매거진 글 데이터 점검: 자동 생성된 글이 들어와도 깨진 링크·가격이 없게."""
+
+    @classmethod
+    def setUpClass(cls):
+        from magazine import posts as magazine_posts
+
+        cls.P = magazine_posts
+        cls.posts = magazine_posts.load_posts()
+
+    def test_posts_exist(self):
+        self.assertGreaterEqual(len(self.posts), 1)
+
+    def test_slug_is_unique_and_url_safe(self):
+        import re
+
+        slugs = [p["slug"] for p in self.posts]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        for slug in slugs:
+            self.assertRegex(slug, r"^[a-z0-9가-힣-]+$")
+            self.assertTrue(slug.startswith("20"), slug)   # 날짜로 시작
+
+    def test_category_is_supported(self):
+        for post in self.posts:
+            self.assertIn(post["category"], self.P.CATEGORIES[1:], post["slug"])
+            self.assertTrue(post["category"].strip(), post["slug"])
+
+    def test_title_and_description_length(self):
+        for post in self.posts:
+            self.assertTrue(10 <= len(post["title"]) <= 110, (post["slug"], len(post["title"])))
+            self.assertTrue(30 <= len(post["description"]) <= 220, (post["slug"], len(post["description"])))
+
+    def test_items_have_price_image_and_link(self):
+        for post in self.posts:
+            self.assertGreaterEqual(len(post["items"]), 3, post["slug"])
+            for item in post["items"]:
+                self.assertTrue(item["name"], post["slug"])
+                self.assertTrue(item["link"].startswith("http"), (post["slug"], item["link"]))
+                self.assertIsInstance(item["price"], int)
+                self.assertGreater(item["price"], 0)
+                if item["listPrice"]:
+                    self.assertGreater(item["listPrice"], item["price"], (post["slug"], item["name"]))
+                if item["discount"]:
+                    self.assertTrue(0 < item["discount"] <= 99, (post["slug"], item["name"]))
+
+    def test_intro_and_tips_present(self):
+        for post in self.posts:
+            self.assertGreaterEqual(len(post["intro"]), 1, post["slug"])
+            self.assertGreaterEqual(len(post["tips"]), 1, post["slug"])
+
+    def test_category_filter_and_lookup(self):
+        first = self.posts[0]
+        self.assertIsNotNone(self.P.find_post(first["slug"], self.posts))
+        self.assertIsNone(self.P.find_post("no-such-post", self.posts))
+        filtered = self.P.filter_posts(self.posts, first["category"])
+        self.assertTrue(all(p["category"] == first["category"] for p in filtered))
+        self.assertEqual(self.P.resolve_category("pc"), "PC·IT")
+        self.assertEqual(self.P.resolve_category("PC·IT"), "PC·IT")
+        self.assertEqual(self.P.resolve_category("???"), self.P.ALL_CATEGORY)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

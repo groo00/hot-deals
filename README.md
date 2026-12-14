@@ -96,10 +96,37 @@ Cloudflare 의 브라우저 확인을 통과해야 수집됩니다. 두 몰은 `
 | 경로 | 설명 |
 | --- | --- |
 | `public/index.html` | 화면. 스토어형 레이아웃(2026-12-13 개편) — 상단 스토어 헤더·검색·몰/카테고리 칩·오늘의 추천·지금 인기 특가 가로줄·상품 2열(PC 4열) 그리드, 찜(localStorage), 상품 링크 복사, 3분 자동 갱신 |
-| `api/index.py` | Flask API. 몰 레지스트리 + 수집기 + 스냅샷 비교. `/tmp` SQLite에 3분 캐시 |
+| `api/index.py` | Flask API. 몰 레지스트리 + 수집기 + 스냅샷 비교. `/tmp` SQLite에 3분 캐시. 매거진 HTML 라우트 포함 |
+| `magazine/` | 매거진(특가 가이드) 데이터 로더(`posts.py`)와 서버사이드 HTML 렌더러(`render.py`) |
+| `content/posts/*.json` | 매거진 글. 한 파일에 한 편 |
+| `scripts/make_post.py` | 매거진 글 초안 자동 생성기(실시간 특가 → JSON + 메인 페이지 최신 글 갱신) |
 | `korean-proxy/` | (선택) 한국 리전 경유 수집 프록시 + 배포 안내 |
-| `test_parsers.py` | 몰별 파서 및 스냅샷 규칙 테스트 |
-| `test_routes.py` | 라우트 응답 테스트 |
+| `test_parsers.py` | 몰별 파서·스냅샷 규칙·매거진 글 데이터 테스트 |
+| `test_routes.py` | 라우트 응답 테스트(특가 API + 매거진/사이트맵/robots) |
+
+## 매거진(특가 가이드) — 검색 유입용 블로그
+
+네이버 블로그 로그인이 막혀 수동 복붙 대신, 이 사이트 안에서 매일 특가 정리 글을 발행합니다.
+글은 Flask가 **서버에서 완성된 HTML** 로 렌더링하므로 구글·네이버 웹문서가 제목·요약·본문·상품 링크를 그대로 읽습니다.
+
+| 주소 | 내용 |
+| --- | --- |
+| `/blog` | 글 목록 + 카테고리 필터(전체·식품·장보기 / 생활·가전 / PC·IT). `?cat=food\|life\|pc` |
+| `/blog/<slug>` | 개별 글 — `<title>`·`meta description`·OG·JSON-LD(Article·ItemList·Breadcrumb), 상품 카드(사진·정상가→특가·할인율·링크), 실용 팁, 스토어 이동 버튼, 하단 대가성 문구 |
+| `/sitemap.xml` | 메인 + 목록 + 모든 글 URL(`lastmod`) |
+| `/robots.txt` | 전체 허용, `/api/` 제외, 사이트맵 지정 |
+
+`vercel.json` 이 `/blog`, `/blog/(.*)`, `/sitemap.xml`, `/robots.txt` 를 `api/index.py` 로 rewrite 합니다(URL은 그대로 노출).
+메인 스토어 상단 `특가 가이드` 버튼과 `📰 특가 가이드` 섹션(`<!-- MAGAZINE:START -->` 블록)이 매거진으로 연결됩니다.
+
+### 글 추가·발행
+
+1. `content/posts/<slug>.json` 을 하나 더 쓴다(형식은 `magazine/posts.py` 상단 docstring).
+   초안이 필요하면 `python scripts/make_post.py --category pc --limit 8` — 실시간 특가에서 골라 JSON 을 쓰고 메인 페이지 최신 글 목록도 갱신합니다.
+2. `python test_routes.py` · `python test_parsers.py` 로 확인.
+3. `git add -A && git commit -m "magazine: …" && git push` → Vercel 자동 배포로 바로 노출.
+
+카테고리별 팁·문구를 다듬고 상품 `note` 를 채우면 검색 유입에 유리합니다. 가격은 글을 쓴 시점 기준임을 본문과 하단에 함께 적습니다.
 
 ## API
 
@@ -145,7 +172,7 @@ API 스키마(`deals`/`malls`/`updatedAt`)는 그대로 쓰므로 서버·수집
 ## 배포
 
 저장소를 Vercel에 연결하면 `main` 푸시마다 자동 배포됩니다.
-`vercel.json` 이 `/api/*` → `api/index.py` rewrite 와 `outputDirectory: public` 을 지정합니다.
+`vercel.json` 이 `/api/*` → `api/index.py` rewrite, 매거진 경로(`/blog`, `/sitemap.xml`, `/robots.txt`) rewrite, `outputDirectory: public` 을 지정합니다.
 
 선택 환경변수:
 

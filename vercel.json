@@ -3,6 +3,22 @@
   "outputDirectory": "public",
   "rewrites": [
     {
+      "source": "/blog",
+      "destination": "/api/index?route=blog"
+    },
+    {
+      "source": "/blog/(.*)",
+      "destination": "/api/index?route=blog/$1"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/index?route=sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/index?route=robots.txt"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/index?route=$1"
     }
