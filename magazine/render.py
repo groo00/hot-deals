@@ -494,8 +494,8 @@ def render_post(post, all_posts):
             '      <p class="eyebrow">%s</p>' % esc(P.format_date(post["date"])),
             "      <h1>%s</h1>" % esc(post["title"]),
             '      <p class="lede">%s</p>' % esc(post["description"]),
-            '      <div class="meta"><span class="cat">%s</span><span>오늘의 특가 편집팀</span>'
-            '<span>·</span><span>%s 기준 가격</span></div>'
+            '      <div class="meta"><span class="cat">%s</span>'
+            "<span>오늘의 특가 편집팀 · %s 기준 가격</span></div>"
             % (esc(post["category"]), esc(P.format_date(modified))),
             '      <div class="intro">',
             intro,
