@@ -717,7 +717,7 @@ def collect_auction(deadline):
 # 고정 목록으로 노출한다. 아래 상품명·가격·이미지·단축 링크는 2026-12-10 07:20(KST)
 # 파트너스 골드박스·상품검색 화면에서 확인한 값이며, 가격은 쿠팡에서 바뀔 수 있다.
 # 갱신 절차는 README 의 "쿠팡 특가 카드 갱신" 절차를 따른다.
-COUPANG_CURATED_TS = _iso_to_ts("2026-12-16T07:11:20+09:00")
+COUPANG_CURATED_TS = _iso_to_ts("2026-12-16T19:07:00+09:00")
 COUPANG_CURATED = [
     {
         "id": "9658071234",
@@ -790,16 +790,6 @@ COUPANG_CURATED = [
         "category": "생활·가전",
     },
     {
-        "id": "8391768862",
-        "title": "하루온 붙이는 핫팩 50g 10개입, 3개",
-        "price": 9100,
-        "list_price": 15000,
-        "discount": 39,
-        "link": "https://link.coupang.com/a/jvT6Hw7Yya",
-        "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2903529421943-21125d8f-c224-462a-989f-78d3b690c1f7.jpg",
-        "category": "생활·가전",
-    },
-    {
         "id": "7518506015",
         "title": "스너글 고농축 섬유유연제 블루 스파클 플러스 본품, 4L, 1개",
         "price": 13000,
@@ -810,6 +800,26 @@ COUPANG_CURATED = [
         "category": "생활·가전",
     },
     {
+        "id": "2783169",
+        "title": "가그린 어린이용 구강세정제 사과향, 380ml, 3개",
+        "price": 6790,
+        "list_price": 16500,
+        "discount": 58,
+        "link": "https://link.coupang.com/a/jwJv3qeDlI",
+        "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2779441148604899-89312534-afe5-44da-9607-7c85bfe582f6.png",
+        "category": "생활·가전",
+    },
+    {
+        "id": "6460642556",
+        "title": "AHC 리뉴에이지 토탈 4종 + 아이크림 20ml 기프트 세트, 1세트",
+        "price": 33400,
+        "list_price": 160000,
+        "discount": 79,
+        "link": "https://link.coupang.com/a/jwJyasUTPV",
+        "image": "https://t1c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/55583439479394-f4e69b9c-4d4b-4203-a76d-e8d142a583e0.jpg",
+        "category": "생활·가전",
+    },
+    {
         "id": "9371774",
         "title": "코카콜라 오리지널, 190ml, 30개",
         "price": 13480,
@@ -817,17 +827,6 @@ COUPANG_CURATED = [
         "discount": 38,
         "link": "https://link.coupang.com/a/jvT9SwsEb6",
         "image": "https://t1a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/89720961368927-a2bc7a57-cb63-4376-b222-56cce7c5c2fd.jpg",
-        "category": "식품·생필품",
-    },
-    {
-        "id": "7673334581",
-        "title": "올레길 AI 당도선별 11brix 감귤, 2kg(로열과), 1개",
-        "price": 10740,
-        "list_price": 13740,
-        "discount": 21,
-        "link": "https://link.coupang.com/a/jvUi8HRcho",
-        "image": "https://t3c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/11039528863761-09f44d75-ec54-4e56-87ca-c397da65007f.jpg",
-        "badges": ["로켓프레시"],
         "category": "식품·생필품",
     },
     {
@@ -851,23 +850,23 @@ COUPANG_CURATED = [
         "category": "식품·생필품",
     },
     {
-        "id": "8463348565",
-        "title": "호정가 하루 영양바 20p, 1개, 500g",
-        "price": 10900,
-        "list_price": 20000,
-        "discount": 45,
-        "link": "https://link.coupang.com/a/jvUo9sbIgm",
-        "image": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/10d6/965ecde8427f3a9bb31fdb76e52a79263828586e1b580b7c80b530e42dea.jpg",
+        "id": "6956566517",
+        "title": "곰곰 고소한 보리차 무라벨, 20개, 500ml",
+        "price": 9650,
+        "list_price": 28600,
+        "discount": 66,
+        "link": "https://link.coupang.com/a/jwJxh8hbu8",
+        "image": "https://t4c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/150536094651582-7925ed14-3298-44d2-9c8d-ccd3c0f3ae4d.jpg",
         "category": "식품·생필품",
     },
     {
-        "id": "8943272317",
-        "title": "서건푸드 실속 진미채 대용량, 1개, 400g",
-        "price": 11060,
-        "list_price": 21800,
-        "discount": 49,
-        "link": "https://link.coupang.com/a/jvUqzWBzs4",
-        "image": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/c6eb/9a590ddedaba6c17634268f95afdfc5c8a334cfd088f926cf41da8a4209d.jpg",
+        "id": "86564",
+        "title": "농심 김치 사발면 86g, 12개",
+        "price": 10010,
+        "list_price": 11280,
+        "discount": 11,
+        "link": "https://link.coupang.com/a/jwJAtHWvNk",
+        "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/53f4/087e565e111e5e6276560514795ada3f90763922cbe3bb69c9bfa13368d7.jpg",
         "category": "식품·생필품",
     },
 ]
