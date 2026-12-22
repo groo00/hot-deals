@@ -717,7 +717,7 @@ def collect_auction(deadline):
 # 고정 목록으로 노출한다. 아래 상품명·가격·이미지·단축 링크는 2026-12-10 07:20(KST)
 # 파트너스 골드박스·상품검색 화면에서 확인한 값이며, 가격은 쿠팡에서 바뀔 수 있다.
 # 갱신 절차는 README 의 "쿠팡 특가 카드 갱신" 절차를 따른다.
-COUPANG_CURATED_TS = _iso_to_ts("2026-12-22T07:08:00+09:00")
+COUPANG_CURATED_TS = _iso_to_ts("2026-12-22T19:07:53+09:00")
 COUPANG_CURATED = [
     {
         "id": "9658071234",
@@ -790,26 +790,6 @@ COUPANG_CURATED = [
         "category": "생활·가전",
     },
     {
-        "id": "1443576519",
-        "title": "쉬슬러 액체세제 에이프릴 본품, 3.05L, 2개",
-        "price": 10200,
-        "list_price": 23900,
-        "discount": 57,
-        "link": "https://link.coupang.com/a/jFRzcOAe84",
-        "image": "https://t4c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/1035786741690245-070f308e-5264-4205-866c-1540f2e445d8.jpeg",
-        "category": "생활·가전",
-    },
-    {
-        "id": "8802041287",
-        "title": "아이깨끗해 핸드워시 순 파우더향 리필용, 1.8L, 2개",
-        "price": 14920,
-        "list_price": 29800,
-        "discount": 49,
-        "link": "https://link.coupang.com/a/jFRAzea5Lg",
-        "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/943976918757108-379f34b2-ab8d-426d-9172-13a692f83766.png",
-        "category": "생활·가전",
-    },
-    {
         "id": "130164876",
         "title": "듀라셀 알카라인 AA 건전지, 20개입, 1개",
         "price": 10430,
@@ -817,6 +797,26 @@ COUPANG_CURATED = [
         "discount": 46,
         "link": "https://link.coupang.com/a/jFRBi4TZW8",
         "image": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/943896774536058-084f28ad-2c21-4ee4-bcc0-e6912a06198e.jpg",
+        "category": "생활·가전",
+    },
+    {
+        "id": "6079713270",
+        "title": "홈플래닛 리모컨 컨벡션 히터, NDFL1709R",
+        "price": 46990,
+        "list_price": 150000,
+        "discount": 68,
+        "link": "https://link.coupang.com/a/jGGY0gcNX2",
+        "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/4263455229786188-38839181-a2b0-4095-b618-d1aa9b743c9d.jpg",
+        "category": "생활·가전",
+    },
+    {
+        "id": "9454935475",
+        "title": "Kipnos 슬라이딩 리빙박스 옷장정리 슬라이딩 수납함 접이식 슬라이딩 옷정리트레이, 4개, 화이트",
+        "price": 18900,
+        "list_price": 51900,
+        "discount": 63,
+        "link": "https://link.coupang.com/a/jGG0RQ6SS4",
+        "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/5a70/d929630e9c9d0e702ddfc107b42597321507f6458b973db8ec01b6746f66.jpg",
         "category": "생활·가전",
     },
     {
@@ -828,26 +828,6 @@ COUPANG_CURATED = [
         "link": "https://link.coupang.com/a/jyoQtjL2Wa",
         "image": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/rs_quotation_api/pisbrdfe/6a79933abe6a40f2afa58c3da8f1d154.jpg",
         "badges": ["로켓프레시"],
-        "category": "식품·생필품",
-    },
-    {
-        "id": "9877706823",
-        "title": "[오늘특가] 2026년 햇 곱창김 곱창돌김 신안 완도, 1개, 400g",
-        "price": 20900,
-        "list_price": 65900,
-        "discount": 68,
-        "link": "https://link.coupang.com/a/jE11yOwZk4",
-        "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/0ef7/feeb3c14b6029d732a7b37088109378833f6434bcf586f0bed4fc0f01f9b.png",
-        "category": "식품·생필품",
-    },
-    {
-        "id": "9878136662",
-        "title": "[재구매율1위단독특가] 제주산지직송 당일수확 최상품 햇콜라비, 1박스, 3kg",
-        "price": 6900,
-        "list_price": 25000,
-        "discount": 72,
-        "link": "https://link.coupang.com/a/jE12zW2qZ2",
-        "image": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/13cf/5352c3ae71335bc6e92450e53381ad270da7759418aa3056057ac2fc0c83.png",
         "category": "식품·생필품",
     },
     {
@@ -868,6 +848,26 @@ COUPANG_CURATED = [
         "discount": 34,
         "link": "https://link.coupang.com/a/jE14mucBwq",
         "image": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/72118911526235-307e16d6-4196-4c54-8ea0-c9a9d10fe1ab.png",
+        "category": "식품·생필품",
+    },
+    {
+        "id": "9870132149",
+        "title": "[지금이초특가] 산지직송 아삭상큼달콤 국내산 부사사과, 1박스, 3kg",
+        "price": 8700,
+        "list_price": 29900,
+        "discount": 70,
+        "link": "https://link.coupang.com/a/jGG1N17A0P",
+        "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/fea9/a2b8350e78a98ab28a2935839da48d235fa79c5ad1071456e177da3d737a.png",
+        "category": "식품·생필품",
+    },
+    {
+        "id": "8243987922",
+        "title": "비비고 한우사골곰탕, 500g, 20개",
+        "price": 22800,
+        "list_price": 70000,
+        "discount": 67,
+        "link": "https://link.coupang.com/a/jGG2EZnW4O",
+        "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/183432865348208-d6d61b38-fd7a-44fe-9eb2-6325be8a6420.jpg",
         "category": "식품·생필품",
     },
 ]
