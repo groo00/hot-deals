@@ -717,7 +717,7 @@ def collect_auction(deadline):
 # 고정 목록으로 노출한다. 아래 상품명·가격·이미지·단축 링크는 2026-12-10 07:20(KST)
 # 파트너스 골드박스·상품검색 화면에서 확인한 값이며, 가격은 쿠팡에서 바뀔 수 있다.
 # 갱신 절차는 README 의 "쿠팡 특가 카드 갱신" 절차를 따른다.
-COUPANG_CURATED_TS = _iso_to_ts("2026-12-26T07:07:51+09:00")
+COUPANG_CURATED_TS = _iso_to_ts("2026-12-26T19:06:30+09:00")
 COUPANG_CURATED = [
     {
         "id": "9658071234",
@@ -790,16 +790,6 @@ COUPANG_CURATED = [
         "category": "생활·가전",
     },
     {
-        "id": "7759264942",
-        "title": "깨끗한나라 톡톡 뽑아쓰는 무표백 천연펄프 키친타올, 100매, 6개",
-        "price": 6440,
-        "list_price": 14900,
-        "discount": 56,
-        "link": "https://link.coupang.com/a/jMu6YLJOTc",
-        "image": "https://t1a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2449081076052563-ce8cce5e-dfa5-46f6-a22c-1148fcc97e59.jpg",
-        "category": "생활·가전",
-    },
-    {
         "id": "252301180",
         "title": "코멧 시그니처 아기물티슈 엠보싱 캡형 저자극 더마테스트 시험완료, 55g, 100매, 10개",
         "price": 10990,
@@ -820,6 +810,16 @@ COUPANG_CURATED = [
         "category": "생활·가전",
     },
     {
+        "id": "7727988637",
+        "title": "스웨이 식기세척기 액체 캡슐 세제 레몬향 55입, 440g, 1개",
+        "price": 9900,
+        "list_price": 31400,
+        "discount": 68,
+        "link": "https://link.coupang.com/a/jNkwL10qvA",
+        "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/543960527790-ba3aa6d6-a6ff-46ab-b46b-a18bb85de55c.png",
+        "category": "생활·가전",
+    },
+    {
         "id": "7869554357",
         "title": "동원샘물 무라벨, 2L, 12개",
         "price": 6330,
@@ -827,16 +827,6 @@ COUPANG_CURATED = [
         "discount": 36,
         "link": "https://link.coupang.com/a/jE14mucBwq",
         "image": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/72118911526235-307e16d6-4196-4c54-8ea0-c9a9d10fe1ab.png",
-        "category": "식품·생필품",
-    },
-    {
-        "id": "9881690125",
-        "title": "[산지직송 특가] 해남 고당도 호풍미 호박고구마 꿀고구마, 1박스, 호박고구마 2kg 한입",
-        "price": 5990,
-        "list_price": 20000,
-        "discount": 70,
-        "link": "https://link.coupang.com/a/jIlQuyOScu",
-        "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/2cf7/7ce85b0e5b91ee4e69a414893f4efb72dd2af2a278a871938f6f700a59ba.jpg",
         "category": "식품·생필품",
     },
     {
@@ -860,13 +850,23 @@ COUPANG_CURATED = [
         "category": "식품·생필품",
     },
     {
-        "id": "8243987922",
-        "title": "비비고 한우사골곰탕, 500g, 20개",
-        "price": 23220,
-        "list_price": 70000,
+        "id": "9881029267",
+        "title": "[제주직송] 연말연시 반짝특가 아삭고당도 제주콜라비, 1박스, 10kg",
+        "price": 12900,
+        "list_price": 39750,
+        "discount": 67,
+        "link": "https://link.coupang.com/a/jNkxSJAf24",
+        "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/f733/fa769544bb83f36fa294ba6659d4bbb073548131a0265d2fcbc90edd04ef.jpg",
+        "category": "식품·생필품",
+    },
+    {
+        "id": "9883557049",
+        "title": "[파격특가할인] 포슬포슬 국내산 감자 햇감자, 1박스, 3kg (대)",
+        "price": 7900,
+        "list_price": 23700,
         "discount": 66,
-        "link": "https://link.coupang.com/a/jMvaHw9YfQ",
-        "image": "https://t1c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/183432865348208-d6d61b38-fd7a-44fe-9eb2-6325be8a6420.jpg",
+        "link": "https://link.coupang.com/a/jJ02jYiH6W",
+        "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/d9b8/72baac88074b5c60da5310025c2ebe55ffeeb3a8c42ae23895b46ef4bd7e.png",
         "category": "식품·생필품",
     },
 ]
