@@ -352,6 +352,8 @@ def _compuzone_expire_at(text, nowts):
 
 def _parse_compuzone_items(payload, badge, nowts):
     """파격할인 한 카테고리 JSON → 딜 목록(상품 직링크, 카드가=정상가)."""
+    if not isinstance(payload, dict):   # 빈 카테고리는 JSON null을 돌려준다(AttributeError 방지)
+        return []
     deals = []
     seen = set()
     for item in payload.get("Data") or []:
@@ -464,7 +466,11 @@ def collect_compuzone(deadline):
             params=params,
             referer=referer,
         )
-        payload = json.loads(resp.content.decode("euc-kr", "replace"))
+        body = resp.content.decode("euc-kr", "replace").strip()
+        try:
+            payload = json.loads(body) if body else None
+        except ValueError:
+            payload = None   # 점검 안내 HTML 등 JSON이 아니면 빈 카테고리로 처리
         pool = _parse_compuzone_items(payload, badge, nowts)
         return _pick_compuzone(pool, badge)
 
