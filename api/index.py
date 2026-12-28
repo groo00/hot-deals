@@ -723,7 +723,7 @@ def collect_auction(deadline):
 # 고정 목록으로 노출한다. 아래 상품명·가격·이미지·단축 링크는 2026-12-10 07:20(KST)
 # 파트너스 골드박스·상품검색 화면에서 확인한 값이며, 가격은 쿠팡에서 바뀔 수 있다.
 # 갱신 절차는 README 의 "쿠팡 특가 카드 갱신" 절차를 따른다.
-COUPANG_CURATED_TS = _iso_to_ts("2026-12-28T07:06:00+09:00")
+COUPANG_CURATED_TS = _iso_to_ts("2026-12-28T19:05:20+09:00")
 COUPANG_CURATED = [
     {
         "id": "9658071234",
@@ -756,13 +756,13 @@ COUPANG_CURATED = [
         "category": "PC·IT",
     },
     {
-        "id": "8670889752",
-        "title": "QCY 멜로버즈 프로 플러스 블루투스 이어폰 QCY HT08 Hi-Res 블랙 8.5시간 액티브노이즈캔슬링(ANC)",
-        "price": 35790,
-        "list_price": 143780,
-        "discount": 75,
-        "link": "https://link.coupang.com/a/jOZTmGQe96",
-        "image": "https://t2a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/0fcf/12b27050f2e360c12fbdf0ed6963f2b6943edad609140b3cde3a09f3a249.jpg",
+        "id": "6572373138",
+        "title": "QCY 블루투스 이어폰 QCY-T13 APP 블랙 8시간",
+        "price": 22090,
+        "list_price": 80670,
+        "discount": 72,
+        "link": "https://link.coupang.com/a/jQEhjOMguG",
+        "image": "https://t1c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/410933596781929-ad0e72ef-b373-4c4d-ba20-ed57f12e5be5.jpg",
         "category": "PC·IT",
     },
     {
@@ -796,13 +796,13 @@ COUPANG_CURATED = [
         "category": "생활·가전",
     },
     {
-        "id": "1703093047",
-        "title": "스너글 초고농축 섬유유연제 오리지널 허거블 코튼 본품, 2L, 1개",
-        "price": 8320,
-        "list_price": 18900,
-        "discount": 55,
-        "link": "https://link.coupang.com/a/jPOSuJuF3I",
-        "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/0033/a0f58907f610fd54cfd293ece2db859ba6391a3702944607f8900943c77f.jpg",
+        "id": "9414755667",
+        "title": "퍼실 딥클린 초미세세탁 파워젤 드럼용 액체세제 리필, 1개, 1.8L",
+        "price": 6740,
+        "list_price": 21200,
+        "discount": 68,
+        "link": "https://link.coupang.com/a/jQEePaESMS",
+        "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2026/03/05/15/6/aedba417-8060-48c4-952f-94665f2191cd.jpg",
         "category": "생활·가전",
     },
     {
@@ -816,13 +816,13 @@ COUPANG_CURATED = [
         "category": "생활·가전",
     },
     {
-        "id": "320322651",
-        "title": "탐사 해달별 종이컵 185ml, 1개, 1000개입",
-        "price": 10990,
-        "list_price": 18900,
-        "discount": 41,
-        "link": "https://link.coupang.com/a/jPOUBa33WC",
-        "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/1025_amir_coupang_oct_80k/f7b6/4aa098afb2e7d3bc8f02de8f6384772771cab4e73f975f50f0d62df2234e.jpg",
+        "id": "8166599379",
+        "title": "피죤 건조기용 오리지널 드라이시트 섬유유연제 옐로미모사 본품, 120개입, 1개",
+        "price": 7900,
+        "list_price": 21000,
+        "discount": 62,
+        "link": "https://link.coupang.com/a/jQEgpS9hRc",
+        "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/454988473085748-275c2c41-6e01-499d-9b78-5091937a0790.png",
         "category": "생활·가전",
     },
     {
@@ -846,13 +846,13 @@ COUPANG_CURATED = [
         "category": "식품·생필품",
     },
     {
-        "id": "9877756780",
-        "title": "[주문폭주] 하루50박스한정 꿀당도 제주 한라봉, 1박스, 2kg",
-        "price": 11400,
-        "list_price": 35400,
-        "discount": 67,
-        "link": "https://link.coupang.com/a/jLF6nJuBcO",
-        "image": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1d76/0f50c1bb0995e608d2e853734a9357e46dab7f73d1f29bd49a854bd77f0d.jpg",
+        "id": "9834709939",
+        "title": "제주 고당도 정품 콜라비 로얄과, 1박스, 3kg",
+        "price": 7200,
+        "list_price": 21280,
+        "discount": 66,
+        "link": "https://link.coupang.com/a/jOaaCjqLOS",
+        "image": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/6c09/0ebd337f01a42ce2fe7a7baa8aeeb10a3bbaf62aa2f32ea2cbfd8157ef91.png",
         "category": "식품·생필품",
     },
     {
