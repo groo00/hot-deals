@@ -872,7 +872,7 @@ COUPANG_CURATED = [
         "list_price": 25900,
         "discount": 37,
         "link": "https://link.coupang.com/a/jX7NMnl36G",
-        "image": "https://thumbnail14.coupang.com/thumbnails/remote/492x492ex/image/rs_quotation_api/po6whiqa/d5eda840e7d34709aa75fdd403a91c64.jpg",
+        "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/492x492ex/image/rs_quotation_api/po6whiqa/d5eda840e7d34709aa75fdd403a91c64.jpg",
         "category": "식품·생필품",
     },
 ]
